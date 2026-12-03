@@ -2585,6 +2585,44 @@
   margin: 0;
   accent-color: #536449;
 }
+.admin-size-picker > div label button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0 0 0 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f3eee6;
+  color: #56594f;
+  cursor: pointer;
+}
+.admin-size-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.admin-size-add input {
+  width: min(220px, 60%);
+  min-height: 34px;
+  padding: 6px 9px;
+}
+.admin-size-add button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--admin-line);
+  border-radius: 5px;
+  background: #fff;
+  color: #41483d;
+  cursor: pointer;
+}
 .admin-size-picker > small,
 .admin-gallery-manager > p {
   display: block;

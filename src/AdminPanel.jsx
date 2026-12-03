@@ -192,6 +192,9 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   const [editingProduct, setEditingProduct] = useState(null);
   const [colorGroups, setColorGroups] = useState([]);
   const [addingProduct, setAddingProduct] = useState(false);
+  const [productSizeOptions, setProductSizeOptions] = useState(AVAILABLE_SIZES);
+  const [selectedProductSizes, setSelectedProductSizes] = useState(AVAILABLE_SIZES);
+  const [newProductSize, setNewProductSize] = useState("");
   const [savingProduct, setSavingProduct] = useState(false);
   const [deletingProduct, setDeletingProduct] = useState(false);
   const [creatingCategory, setCreatingCategory] = useState(false);
@@ -755,7 +758,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
     const form = new FormData(event.currentTarget);
     const choice = String(form.get("category") || "");
     const category = (choice === CREATE_CATEGORY_VALUE ? newCategoryName : choice).trim();
-    const sizes = AVAILABLE_SIZES.filter((size) => form.getAll("sizes").includes(size));
+    const sizes = productSizeOptions.filter((size) => selectedProductSizes.includes(size));
     if (!category) return setCatalogError("Choose or enter a category.");
     if (!sizes.length) return setCatalogError("Select at least one available size.");
     const names = new Set();
@@ -1598,6 +1601,9 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                 setCreatingCategory(false);
                 setNewCategoryName("");
                 setColorGroups(groupGallery());
+                setProductSizeOptions(AVAILABLE_SIZES);
+                setSelectedProductSizes(AVAILABLE_SIZES);
+                setNewProductSize("");
                 setAddingProduct(true);
               })}
               {metrics(
@@ -1718,6 +1724,10 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                                 setCreatingCategory(false);
                                 setNewCategoryName("");
                                 setColorGroups(groupGallery(p.gallery));
+                                const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : AVAILABLE_SIZES;
+                                setProductSizeOptions([...new Set([...AVAILABLE_SIZES, ...sizes])]);
+                                setSelectedProductSizes(sizes);
+                                setNewProductSize("");
                                 setEditingProduct(p);
                               }}
                             >
@@ -2497,17 +2507,42 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                 <fieldset className="admin-size-picker">
                   <legend>Available sizes</legend>
                   <div>
-                    {AVAILABLE_SIZES.map((size) => (
+                    {productSizeOptions.map((size) => (
                       <label key={size}>
                         <input
                           type="checkbox"
-                          name="sizes"
                           value={size}
-                          defaultChecked={(editingProduct?.sizes || AVAILABLE_SIZES).includes(size)}
+                          checked={selectedProductSizes.includes(size)}
+                          onChange={(event) => setSelectedProductSizes((current) =>
+                            event.target.checked ? [...current, size] : current.filter((item) => item !== size)
+                          )}
                         />
                         <span>{size}</span>
+                        {!AVAILABLE_SIZES.includes(size) && (
+                          <button type="button" aria-label={`Remove ${size}`} title={`Remove ${size}`} onClick={(event) => {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            setProductSizeOptions((current) => current.filter((item) => item !== size));
+                            setSelectedProductSizes((current) => current.filter((item) => item !== size));
+                          }}>×</button>
+                        )}
                       </label>
                     ))}
+                  </div>
+                  <div className="admin-size-add">
+                    <input value={newProductSize} onChange={(event) => setNewProductSize(event.target.value)} placeholder="Add a size" aria-label="New size" />
+                    <button type="button" onClick={() => {
+                      const size = newProductSize.trim();
+                      if (!size) return;
+                      if (productSizeOptions.some((item) => item.toLowerCase() === size.toLowerCase())) {
+                        setCatalogError("That size is already available.");
+                        return;
+                      }
+                      setProductSizeOptions((current) => [...current, size]);
+                      setSelectedProductSizes((current) => [...current, size]);
+                      setNewProductSize("");
+                      setCatalogError("");
+                    }}><Plus size={13} /> Add size</button>
                   </div>
                   <small>Customers can choose from the sizes selected here.</small>
                 </fieldset>
