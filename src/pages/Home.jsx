@@ -12,6 +12,7 @@ import { ProductGrid } from "../components/ProductGrid.jsx";
 export function Home({
   onOpen,
   onAdd,
+  onBuyNow,
   goShop,
   navigate,
   search,
@@ -109,6 +110,7 @@ export function Home({
           items={visible.slice(0, 4)}
           onOpen={onOpen}
           onAdd={onAdd}
+          onBuyNow={onBuyNow}
           isWishlisted={isWishlisted}
           onToggleWishlist={onToggleWishlist}
         />
@@ -128,6 +130,7 @@ export function Home({
           items={visible.slice(4, 8).length ? visible.slice(4, 8) : visible.slice(0, 4)}
           onOpen={onOpen}
           onAdd={onAdd}
+          onBuyNow={onBuyNow}
           isWishlisted={isWishlisted}
           onToggleWishlist={onToggleWishlist}
         />

@@ -630,17 +630,20 @@ img {
 }
 
 .quick-buy {
-  display: none;
-  margin: 8px 0 0 12px;
-  padding: 8px 14px;
-  border: 1px solid var(--accent, #9a5747);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 0 8px;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #394333;
   border-radius: 4px;
-  background: transparent;
-  color: var(--accent, #9a5747);
+  background: #394333;
+  color: #fff;
+  font-size: 11px;
   cursor: pointer;
 }
-.product-card:hover .quick-buy,
-.quick-buy:focus { display: inline-flex; }
+.quick-buy:hover { background: #283126; }
 .quick-buy:disabled { opacity: .5; cursor: not-allowed; }
 .product-card:hover .quick-add,
 .quick-add:focus {

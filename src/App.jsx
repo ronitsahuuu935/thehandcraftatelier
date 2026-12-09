@@ -426,6 +426,7 @@ export function App() {
                 loading={catalogLoading}
                 onOpen={(p) => navigate("product", p)}
                 onAdd={addToCart}
+                onBuyNow={buyNow}
                 goShop={goShop}
                 search={search}
                 productCatalog={productCatalog}

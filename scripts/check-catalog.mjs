@@ -19,7 +19,7 @@ try {
     assert.ok(asset.endsWith(".webp"), `Non-WebP product image: ${asset}`);
     assert.ok(included.includes(asset), `Unassigned product image: ${asset}`);
   }
-  assert.equal(products.length, 31);
+  assert.equal(products.length, 34);
   for (const id of [1016, 1022, 1023, 1024, 1033, 1034, 1036])
     assert.ok(
       products.some((p) => p.id === id),
