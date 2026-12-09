@@ -3,15 +3,14 @@ import React, { useMemo, useState } from "react";
 
 import { X, SlidersHorizontal } from "lucide-react";
 
-import { images, CATEGORIES } from "../data/storefront.js";
-
-import { money } from "../lib/format.js";
+import { images } from "../data/storefront.js";
 
 import { ProductGrid } from "../components/ProductGrid.jsx";
 
 export function Shop({
   onOpen,
   onAdd,
+  onBuyNow,
   search,
   category,
   setCategory,
@@ -20,21 +19,14 @@ export function Shop({
   onToggleWishlist,
   onHome,
   loading = false,
+  categories = [],
 }) {
-  const [sort, setSort] = useState("Featured");
   const [filterOpen, setFilterOpen] = useState(false);
-  const [maxPrice, setMaxPrice] = useState(2500);
   const filtered = useMemo(() => {
-    let list = productCatalog.filter(
-      (p) =>
-        (category === "All pieces" || p.category === category) &&
-        p.price <= maxPrice &&
-        matchesProductSearch(p, search),
+    return productCatalog.filter(
+      (p) => (category === "All pieces" || p.category === category) && matchesProductSearch(p, search),
     );
-    if (sort === "Price: Low to High") list.sort((a, b) => a.price - b.price);
-    if (sort === "Price: High to Low") list.sort((a, b) => b.price - a.price);
-    return list;
-  }, [category, sort, maxPrice, search, productCatalog]);
+  }, [category, search, productCatalog]);
   return (
     <main className="shop-page">
       <section className="shop-banner">
@@ -64,7 +56,6 @@ export function Shop({
             <button
               onClick={() => {
                 setCategory("All pieces");
-                setMaxPrice(2500);
               }}
             >
               Clear all
@@ -75,33 +66,12 @@ export function Shop({
           </div>
           <div className="filter-group">
             <h4>Category</h4>
-            {[
-              "All pieces",
-              ...new Set([...CATEGORIES, ...productCatalog.map((product) => product.category)]),
-            ].map((c) => (
-              <label key={c}>
-                <input type="radio" checked={category === c} onChange={() => setCategory(c)} />
-                {c}
+            {["All pieces", ...categories].map((name) => (
+              <label key={name}>
+                <input type="radio" checked={category === name} onChange={() => setCategory(name)} />
+                {name}
               </label>
             ))}
-          </div>
-          <div className="filter-group">
-            <h4>
-              Price <span>{money(maxPrice)}</span>
-            </h4>
-            <input
-              className="range"
-              type="range"
-              min="1000"
-              max="2500"
-              step="100"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(+e.target.value)}
-            />
-            <div className="range-labels">
-              <span>₹1,000</span>
-              <span>₹2,500</span>
-            </div>
           </div>
         </aside>
         <section
@@ -111,22 +81,16 @@ export function Shop({
         >
           <div className="shop-toolbar">
             <button className="filter-trigger" onClick={() => setFilterOpen(true)}>
-              <SlidersHorizontal size={16} /> Filter & sort
+              <SlidersHorizontal size={16} /> Filter
             </button>
             <span>{filtered.length} thoughtfully made pieces</span>
-            <label className="sort-label">
-              Sort by{" "}
-              <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                <option>Featured</option>
-                <option>Price: Low to High</option>
-                <option>Price: High to Low</option>
-              </select>
-            </label>
+
           </div>
           <ProductGrid
             items={filtered}
             onOpen={onOpen}
             onAdd={onAdd}
+            onBuyNow={onBuyNow}
             isWishlisted={isWishlisted}
             onToggleWishlist={onToggleWishlist}
           />

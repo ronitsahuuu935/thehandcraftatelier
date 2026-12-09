@@ -1,4 +1,3 @@
-import { productBadge } from "../lib/product-search.js";
 import React, { useRef, useState } from "react";
 
 import { Heart, Plus, ChevronLeft, ChevronRight } from "lucide-react";
@@ -9,7 +8,7 @@ import { canPurchase } from "../lib/inventory.js";
 import { responsiveImageProps } from "../lib/responsive-images.js";
 import { AVAILABLE_SIZES } from "../data/storefront.js";
 
-export function ProductCard({ product, onOpen, onAdd, isWishlisted, onToggleWishlist }) {
+export function ProductCard({ product, onOpen, onAdd, onBuyNow, isWishlisted, onToggleWishlist }) {
   const photos = [
     ...new Set(
       [
@@ -113,7 +112,6 @@ export function ProductCard({ product, onOpen, onAdd, isWishlisted, onToggleWish
             </button>
           </>
         )}
-        {productBadge(product) && <span className="product-tag">{productBadge(product)}</span>}
         <button
           className={"wishlist " + (isWishlisted ? "liked" : "")}
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
@@ -166,6 +164,15 @@ export function ProductCard({ product, onOpen, onAdd, isWishlisted, onToggleWish
         >
           {canPurchase(product) ? "Add to bag" : "Out of stock"} <Plus size={13} />
         </button>
+        {onBuyNow && (
+          <button
+            className="quick-buy"
+            disabled={!canPurchase(product)}
+            onClick={() => onBuyNow({ ...product, size, color: color || null })}
+          >
+            Buy now
+          </button>
+        )}
       </div>
     </article>
   );

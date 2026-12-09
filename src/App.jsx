@@ -36,6 +36,7 @@ const Checkout = lazy(() =>
 
 export function App() {
   const [productCatalog, setProductCatalog] = useState(products);
+  const [shopCategories, setShopCategories] = useState(() => [...new Set(products.map((p) => p.category))].sort());
   const [catalogLoading] = useState(false);
   const [adminMode, setAdminMode] = useState(() => window.location.hash === ADMIN_HASH);
   const [initialRoute] = useState(() => readRoute(window.location.hash, window.history.state));
@@ -71,6 +72,20 @@ export function App() {
     const orderId = new URLSearchParams(window.location.search).get("order_id");
     return orderId ? { orderId, status: "verifying" } : null;
   });
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    const loadCategories = async () => {
+      const { data, error } = await supabase.from("categories").select("name").order("name");
+      if (!active) return;
+      if (!error && data) setShopCategories(data.map((row) => row.name));
+    };
+    void loadCategories();
+    const channel = supabase.channel("shop-categories")
+      .on("postgres_changes", { event: "*", schema: "public", table: "categories" }, loadCategories)
+      .subscribe();
+    return () => { active = false; void supabase.removeChannel(channel); };
+  }, []);
   const navigation = useRef(null);
   const catalogRef = useRef(productCatalog);
   catalogRef.current = productCatalog;
@@ -426,10 +441,12 @@ export function App() {
                 loading={catalogLoading}
                 onOpen={(p) => navigate("product", p)}
                 onAdd={addToCart}
+                onBuyNow={buyNow}
                 search={search}
                 category={category}
                 setCategory={goShop}
                 productCatalog={productCatalog}
+                categories={shopCategories}
                 isWishlisted={isWishlisted}
                 onToggleWishlist={toggleWishlist}
               />
