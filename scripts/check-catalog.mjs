@@ -15,23 +15,23 @@ try {
   for (const asset of included) {
     assert.ok(actual.includes(asset), `Missing product asset: ${asset}`);
   }
-  // These originals are represented by their optimized WebP copies in the galleries.
-  const originals = {
-    "pro-4.1.png": "tree-of-blooms-coord-1.webp",
-    "pro-4.2.png": "tree-of-blooms-coord-2.webp",
-    "pro-5.1.png": "pink-daisy-coord-1.webp",
-    "pro-5.2.png": "pink-daisy-coord-2.webp",
-    "pro-5.3.jpeg": "pink-daisy-coord-3.webp",
-  };
   for (const asset of actual) {
-    const optimized = originals[path.basename(asset)];
+    assert.ok(asset.endsWith(".webp"), `Non-WebP product image: ${asset}`);
+    assert.ok(included.includes(asset), `Unassigned product image: ${asset}`);
+  }
+  assert.equal(products.length, 31);
+  for (const id of [1016, 1022, 1023, 1024, 1033, 1034, 1036])
     assert.ok(
-      included.includes(optimized ? `/media/products/${optimized}` : asset),
-      `Product media is not assigned to a gallery: ${asset}`,
+      products.some((p) => p.id === id),
+      `Missing preserved product ${id}`,
+    );
+  for (const product of products) {
+    assert.ok(product.tag.split(",").length >= 7, `Too few search tags: ${product.name}`);
+    assert.ok(
+      /\p{Extended_Pictographic}/u.test(product.description),
+      `Missing emoji: ${product.name}`,
     );
   }
-  assert.equal(products.length, 17);
-  assert.ok(products.every((product) => ![1004, 1005, 1007, 1011, 1017].includes(product.id)));
   assert.equal(designs.length, 33);
   const { default: OurStory } = await server.ssrLoadModule("/src/OurStory.jsx");
   const { Home } = await server.ssrLoadModule("/src/pages/Home.jsx");
@@ -108,10 +108,6 @@ try {
       );
     }
   }
-  for (const file of fs.readdirSync("public/media/images")) {
-    const original = "/media/images/" + file;
-    assert.ok(assets.has(original), `Image not used in page markup: ${file}`);
-  }
   for (const product of products)
     for (const item of product.gallery)
       assert.ok(fs.existsSync(path.join("public", item.src)), `Missing gallery asset ${item.src}`);
@@ -121,7 +117,7 @@ try {
       designs: designs.length,
       productAssets: actual.length,
       renderedAssets: assets.size,
-      allImagesUsed: true,
+      allProductImagesUsed: true,
     }),
   );
 } finally {

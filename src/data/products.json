@@ -1,369 +1,1268 @@
 [
   {
-    "id": 1001,
-    "name": "Wildflower Bouquet Shirt",
+    "id": 2001,
+    "name": "Little Brown Sheep Shirt",
     "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro-1.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, sheep, lamb, brown, mandarin collar, animal, button front, long sleeve, White, Dusty Rose, Ivory, Sage Green, Lavender",
+    "description": "🐻 A tiny woodland teddy brings a playful touch to this button-front shirt. Pair your favourite colour with denim for an easy weekend outfit. 🌿",
+    "imageSource": "/media/products/little-brown-sheep-shirt-white-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-1.1.webp"
+        "source": "/media/products/little-brown-sheep-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-1.2.webp"
+        "source": "/media/products/little-brown-sheep-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-1.3.webp"
+        "source": "/media/products/little-brown-sheep-shirt-dusty-rose-01.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-brown-sheep-shirt-dusty-rose-02.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-brown-sheep-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-brown-sheep-shirt-ivory-02.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-brown-sheep-shirt-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-brown-sheep-shirt-sage-green-02.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-brown-sheep-shirt-lavender-01.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-brown-sheep-shirt-lavender-02.webp",
+        "color": "Lavender",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Wildflower Bouquet Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1002,
-    "name": "Blue Blossom Shirt",
+    "id": 2002,
+    "name": "Olive Meadow Co-ord Set",
+    "category": "Co-ord set",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, olive, green, botanical, matching set, trousers, womens, Olive Green",
+    "description": "🌿 An olive-green top and matching trousers with delicate botanical details. Wear the pieces together for a relaxed, coordinated look. ✨",
+    "imageSource": "/media/products/olive-meadow-co-ord-set-olive-green-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/olive-meadow-co-ord-set-olive-green-01.webp",
+        "color": "Olive Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/olive-meadow-co-ord-set-olive-green-02.webp",
+        "color": "Olive Green",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2003,
+    "name": "Little Chilli Embroidered Tee",
+    "category": "T- shirt",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, chilli, chili, pepper, red, white, tshirt, t shirt, tee, food, White",
+    "description": "🌶️ Tiny red chillies add a cheeky pop of colour to this white tee. An easy way to bring a little spice to your everyday denim. ❤️",
+    "imageSource": "/media/products/little-chilli-embroidered-tee-white-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/little-chilli-embroidered-tee-white-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-chilli-embroidered-tee-white-02.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-chilli-embroidered-tee-white-03.webp",
+        "color": "White",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2004,
+    "name": "Woodland Bunny Garden Shirt",
     "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro-2.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, bunny, rabbit, woodland, animal, garden, short sleeve, Dusty Rose, Sage Green, White, Ivory, Lavender, Sky Blue",
+    "description": "🐰 A little bunny nestles among colourful garden details on this short-sleeve shirt. Choose a soft shade and let the embroidery do the talking. 🌼",
+    "imageSource": "/media/products/woodland-bunny-garden-shirt-dusty-rose-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-2.1.webp"
+        "source": "/media/products/woodland-bunny-garden-shirt-dusty-rose-01.webp",
+        "color": "Dusty Rose",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-2.2.webp"
+        "source": "/media/products/woodland-bunny-garden-shirt-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-2.3.webp"
+        "source": "/media/products/woodland-bunny-garden-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/woodland-bunny-garden-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/woodland-bunny-garden-shirt-lavender-01.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/woodland-bunny-garden-shirt-sky-blue-01.webp",
+        "color": "Sky Blue",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Blue Blossom Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1003,
-    "name": "Botanical Linework Shirt",
+    "id": 2005,
+    "name": "Crimson Branch Embroidered Shirt",
     "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro-3.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, branch, red, crimson, botanical, shoulder, long sleeve, Dusty Rose, Lavender, Ivory, Sage Green, White, Blush Pink",
+    "description": "🌿 Crimson branches sweep across the shoulder of this button-front shirt. A striking botanical detail for dinner plans and dressed-up everyday moments. ❤️",
+    "imageSource": "/media/products/crimson-branch-embroidered-shirt-dusty-rose-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-3.1.webp"
+        "source": "/media/products/crimson-branch-embroidered-shirt-dusty-rose-01.webp",
+        "color": "Dusty Rose",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-3.2.webp"
+        "source": "/media/products/crimson-branch-embroidered-shirt-dusty-rose-02.webp",
+        "color": "Dusty Rose",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-3.3.webp"
+        "source": "/media/products/crimson-branch-embroidered-shirt-lavender-01.webp",
+        "color": "Lavender",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-3.4.webp"
+        "source": "/media/products/crimson-branch-embroidered-shirt-lavender-02.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/crimson-branch-embroidered-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/crimson-branch-embroidered-shirt-ivory-02.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/crimson-branch-embroidered-shirt-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/crimson-branch-embroidered-shirt-sage-green-02.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/crimson-branch-embroidered-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/crimson-branch-embroidered-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/crimson-branch-embroidered-shirt-blush-pink-01.webp",
+        "color": "Blush Pink",
+        "contain": true
+      },
+      {
+        "source": "/media/products/crimson-branch-embroidered-shirt-blush-pink-02.webp",
+        "color": "Blush Pink",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Botanical Linework Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1006,
-    "name": "Everyday Fruit Shirt",
+    "id": 2006,
+    "name": "Meadow Sprig Embroidered Shirt",
     "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro6.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, sprig, floral, flower, botanical, long sleeve, minimal, Ivory, White, Lavender, Dusty Rose, Sage Green",
+    "description": "🌼 A delicate floral sprig sits at the chest of this everyday shirt. Soft colours and fine botanical details make it easy to style with your favourite trousers. 🌿",
+    "imageSource": "/media/products/meadow-sprig-embroidered-shirt-ivory-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro6.1.webp"
+        "source": "/media/products/meadow-sprig-embroidered-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-6.2.webp"
+        "source": "/media/products/meadow-sprig-embroidered-shirt-ivory-02.webp",
+        "color": "Ivory",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-6.3.webp"
+        "source": "/media/products/meadow-sprig-embroidered-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-6.4.mp4",
-        "type": "video",
-        "posterSource": "/media/products/pro6.1.webp"
+        "source": "/media/products/meadow-sprig-embroidered-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-white-03.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-white-04.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-white-05.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-lavender-01.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-lavender-02.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-dusty-rose-01.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-dusty-rose-02.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/meadow-sprig-embroidered-shirt-sage-green-02.webp",
+        "color": "Sage Green",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Everyday Fruit Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1008,
-    "name": "Daisy Garland Tee",
-    "category": "Tops & Tees",
-    "price": 1999,
-    "imageSource": "/media/products/pro-8.1.webp",
+    "id": 2007,
+    "name": "Wildflower Trail Tee",
+    "category": "T- shirt",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, wildflower, floral, flower, white, tshirt, t shirt, tee, hem, White",
+    "description": "🌸 A trail of colourful wildflowers climbs from the hem of this white tee. A little wearable garden for brightening your everyday outfits. 🌿",
+    "imageSource": "/media/products/wildflower-trail-tee-white-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-8.1.webp"
+        "source": "/media/products/wildflower-trail-tee-white-01.webp",
+        "color": "White",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-8.2.webp"
+        "source": "/media/products/wildflower-trail-tee-white-02.webp",
+        "color": "White",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-8.3.webp"
+        "source": "/media/products/wildflower-trail-tee-white-03.webp",
+        "color": "White",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Daisy Garland Tee, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1009,
-    "name": "Olive Branch Shirt",
-    "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro-9.1.webp",
-    "gallery": [
-      {
-        "source": "/media/products/pro-9.1.webp"
-      },
-      {
-        "source": "/media/products/pro-9.2.webp"
-      },
-      {
-        "source": "/media/products/pro-9.3.webp"
-      },
-      {
-        "source": "/media/products/pro-9.4.webp"
-      },
-      {
-        "source": "/media/products/pro-9.5.webp"
-      }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Olive Branch Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
-  },
-  {
-    "id": 1010,
-    "name": "Little Songbird Co-ord",
+    "id": 2008,
+    "name": "Berry Blossom Kids Jumpsuit",
     "category": "Kids",
-    "price": 1499,
-    "imageSource": "/media/products/pro-10.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["2–3 years", "4–5 years", "6–7 years"],
+    "tag": "New, handmade, embroidery, kids, child, girl, jumpsuit, berry, burgundy, floral, sleeveless, Berry",
+    "description": "🌸 A rich berry shade and floral details make this little jumpsuit full of charm. A playful one-piece look for family outings and special photographs. ✨",
+    "imageSource": "/media/products/berry-blossom-kids-jumpsuit-berry-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-10.1.webp"
+        "source": "/media/products/berry-blossom-kids-jumpsuit-berry-01.webp",
+        "color": "Berry",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-10.2.webp"
-      },
-      {
-        "source": "/media/products/pro-10.3.webp"
+        "source": "/media/products/berry-blossom-kids-jumpsuit-berry-02.webp",
+        "color": "Berry",
+        "contain": true
       }
-    ],
-    "sizes": [
-      "2\u00e2\u20ac\u201c3 years",
-      "4\u00e2\u20ac\u201c5 years",
-      "6\u00e2\u20ac\u201c7 years"
-    ],
-    "tag": null,
-    "description": "Little Songbird Co-ord, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1012,
-    "name": "Blush Botanical Shirt",
+    "id": 2009,
+    "name": "Bluebell Garden Embroidered Shirt",
     "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro-12.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, bluebell, blue flower, floral, botanical, long sleeve, garden, Dusty Rose, Ivory, Lavender, Sage Green, White, Sky Blue",
+    "description": "💙 Blue flowers and leafy stems bring a fresh garden feel to this shirt. Explore the colour options and close-up views to find your favourite combination. 🌿",
+    "imageSource": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-12.1.webp"
+        "source": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-01.webp",
+        "color": "Dusty Rose",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-12.2.webp"
+        "source": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-02.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-03.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-04.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-ivory-02.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-ivory-03.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-ivory-04.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-lavender-01.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-lavender-02.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-lavender-03.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-lavender-04.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-sage-green-02.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-sage-green-03.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-sage-green-04.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-sky-blue-01.webp",
+        "color": "Sky Blue",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Blush Botanical Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1013,
-    "name": "Sunflower Stem Shirt",
+    "id": 2010,
+    "name": "Teddy & Bows Kids Vest",
+    "category": "Kids",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["2–3 years", "4–5 years", "6–7 years"],
+    "tag": "New, handmade, embroidery, kids, child, girl, vest, waistcoat, teddy, bear, bow, sage, green, sleeveless, Sage Green",
+    "description": "🐰 A sweet bunny and little garden motifs decorate this sage-green vest. Layer it over a simple top for a playful little outfit. 🌸",
+    "imageSource": "/media/products/teddy-bows-kids-vest-sage-green-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/teddy-bows-kids-vest-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/teddy-bows-kids-vest-sage-green-02.webp",
+        "color": "Sage Green",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2011,
+    "name": "Golden Buttercup Shirt",
     "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro-13.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, yellow flower, buttercup, floral, botanical, short sleeve, summer, Dusty Rose, Ivory, Sage Green, Lavender, White",
+    "description": "🌼 Golden flowers wind across this short-sleeve shirt, adding a sunny touch to soft colours. Team it with simple trousers for an easy botanical look. ☀️",
+    "imageSource": "/media/products/golden-buttercup-shirt-dusty-rose-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-13.1.webp"
+        "source": "/media/products/golden-buttercup-shirt-dusty-rose-01.webp",
+        "color": "Dusty Rose",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-13.2.webp"
+        "source": "/media/products/golden-buttercup-shirt-dusty-rose-02.webp",
+        "color": "Dusty Rose",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-13.3.webp"
+        "source": "/media/products/golden-buttercup-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-13.4.webp"
+        "source": "/media/products/golden-buttercup-shirt-ivory-02.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-sage-green-02.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-sage-green-03.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-lavender-01.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-lavender-02.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-lavender-03.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-white-03.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-white-04.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-white-05.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/golden-buttercup-shirt-white-06.webp",
+        "color": "White",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Sunflower Stem Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1014,
-    "name": "Monogram Wreath Tee",
+    "id": 2012,
+    "name": "Lemon Sky Blossom Shirt",
+    "category": "Shirts",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, lemon, yellow, blue flower, floral, long sleeve, summer, Lemon Yellow",
+    "description": "💛 Sky-blue blossoms stand out against a sunny lemon-yellow shirt. A cheerful choice for weekends, holidays and days that need a little colour. 🌼",
+    "imageSource": "/media/products/lemon-sky-blossom-shirt-lemon-yellow-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/lemon-sky-blossom-shirt-lemon-yellow-01.webp",
+        "color": "Lemon Yellow",
+        "contain": true
+      },
+      {
+        "source": "/media/products/lemon-sky-blossom-shirt-lemon-yellow-02.webp",
+        "color": "Lemon Yellow",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2013,
+    "name": "Palm Escape Embroidered Shirt",
+    "category": "Shirts",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, palm, tree, tropical, holiday, white, unisex, long sleeve, White",
+    "description": "🌴 Tiny palm trees bring a holiday mood to this white shirt. Keep the styling simple with denim or relaxed trousers and let the tropical details shine. ☀️",
+    "imageSource": "/media/products/palm-escape-embroidered-shirt-white-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/palm-escape-embroidered-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/palm-escape-embroidered-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/palm-escape-embroidered-shirt-white-03.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/palm-escape-embroidered-shirt-white-04.webp",
+        "color": "White",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2014,
+    "name": "Emerald Daisy Kids Co-ord",
+    "category": "Kids",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["2–3 years", "4–5 years", "6–7 years"],
+    "tag": "New, handmade, embroidery, kids, child, girl, green, emerald, daisy, floral, co ord, matching set, Emerald Green",
+    "description": "🌼 Bright floral details frame the neckline and sleeves of this emerald-green outfit. A matching top and trousers create a charming look for little celebrations. 💚",
+    "imageSource": "/media/products/emerald-daisy-kids-co-ord-emerald-green-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/emerald-daisy-kids-co-ord-emerald-green-01.webp",
+        "color": "Emerald Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/emerald-daisy-kids-co-ord-emerald-green-02.webp",
+        "color": "Emerald Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/emerald-daisy-kids-co-ord-emerald-green-03.webp",
+        "color": "Emerald Green",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2015,
+    "name": "Everyday Grace Kurta Set",
+    "category": "Co-ord set",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, kurta, tunic, matching set, womens, long sleeve, minimal, ethnic, Sand, Olive Green, Black, Red, Lavender, Mustard, Peach, White",
+    "description": "✨ A long tunic and matching trousers create a simple, graceful outfit. Choose from earthy tones, rich colours and soft pastels to suit your day. 🌿",
+    "imageSource": "/media/products/everyday-grace-kurta-set-sand-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/everyday-grace-kurta-set-sand-01.webp",
+        "color": "Sand",
+        "contain": true
+      },
+      {
+        "source": "/media/products/everyday-grace-kurta-set-olive-green-01.webp",
+        "color": "Olive Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/everyday-grace-kurta-set-black-01.webp",
+        "color": "Black",
+        "contain": true
+      },
+      {
+        "source": "/media/products/everyday-grace-kurta-set-red-01.webp",
+        "color": "Red",
+        "contain": true
+      },
+      {
+        "source": "/media/products/everyday-grace-kurta-set-lavender-01.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/everyday-grace-kurta-set-mustard-01.webp",
+        "color": "Mustard",
+        "contain": true
+      },
+      {
+        "source": "/media/products/everyday-grace-kurta-set-peach-01.webp",
+        "color": "Peach",
+        "contain": true
+      },
+      {
+        "source": "/media/products/everyday-grace-kurta-set-white-01.webp",
+        "color": "White",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2016,
+    "name": "Ruby Drop Shirt & Palazzo Set",
+    "category": "Co-ord set",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, ruby, red, white, brown, palazzo, matching set, womens, White & Brown",
+    "description": "❤️ Little ruby-red accents brighten a light shirt paired with brown palazzo trousers. A relaxed two-piece look with a playful finishing touch. ✨",
+    "imageSource": "/media/products/ruby-drop-shirt-palazzo-set-white-brown-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/ruby-drop-shirt-palazzo-set-white-brown-01.webp",
+        "color": "White & Brown",
+        "contain": true
+      },
+      {
+        "source": "/media/products/ruby-drop-shirt-palazzo-set-white-brown-02.webp",
+        "color": "White & Brown",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2017,
+    "name": "Peach Blossom Co-ord",
+    "category": "Co-ord set",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, womens, peach, pink, floral, co ord, matching set, Peach Pink",
+    "description": "🌸 A peach-pink top and matching trousers with pretty floral accents. A sweet coordinated outfit for little adventures and family days. ✨",
+    "imageSource": "/media/products/peach-blossom-co-ord-peach-pink-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/peach-blossom-co-ord-peach-pink-01.webp",
+        "color": "Peach Pink",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2018,
+    "name": "Midnight Botanical Sketch Shirt",
+    "category": "Shirts",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, black, white, line art, botanical, floral, sketch, short sleeve, White",
+    "description": "🖤 Fine dark botanical lines sweep across this white short-sleeve shirt. An expressive floral design that pairs beautifully with simple, solid colours. 🌿",
+    "imageSource": "/media/products/midnight-botanical-sketch-shirt-white-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/midnight-botanical-sketch-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/midnight-botanical-sketch-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/midnight-botanical-sketch-shirt-white-03.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/midnight-botanical-sketch-shirt-white-04.webp",
+        "color": "White",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2019,
+    "name": "Summer Fruit Sleeveless Shirt",
+    "category": "Shirts",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, fruit, cherry, summer, sleeveless, ivory, womens, food, Ivory",
+    "description": "🍒 Tiny colourful fruit motifs bring a playful touch to this light sleeveless shirt. Wear it with denim or relaxed trousers for an easy sunny-day look. ☀️",
+    "imageSource": "/media/products/summer-fruit-sleeveless-shirt-ivory-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/summer-fruit-sleeveless-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/summer-fruit-sleeveless-shirt-ivory-02.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/summer-fruit-sleeveless-shirt-ivory-03.webp",
+        "color": "Ivory",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2020,
+    "name": "Moonlit Daisy Garland Tee",
+    "category": "T- shirt",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, daisy, garland, neckline, black, floral, tshirt, t shirt, tee, Black",
+    "description": "🌼 A delicate daisy garland frames the neckline of this black tee. A floral detail that makes a simple everyday outfit feel special. 🖤",
+    "imageSource": "/media/products/moonlit-daisy-garland-tee-black-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/moonlit-daisy-garland-tee-black-01.webp",
+        "color": "Black",
+        "contain": true
+      },
+      {
+        "source": "/media/products/moonlit-daisy-garland-tee-black-02.webp",
+        "color": "Black",
+        "contain": true
+      },
+      {
+        "source": "/media/products/moonlit-daisy-garland-tee-black-03.webp",
+        "color": "Black",
+        "contain": true
+      },
+      {
+        "source": "/media/products/moonlit-daisy-garland-tee-black-04.webp",
+        "color": "Black",
+        "contain": true
+      },
+      {
+        "source": "/media/products/moonlit-daisy-garland-tee-black-05.webp",
+        "color": "Black",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2021,
+    "name": "Wildflower Monogram Wreath Tee",
     "category": "Personalized",
-    "price": 1999,
-    "imageSource": "/media/products/pro-14.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, monogram, initial, letter, wreath, floral, black, tshirt, t shirt, tee, Black",
+    "description": "🌸 A colourful floral wreath surrounds a letter motif on this black tee. A charming botanical look with a personal touch; the photographed design shows the displayed initial. ✨",
+    "imageSource": "/media/products/wildflower-monogram-wreath-tee-black-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-14.1.webp"
+        "source": "/media/products/wildflower-monogram-wreath-tee-black-01.webp",
+        "color": "Black",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-14.2.webp"
+        "source": "/media/products/wildflower-monogram-wreath-tee-black-02.webp",
+        "color": "Black",
+        "contain": true
+      },
+      {
+        "source": "/media/products/wildflower-monogram-wreath-tee-black-03.webp",
+        "color": "Black",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": "Personalized",
-    "description": "Monogram Wreath Tee, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
   },
   {
-    "id": 1015,
-    "name": "Wildflower Sprig Shirt",
+    "id": 2022,
+    "name": "Songbird Pocket Shirt",
     "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro-15.1.webp",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, bird, songbird, pocket, branch, white, short sleeve, nature, White",
+    "description": "🐦 A little dark songbird rests on a leafy branch beside the pocket. This light short-sleeve shirt brings a quiet nature-inspired detail to everyday dressing. 🌿",
+    "imageSource": "/media/products/songbird-pocket-shirt-white-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-15.1.webp"
+        "source": "/media/products/songbird-pocket-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
       },
       {
-        "source": "/media/products/pro-15.2.webp"
+        "source": "/media/products/songbird-pocket-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/songbird-pocket-shirt-white-03.webp",
+        "color": "White",
+        "contain": true
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Wildflower Sprig Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
+    ]
+  },
+  {
+    "id": 2023,
+    "name": "Little Songbird Peplum Co-ord",
+    "category": "Kids",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["2–3 years", "4–5 years", "6–7 years"],
+    "tag": "New, handmade, embroidery, kids, child, girl, bird, peplum, beige, co ord, matching set, Natural Beige",
+    "description": "🐦 A tiny bird detail decorates a light peplum top with matching trousers. A sweet, simple two-piece outfit for little explorers. 🌿",
+    "imageSource": "/media/products/little-songbird-peplum-co-ord-natural-beige-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/little-songbird-peplum-co-ord-natural-beige-01.webp",
+        "color": "Natural Beige",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-songbird-peplum-co-ord-natural-beige-02.webp",
+        "color": "Natural Beige",
+        "contain": true
+      },
+      {
+        "source": "/media/products/little-songbird-peplum-co-ord-natural-beige-03.webp",
+        "color": "Natural Beige",
+        "contain": true
+      }
+    ]
+  },
+  {
+    "id": 2024,
+    "name": "Regal Lion Embroidered Shirt",
+    "category": "Shirts",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL"],
+    "tag": "New, handmade, embroidery, lion, king, animal, line art, outline, long sleeve, minimal, Dusty Rose, Ivory, Sage Green, Lavender, White",
+    "description": "🌹 A fine outlined rose sits at the chest of this button-front shirt. Choose a soft colour for an understated floral look that works from daytime plans to dinner. ✨",
+    "imageSource": "/media/products/regal-lion-embroidered-shirt-dusty-rose-01.webp",
+    "gallery": [
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-dusty-rose-01.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-dusty-rose-02.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-ivory-02.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-sage-green-02.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-lavender-01.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-lavender-02.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-white-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
+        "source": "/media/products/regal-lion-embroidered-shirt-white-02.webp",
+        "color": "White",
+        "contain": true
+      }
+    ]
   },
   {
     "id": 1016,
-    "name": "Little Bird Pocket Shirt",
-    "category": "Shirts",
-    "price": 1999,
-    "imageSource": "/media/products/pro-16.1.webp",
+    "name": "Midnight Web – Hand Made T-Shirt",
+    "category": "T- shirt",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L"],
+    "description": "🕸️ A white hand-embroidered spiderweb stands out on this black cotton tee. Bring a little mystery to everyday denim with a bold, artistic detail. 🖤",
+    "tag": "handmade, embroidery, spider, web, black, white, tshirt, t shirt, tee, hand embroidered",
+    "imageSource": "/media/products/midnight-web-original-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pro-16.1.webp"
+        "color": null,
+        "source": "/media/products/midnight-web-original-01.webp"
       },
       {
-        "source": "/media/products/pro-16.2.webp"
+        "color": null,
+        "source": "/media/products/midnight-web-original-02.webp"
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": null,
-    "description": "Little Bird Pocket Shirt, finished with thoughtful hand-embroidered details. Made to bring a little colour and character to everyday dressing.",
-    "stock_quantity": 0
-  },
-  {
-    "id": 1018,
-    "name": "Crochet Flower Hair Clips",
-    "category": "Accessories",
-    "price": 299,
-    "imageSource": "/media/products/flower_clips.webp",
-    "gallery": [
-      {
-        "source": "/media/products/flower_clips.webp"
-      }
-    ],
-    "sizes": ["One size"],
-    "tag": null,
-    "description": "A little handmade detail for your hair. Choose a playful finishing touch for everyday outfits and thoughtful gifts.",
-    "stock_quantity": 0
-  },
-  {
-    "id": 1019,
-    "name": "Playful Embroidered Hair Clips",
-    "category": "Accessories",
-    "price": 299,
-    "imageSource": "/media/products/hair_clips.webp",
-    "gallery": [
-      {
-        "source": "/media/products/hair_clips.webp"
-      }
-    ],
-    "sizes": ["One size"],
-    "tag": null,
-    "description": "A little handmade detail for your hair. Choose a playful finishing touch for everyday outfits and thoughtful gifts.",
-    "stock_quantity": 0
-  },
-  {
-    "id": 1020,
-    "name": "Garden Mix Hair Clips",
-    "category": "Accessories",
-    "price": 299,
-    "imageSource": "/media/products/mix_clips.webp",
-    "gallery": [
-      {
-        "source": "/media/products/mix_clips.webp"
-      }
-    ],
-    "sizes": ["One size"],
-    "tag": null,
-    "description": "A little handmade detail for your hair. Choose a playful finishing touch for everyday outfits and thoughtful gifts.",
-    "stock_quantity": 0
-  },
-  {
-    "id": 1021,
-    "name": "Tree of Blooms Co-ord",
-    "category": "Tops & Tees",
-    "price": 1999,
-    "imageSource": "/media/products/tree-of-blooms-coord-1.webp",
-    "gallery": [
-      {
-        "source": "/media/products/tree-of-blooms-coord-1.webp",
-        "contain": true
-      },
-      {
-        "source": "/media/products/tree-of-blooms-coord-2.webp",
-        "contain": true
-      }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": "New",
-    "description": "Tree of Blooms Co-ord, featuring hand-embroidered details and a matching top and trousers.",
-    "stock_quantity": 0
+    ]
   },
   {
     "id": 1022,
-    "name": "Pink Daisy Co-ord",
-    "category": "Tops & Tees",
-    "price": 1999,
-    "imageSource": "/media/products/pink-daisy-coord-1.webp",
+    "name": "Peach pink Daisy Co-ord",
+    "category": "Co-ord set",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "description": "🌼 Daisy embroidery adds a cheerful touch to this matching top and trousers. Choose your favourite pastel shade for an easy coordinated look. ✨",
+    "tag": "handmade, embroidery, daisy, floral, pastel, peach, pink, co ord, matching set",
+    "imageSource": "/media/products/peach-pink-daisy-peach-pink-01.webp",
     "gallery": [
       {
-        "source": "/media/products/pink-daisy-coord-1.webp",
-        "contain": true
+        "color": "Peach pink",
+        "source": "/media/products/peach-pink-daisy-peach-pink-01.webp"
       },
       {
-        "source": "/media/products/pink-daisy-coord-2.webp",
-        "contain": true
+        "color": "Pastel Lemon Yellow",
+        "source": "/media/products/peach-pink-daisy-pastel-lemon-yellow-02.webp"
       },
       {
-        "source": "/media/products/pink-daisy-coord-3.webp",
-        "contain": true
+        "color": "Powder Blue",
+        "source": "/media/products/peach-pink-daisy-powder-blue-03.webp"
+      },
+      {
+        "color": "Pastel Mint Green",
+        "source": "/media/products/peach-pink-daisy-pastel-mint-green-04.webp"
+      },
+      {
+        "color": "Soft Levender",
+        "source": "/media/products/peach-pink-daisy-soft-levender-05.webp"
+      },
+      {
+        "color": "Peach pink",
+        "source": "/media/products/peach-pink-daisy-peach-pink-06.webp"
+      },
+      {
+        "color": "Pastel Lemon Yellow",
+        "source": "/media/products/peach-pink-daisy-pastel-lemon-yellow-07.webp"
+      },
+      {
+        "color": "Powder Blue",
+        "source": "/media/products/peach-pink-daisy-powder-blue-08.webp"
+      },
+      {
+        "color": "Pastel Mint Green",
+        "source": "/media/products/peach-pink-daisy-pastel-mint-green-09.webp"
+      },
+      {
+        "color": "Soft Levender",
+        "source": "/media/products/peach-pink-daisy-soft-levender-10.webp"
       }
-    ],
-    "sizes": ["XS", "S", "M", "L", "XL"],
-    "tag": "New",
-    "description": "Pink Daisy Co-ord, featuring hand-embroidered details and a matching top and trousers.",
-    "stock_quantity": 0
+    ]
+  },
+  {
+    "id": 1023,
+    "name": "Forget Me Not” Floral Hand Made T- Shirt",
+    "category": "T- shirt",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L"],
+    "description": "💙 Forget-me-not florals bring a delicate garden touch to this white handmade tee. Pair it with denim for an easy outfit full of little details. 🌿",
+    "tag": "handmade, embroidery, forget me not, floral, flower, white, tshirt, t shirt, tee",
+    "imageSource": "/media/products/forget-me-not-white-01.webp",
+    "gallery": [
+      {
+        "color": "White",
+        "source": "/media/products/forget-me-not-white-01.webp"
+      },
+      {
+        "color": "White",
+        "source": "/media/products/forget-me-not-white-02.webp"
+      },
+      {
+        "color": "White",
+        "source": "/media/products/forget-me-not-white-03.webp"
+      }
+    ]
+  },
+  {
+    "id": 1024,
+    "name": "Artistic Muse – Hand Made T-Shirt",
+    "category": "T- shirt",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "description": "🎨 A minimalist face, embroidered in black, pink and orange, turns this white cotton tee into wearable art. An expressive everyday piece for your creative side. ✨",
+    "tag": "handmade, embroidery, face, art, line art, white, pink, orange, tshirt, t shirt, tee",
+    "imageSource": "/media/products/artistic-muse-white-01.webp",
+    "gallery": [
+      {
+        "color": "White",
+        "source": "/media/products/artistic-muse-white-01.webp"
+      },
+      {
+        "color": "White",
+        "source": "/media/products/artistic-muse-white-02.webp"
+      },
+      {
+        "color": "White",
+        "source": "/media/products/artistic-muse-white-03.webp"
+      }
+    ]
+  },
+  {
+    "id": 1033,
+    "name": "Abstract Line Art",
+    "category": "Co-ord set",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "description": "✨ White and gold abstract waves bring movement to this colourful shirt-and-palazzo look. A creative outfit for brunch, travel and relaxed days out. 🎨",
+    "tag": "handmade, embroidery, abstract, line art, wave, palazzo, co ord, matching set",
+    "imageSource": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-01.webp",
+    "gallery": [
+      {
+        "color": "Fuchisia pink shirt And white plazoo",
+        "source": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-01.webp"
+      },
+      {
+        "color": "Fuchisia pink shirt And white plazoo",
+        "source": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-02.webp"
+      },
+      {
+        "color": "Fuchisia pink shirt And white plazoo",
+        "source": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-03.webp"
+      },
+      {
+        "color": "Fuchisia pink shirt And white plazoo",
+        "source": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-04.webp"
+      },
+      {
+        "color": "Peach colour",
+        "source": "/media/products/abstract-line-art-peach-colour-05.webp"
+      },
+      {
+        "color": "Peach colour",
+        "source": "/media/products/abstract-line-art-peach-colour-06.webp"
+      },
+      {
+        "color": "Baby Blue",
+        "source": "/media/products/abstract-line-art-baby-blue-07.webp"
+      },
+      {
+        "color": "Baby Blue",
+        "source": "/media/products/abstract-line-art-baby-blue-08.webp"
+      },
+      {
+        "color": "Soft Levender",
+        "source": "/media/products/abstract-line-art-soft-levender-09.webp"
+      },
+      {
+        "color": "Soft Levender",
+        "source": "/media/products/abstract-line-art-soft-levender-10.webp"
+      },
+      {
+        "color": "Peach colour",
+        "source": "/media/products/abstract-line-art-peach-colour-11.webp"
+      },
+      {
+        "color": "Baby Blue",
+        "source": "/media/products/abstract-line-art-baby-blue-12.webp"
+      },
+      {
+        "color": "Soft Levender",
+        "source": "/media/products/abstract-line-art-soft-levender-13.webp"
+      }
+    ]
+  },
+  {
+    "id": 1034,
+    "name": "Daisy Dream",
+    "category": "Co-ord set",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "description": "🌼 Five delicate daisies bloom on this beige cotton co-ord. A pleated top and matching palazzo trousers create a soft, garden-inspired outfit. 🌿",
+    "tag": "handmade, embroidery, daisy, dream, beige, floral, pleated, palazzo, co ord, matching set",
+    "imageSource": "/media/products/daisy-dream-beige-01.webp",
+    "gallery": [
+      {
+        "color": "Beige",
+        "source": "/media/products/daisy-dream-beige-01.webp"
+      },
+      {
+        "color": "Beige",
+        "source": "/media/products/daisy-dream-beige-02.webp"
+      },
+      {
+        "color": "Beige",
+        "source": "/media/products/daisy-dream-beige-03.webp"
+      },
+      {
+        "color": "Beige",
+        "source": "/media/products/daisy-dream-beige-04.webp"
+      }
+    ]
+  },
+  {
+    "id": 1036,
+    "name": "Cherry peplum co-ord set",
+    "category": "Co-ord set",
+    "price": 999,
+    "stock_quantity": 5,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "description": "🍒 Cherry details bring a playful touch to this peplum co-ord. Choose your favourite colour and wear the matching pieces together for an easy, charming outfit. ✨",
+    "tag": "handmade, embroidery, cherry, peplum, fruit, co ord, matching set, womens",
+    "imageSource": "/media/products/cherry-peplum-olive-green-01.webp",
+    "gallery": [
+      {
+        "color": "Olive Green",
+        "source": "/media/products/cherry-peplum-olive-green-01.webp"
+      },
+      {
+        "color": "Brown",
+        "source": "/media/products/cherry-peplum-brown-02.webp"
+      },
+      {
+        "color": "Brown",
+        "source": "/media/products/cherry-peplum-brown-03.webp"
+      },
+      {
+        "color": "Brown",
+        "source": "/media/products/cherry-peplum-brown-04.webp"
+      },
+      {
+        "color": "Levender",
+        "source": "/media/products/cherry-peplum-levender-05.webp"
+      },
+      {
+        "color": "Baby Pink",
+        "source": "/media/products/cherry-peplum-baby-pink-06.webp"
+      },
+      {
+        "color": "Brown",
+        "source": "/media/products/cherry-peplum-brown-07.webp"
+      }
+    ]
   }
 ]

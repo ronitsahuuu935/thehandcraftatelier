@@ -47,15 +47,15 @@ The production build goes to `dist/`. `npm run preview` serves that build locall
 
 ## Updated image and product collection
 
-The November collection contains 20 products. `src/data/products.json` groups the media assets into product galleries; `src/data/catalog.js` resolves their display images. Placeholder prices are ₹1,999 for clothing, ₹1,499 for kids’ pieces, and ₹299 for hair clips. Prices, descriptions, sizes, and stock can be edited in admin. The shared database remains the source of truth after it loads.
+The December refresh contains 24 new designs with selectable colour galleries and seven preserved products. All product-folder photos are WebP. Original photos and the live database snapshot are retained in `.local-backups/catalog-december-2026/` (ignored by Git).
 
-`src/data/designs.js` contains the 33 embroidery designs displayed in full on Our Story. That page also uses the founder and styling photos, close-up embroidery photographs. Product videos appear in their product galleries with playback controls.
+`src/data/products.json` is the local catalog. New products have a draft price of `0` and stock of `0` pending the owner's confirmation; **do not publish those placeholders**. Confirm prices, stock and offered sizes before publishing. Existing protected products keep their IDs, prices, stock and sizes. `src/data/catalog-image-map.json` records original-to-WebP filenames.
 
-`public/media/` is the complete runtime asset folder, including optimized WebP images and all videos. The old `public/images/` and `public/products/` folders are no longer required and can be deleted. Keep `public/media/` and commit its contents before deploying. `src/data/media.json` retains legacy URL mappings for saved references; it does not require the original files.
+Product search matches all query words across names, comma-separated tags, categories, descriptions and gallery colours. Edit the existing **Product tags (comma-separated)** field in admin. Search is available in the mobile header too. Only promotional tags such as New, Bestseller and Personalized become card badges.
 
-To import a future batch from an external directory containing `images/` and `products/`, run `python scripts/prepare-media.py --source "path/to/asset-batch"` with Pillow installed. This retains the existing media manifest. Update the relevant catalog/design entries, then run `npm run check:catalog` to check coverage and asset paths.
+Run `node scripts/publish-december-catalog.mjs` to review the planned import. After filling in the confirmed values, run `node scripts/publish-december-catalog.mjs --apply`. It refuses zero-price drafts and concurrent database changes, uploads and verifies WebP photos, updates the seven protected products, inserts new products, and removes retired products. Rows referenced by orders or reviews are archived (`is_active = false`) to preserve history. A report and database backups are saved locally. The database remains the live storefront's source of truth; local changes alone do not replace its listings.
 
-`npm run catalog:sync` uploads product media and inserts missing collection records in Supabase using server credentials from `.env`. It preserves existing product edits and retires only the old built-in records with removed image paths. It does not delete historical product rows. Run it only when intentionally synchronizing the shared catalog. The November collection has already been synchronized.
+Run `python scripts/prepare-responsive-images.py`, `npm run check:catalog`, `node --test tests/*.test.mjs`, and `npm run build` before deploying. Deploy the updated website after the database import so the tag-search changes reach the live site. The one-time `refresh-december-catalog.py` conversion script expects the original numbered photos and is not intended to run again against the renamed folder.
 
 ## Shipping labels
 

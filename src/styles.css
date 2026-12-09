@@ -5280,3 +5280,19 @@ img {
     padding: 6px 11px;
   }
 }
+
+/* Keep product search available on phones, below the brand and account controls. */
+@media (max-width: 620px) {
+  .brandbar .search-inline {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    margin-top: 10px;
+    padding: 8px 0;
+  }
+  .brandbar .header-actions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

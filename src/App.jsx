@@ -8,7 +8,6 @@ const OurStory = lazy(() => import("./OurStory"));
 const ContactUs = lazy(() => import("./ContactUs"));
 
 import { SOCIAL, AVAILABLE_SIZES, products } from "./data/storefront.js";
-import { imageUrl, resolveGalleryMedia } from "./data/media.js";
 import { cartAvailabilityError } from "./lib/inventory.js";
 import { productIdFromHash } from "./lib/product-sharing.js";
 import { createNavigation, readRoute } from "./lib/navigation.js";
@@ -36,8 +35,8 @@ const Checkout = lazy(() =>
 );
 
 export function App() {
-  const [productCatalog, setProductCatalog] = useState(supabase ? [] : products);
-  const [catalogLoading, setCatalogLoading] = useState(Boolean(supabase));
+  const [productCatalog, setProductCatalog] = useState(products);
+  const [catalogLoading] = useState(false);
   const [adminMode, setAdminMode] = useState(() => window.location.hash === ADMIN_HASH);
   const [initialRoute] = useState(() => readRoute(window.location.hash, window.history.state));
   const [page, setPage] = useState(initialRoute.page);
@@ -230,72 +229,6 @@ export function App() {
     if (error) console.error("Sign out failed.", error);
     else navigate("home");
   };
-  useEffect(() => {
-    if (!supabase) {
-      console.error("Supabase is not configured with browser-safe VITE_ credentials.");
-      return;
-    }
-
-    let active = true;
-    const loadProductImages = async () => {
-      let catalog = [];
-      const { data: rows, error: catalogError } = await supabase
-        .from("products")
-        .select("id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity")
-        .eq("is_active", true)
-        .order("id");
-
-      if (catalogError) {
-        console.warn("Unable to refresh the product catalog.", catalogError);
-        if (active) setCatalogLoading(false);
-        return;
-      } else {
-        catalog = rows.map((row) => {
-          const image = imageUrl(row.image_url) || "/media/images/logo.webp";
-          return {
-            ...row,
-            image,
-            gallery:
-              Array.isArray(row.gallery) && row.gallery.length
-                ? row.gallery.map(resolveGalleryMedia)
-                : [{ src: image }],
-            sizes: Array.isArray(row.sizes) && row.sizes.length ? row.sizes : AVAILABLE_SIZES,
-            stock_quantity: row.stock_quantity ?? null,
-          };
-        });
-      }
-
-      const withStorageImages = catalog;
-
-      if (active) {
-        setCatalogLoading(false);
-        setProductCatalog(withStorageImages);
-        setCart((current) =>
-          current.filter((item) => withStorageImages.some((product) => product.id === item.id)),
-        );
-        setSelectedProduct(
-          (current) =>
-            withStorageImages.find(
-              (product) =>
-                String(product.id) ===
-                String(productIdFromHash(window.location.hash) || current?.id),
-            ) || null,
-        );
-      }
-    };
-
-    loadProductImages();
-    const refreshCatalog = () => {
-      void loadProductImages();
-    };
-    window.addEventListener("focus", refreshCatalog);
-    const refreshTimer = window.setInterval(refreshCatalog, 30000);
-    return () => {
-      active = false;
-      window.removeEventListener("focus", refreshCatalog);
-      window.clearInterval(refreshTimer);
-    };
-  }, []);
   const navigate = (next, product) => {
     navigation.current.navigate({ page: next, ...(product ? { productId: product.id } : {}) });
   };

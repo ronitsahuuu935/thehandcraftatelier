@@ -35,12 +35,12 @@ export function Header({
         <div className="search-inline">
           <Search size={17} />
           <input
-            placeholder="Find something lovely"
+            placeholder="Search designs, colours, tags"
             aria-label="Search products"
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
-              if (e.target.value && page === "product") navigate("shop");
+              if (e.target.value.trim()) goShop();
             }}
           />
         </div>

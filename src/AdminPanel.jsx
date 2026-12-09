@@ -2552,11 +2552,11 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   disabled={savingProduct || deletingProduct}
                 />
                 <label>
-                  Product tag
+                  Product tags (comma-separated)
                   <input
                     name="tag"
                     defaultValue={editingProduct?.tag || ""}
-                    placeholder="Optional"
+                    placeholder="floral, botanical, gift, hand embroidered"
                   />
                 </label>
                 <label>

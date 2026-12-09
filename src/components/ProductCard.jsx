@@ -1,3 +1,4 @@
+import { productBadge } from "../lib/product-search.js";
 import React, { useRef, useState } from "react";
 
 import { Heart, Plus, ChevronLeft, ChevronRight } from "lucide-react";
@@ -112,7 +113,7 @@ export function ProductCard({ product, onOpen, onAdd, isWishlisted, onToggleWish
             </button>
           </>
         )}
-        {product.tag && <span className="product-tag">{product.tag}</span>}
+        {productBadge(product) && <span className="product-tag">{productBadge(product)}</span>}
         <button
           className={"wishlist " + (isWishlisted ? "liked" : "")}
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}

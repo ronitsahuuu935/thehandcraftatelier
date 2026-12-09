@@ -1,0 +1,726 @@
+[
+  {
+    "original": "public/media/products/0.png",
+    "webp": "/media/products/little-brown-sheep-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/1.jpg",
+    "webp": "/media/products/little-brown-sheep-shirt-white-02.webp"
+  },
+  {
+    "original": "public/media/products/2.png",
+    "webp": "/media/products/little-brown-sheep-shirt-dusty-rose-01.webp"
+  },
+  {
+    "original": "public/media/products/3.png",
+    "webp": "/media/products/little-brown-sheep-shirt-dusty-rose-02.webp"
+  },
+  {
+    "original": "public/media/products/4.png",
+    "webp": "/media/products/little-brown-sheep-shirt-ivory-01.webp"
+  },
+  {
+    "original": "public/media/products/5.png",
+    "webp": "/media/products/little-brown-sheep-shirt-ivory-02.webp"
+  },
+  {
+    "original": "public/media/products/6.png",
+    "webp": "/media/products/little-brown-sheep-shirt-sage-green-01.webp"
+  },
+  {
+    "original": "public/media/products/7.png",
+    "webp": "/media/products/little-brown-sheep-shirt-sage-green-02.webp"
+  },
+  {
+    "original": "public/media/products/8.png",
+    "webp": "/media/products/little-brown-sheep-shirt-lavender-01.webp"
+  },
+  {
+    "original": "public/media/products/9.png",
+    "webp": "/media/products/little-brown-sheep-shirt-lavender-02.webp"
+  },
+  {
+    "original": "public/media/products/10.png",
+    "webp": "/media/products/olive-meadow-co-ord-set-olive-green-01.webp"
+  },
+  {
+    "original": "public/media/products/11.jpeg",
+    "webp": "/media/products/olive-meadow-co-ord-set-olive-green-02.webp"
+  },
+  {
+    "original": "public/media/products/12.png",
+    "webp": "/media/products/little-chilli-embroidered-tee-white-01.webp"
+  },
+  {
+    "original": "public/media/products/13.png",
+    "webp": "/media/products/little-chilli-embroidered-tee-white-02.webp"
+  },
+  {
+    "original": "public/media/products/13.1.jpg",
+    "webp": "/media/products/little-chilli-embroidered-tee-white-03.webp"
+  },
+  {
+    "original": "public/media/products/14.png",
+    "webp": "/media/products/woodland-bunny-garden-shirt-dusty-rose-01.webp"
+  },
+  {
+    "original": "public/media/products/15.png",
+    "webp": "/media/products/woodland-bunny-garden-shirt-sage-green-01.webp"
+  },
+  {
+    "original": "public/media/products/16.png",
+    "webp": "/media/products/woodland-bunny-garden-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/17.png",
+    "webp": "/media/products/woodland-bunny-garden-shirt-ivory-01.webp"
+  },
+  {
+    "original": "public/media/products/18.png",
+    "webp": "/media/products/woodland-bunny-garden-shirt-lavender-01.webp"
+  },
+  {
+    "original": "public/media/products/20.jpg",
+    "webp": "/media/products/woodland-bunny-garden-shirt-sky-blue-01.webp"
+  },
+  {
+    "original": "public/media/products/21.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-dusty-rose-01.webp"
+  },
+  {
+    "original": "public/media/products/22.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-dusty-rose-02.webp"
+  },
+  {
+    "original": "public/media/products/23.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-lavender-01.webp"
+  },
+  {
+    "original": "public/media/products/24.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-lavender-02.webp"
+  },
+  {
+    "original": "public/media/products/25.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-ivory-01.webp"
+  },
+  {
+    "original": "public/media/products/26.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-ivory-02.webp"
+  },
+  {
+    "original": "public/media/products/28.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-sage-green-01.webp"
+  },
+  {
+    "original": "public/media/products/29.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-sage-green-02.webp"
+  },
+  {
+    "original": "public/media/products/30.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/31.png",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-white-02.webp"
+  },
+  {
+    "original": "public/media/products/32.webp",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-blush-pink-01.webp"
+  },
+  {
+    "original": "public/media/products/33.webp",
+    "webp": "/media/products/crimson-branch-embroidered-shirt-blush-pink-02.webp"
+  },
+  {
+    "original": "public/media/products/34.png",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-ivory-01.webp"
+  },
+  {
+    "original": "public/media/products/35.png",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-ivory-02.webp"
+  },
+  {
+    "original": "public/media/products/36.webp",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/37.webp",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-white-02.webp"
+  },
+  {
+    "original": "public/media/products/39.webp",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-white-03.webp"
+  },
+  {
+    "original": "public/media/products/40.webp",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-white-04.webp"
+  },
+  {
+    "original": "public/media/products/42.webp",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-white-05.webp"
+  },
+  {
+    "original": "public/media/products/38.png",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-lavender-01.webp"
+  },
+  {
+    "original": "public/media/products/42.2.png",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-lavender-02.webp"
+  },
+  {
+    "original": "public/media/products/41.png",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-dusty-rose-01.webp"
+  },
+  {
+    "original": "public/media/products/42.1.png",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-dusty-rose-02.webp"
+  },
+  {
+    "original": "public/media/products/42.png",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-sage-green-01.webp"
+  },
+  {
+    "original": "public/media/products/42.3.png",
+    "webp": "/media/products/meadow-sprig-embroidered-shirt-sage-green-02.webp"
+  },
+  {
+    "original": "public/media/products/43.jpg",
+    "webp": "/media/products/wildflower-trail-tee-white-01.webp"
+  },
+  {
+    "original": "public/media/products/43.png",
+    "webp": "/media/products/wildflower-trail-tee-white-02.webp"
+  },
+  {
+    "original": "public/media/products/43.1.jpg",
+    "webp": "/media/products/wildflower-trail-tee-white-03.webp"
+  },
+  {
+    "original": "public/media/products/44.png",
+    "webp": "/media/products/berry-blossom-kids-jumpsuit-berry-01.webp"
+  },
+  {
+    "original": "public/media/products/45.png",
+    "webp": "/media/products/berry-blossom-kids-jumpsuit-berry-02.webp"
+  },
+  {
+    "original": "public/media/products/46.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-01.webp"
+  },
+  {
+    "original": "public/media/products/51.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-02.webp"
+  },
+  {
+    "original": "public/media/products/55.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-03.webp"
+  },
+  {
+    "original": "public/media/products/58.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-04.webp"
+  },
+  {
+    "original": "public/media/products/47.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-ivory-01.webp"
+  },
+  {
+    "original": "public/media/products/50.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-ivory-02.webp"
+  },
+  {
+    "original": "public/media/products/54.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-ivory-03.webp"
+  },
+  {
+    "original": "public/media/products/57.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-ivory-04.webp"
+  },
+  {
+    "original": "public/media/products/48.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-lavender-01.webp"
+  },
+  {
+    "original": "public/media/products/52.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-lavender-02.webp"
+  },
+  {
+    "original": "public/media/products/56.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-lavender-03.webp"
+  },
+  {
+    "original": "public/media/products/60.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-lavender-04.webp"
+  },
+  {
+    "original": "public/media/products/49.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-sage-green-01.webp"
+  },
+  {
+    "original": "public/media/products/53.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-sage-green-02.webp"
+  },
+  {
+    "original": "public/media/products/59.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-sage-green-03.webp"
+  },
+  {
+    "original": "public/media/products/61.png",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-sage-green-04.webp"
+  },
+  {
+    "original": "public/media/products/62.webp",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/63.webp",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-white-02.webp"
+  },
+  {
+    "original": "public/media/products/64.webp",
+    "webp": "/media/products/bluebell-garden-embroidered-shirt-sky-blue-01.webp"
+  },
+  {
+    "original": "public/media/products/65.png",
+    "webp": "/media/products/teddy-bows-kids-vest-sage-green-01.webp"
+  },
+  {
+    "original": "public/media/products/66.png",
+    "webp": "/media/products/teddy-bows-kids-vest-sage-green-02.webp"
+  },
+  {
+    "original": "public/media/products/67.png",
+    "webp": "/media/products/golden-buttercup-shirt-dusty-rose-01.webp"
+  },
+  {
+    "original": "public/media/products/68.png",
+    "webp": "/media/products/golden-buttercup-shirt-dusty-rose-02.webp"
+  },
+  {
+    "original": "public/media/products/69.png",
+    "webp": "/media/products/golden-buttercup-shirt-ivory-01.webp"
+  },
+  {
+    "original": "public/media/products/70.png",
+    "webp": "/media/products/golden-buttercup-shirt-ivory-02.webp"
+  },
+  {
+    "original": "public/media/products/71.png",
+    "webp": "/media/products/golden-buttercup-shirt-sage-green-01.webp"
+  },
+  {
+    "original": "public/media/products/72.png",
+    "webp": "/media/products/golden-buttercup-shirt-sage-green-02.webp"
+  },
+  {
+    "original": "public/media/products/73.png",
+    "webp": "/media/products/golden-buttercup-shirt-sage-green-03.webp"
+  },
+  {
+    "original": "public/media/products/74.png",
+    "webp": "/media/products/golden-buttercup-shirt-lavender-01.webp"
+  },
+  {
+    "original": "public/media/products/75.png",
+    "webp": "/media/products/golden-buttercup-shirt-lavender-02.webp"
+  },
+  {
+    "original": "public/media/products/76.png",
+    "webp": "/media/products/golden-buttercup-shirt-lavender-03.webp"
+  },
+  {
+    "original": "public/media/products/77.png",
+    "webp": "/media/products/golden-buttercup-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/78.webp",
+    "webp": "/media/products/golden-buttercup-shirt-white-02.webp"
+  },
+  {
+    "original": "public/media/products/79.webp",
+    "webp": "/media/products/golden-buttercup-shirt-white-03.webp"
+  },
+  {
+    "original": "public/media/products/80.webp",
+    "webp": "/media/products/golden-buttercup-shirt-white-04.webp"
+  },
+  {
+    "original": "public/media/products/81.webp",
+    "webp": "/media/products/golden-buttercup-shirt-white-05.webp"
+  },
+  {
+    "original": "public/media/products/82.png",
+    "webp": "/media/products/golden-buttercup-shirt-white-06.webp"
+  },
+  {
+    "original": "public/media/products/83.png",
+    "webp": "/media/products/lemon-sky-blossom-shirt-lemon-yellow-01.webp"
+  },
+  {
+    "original": "public/media/products/83.1.jpg",
+    "webp": "/media/products/lemon-sky-blossom-shirt-lemon-yellow-02.webp"
+  },
+  {
+    "original": "public/media/products/85.png",
+    "webp": "/media/products/palm-escape-embroidered-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/86.webp",
+    "webp": "/media/products/palm-escape-embroidered-shirt-white-02.webp"
+  },
+  {
+    "original": "public/media/products/87.webp",
+    "webp": "/media/products/palm-escape-embroidered-shirt-white-03.webp"
+  },
+  {
+    "original": "public/media/products/84.JPG",
+    "webp": "/media/products/palm-escape-embroidered-shirt-white-04.webp"
+  },
+  {
+    "original": "public/media/products/90.png",
+    "webp": "/media/products/emerald-daisy-kids-co-ord-emerald-green-01.webp"
+  },
+  {
+    "original": "public/media/products/89.png",
+    "webp": "/media/products/emerald-daisy-kids-co-ord-emerald-green-02.webp"
+  },
+  {
+    "original": "public/media/products/88.png",
+    "webp": "/media/products/emerald-daisy-kids-co-ord-emerald-green-03.webp"
+  },
+  {
+    "original": "public/media/products/91.png",
+    "webp": "/media/products/everyday-grace-kurta-set-sand-01.webp"
+  },
+  {
+    "original": "public/media/products/92.png",
+    "webp": "/media/products/everyday-grace-kurta-set-olive-green-01.webp"
+  },
+  {
+    "original": "public/media/products/93.png",
+    "webp": "/media/products/everyday-grace-kurta-set-black-01.webp"
+  },
+  {
+    "original": "public/media/products/94.png",
+    "webp": "/media/products/everyday-grace-kurta-set-red-01.webp"
+  },
+  {
+    "original": "public/media/products/95.png",
+    "webp": "/media/products/everyday-grace-kurta-set-lavender-01.webp"
+  },
+  {
+    "original": "public/media/products/96.png",
+    "webp": "/media/products/everyday-grace-kurta-set-mustard-01.webp"
+  },
+  {
+    "original": "public/media/products/97.png",
+    "webp": "/media/products/everyday-grace-kurta-set-peach-01.webp"
+  },
+  {
+    "original": "public/media/products/98.png",
+    "webp": "/media/products/everyday-grace-kurta-set-white-01.webp"
+  },
+  {
+    "original": "public/media/products/99.webp",
+    "webp": "/media/products/ruby-drop-shirt-palazzo-set-white-brown-01.webp"
+  },
+  {
+    "original": "public/media/products/99.1.jpg",
+    "webp": "/media/products/ruby-drop-shirt-palazzo-set-white-brown-02.webp"
+  },
+  {
+    "original": "public/media/products/103.webp",
+    "webp": "/media/products/peach-blossom-co-ord-peach-pink-01.webp"
+  },
+  {
+    "original": "public/media/products/106.webp",
+    "webp": "/media/products/midnight-botanical-sketch-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/107.webp",
+    "webp": "/media/products/midnight-botanical-sketch-shirt-white-02.webp"
+  },
+  {
+    "original": "public/media/products/108.webp",
+    "webp": "/media/products/midnight-botanical-sketch-shirt-white-03.webp"
+  },
+  {
+    "original": "public/media/products/109.webp",
+    "webp": "/media/products/midnight-botanical-sketch-shirt-white-04.webp"
+  },
+  {
+    "original": "public/media/products/110.webp",
+    "webp": "/media/products/summer-fruit-sleeveless-shirt-ivory-01.webp"
+  },
+  {
+    "original": "public/media/products/111.webp",
+    "webp": "/media/products/summer-fruit-sleeveless-shirt-ivory-02.webp"
+  },
+  {
+    "original": "public/media/products/112.webp",
+    "webp": "/media/products/summer-fruit-sleeveless-shirt-ivory-03.webp"
+  },
+  {
+    "original": "public/media/products/113.png",
+    "webp": "/media/products/moonlit-daisy-garland-tee-black-01.webp"
+  },
+  {
+    "original": "public/media/products/114.png",
+    "webp": "/media/products/moonlit-daisy-garland-tee-black-02.webp"
+  },
+  {
+    "original": "public/media/products/115.webp",
+    "webp": "/media/products/moonlit-daisy-garland-tee-black-03.webp"
+  },
+  {
+    "original": "public/media/products/116.png",
+    "webp": "/media/products/moonlit-daisy-garland-tee-black-04.webp"
+  },
+  {
+    "original": "public/media/products/117.webp",
+    "webp": "/media/products/moonlit-daisy-garland-tee-black-05.webp"
+  },
+  {
+    "original": "public/media/products/118.webp",
+    "webp": "/media/products/wildflower-monogram-wreath-tee-black-01.webp"
+  },
+  {
+    "original": "public/media/products/119.webp",
+    "webp": "/media/products/wildflower-monogram-wreath-tee-black-02.webp"
+  },
+  {
+    "original": "public/media/products/119.1.jpg",
+    "webp": "/media/products/wildflower-monogram-wreath-tee-black-03.webp"
+  },
+  {
+    "original": "public/media/products/120.webp",
+    "webp": "/media/products/songbird-pocket-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/121.webp",
+    "webp": "/media/products/songbird-pocket-shirt-white-02.webp"
+  },
+  {
+    "original": "public/media/products/124.webp",
+    "webp": "/media/products/songbird-pocket-shirt-white-03.webp"
+  },
+  {
+    "original": "public/media/products/122.webp",
+    "webp": "/media/products/little-songbird-peplum-co-ord-natural-beige-01.webp"
+  },
+  {
+    "original": "public/media/products/123.webp",
+    "webp": "/media/products/little-songbird-peplum-co-ord-natural-beige-02.webp"
+  },
+  {
+    "original": "public/media/products/123.1.jpg",
+    "webp": "/media/products/little-songbird-peplum-co-ord-natural-beige-03.webp"
+  },
+  {
+    "original": "public/media/products/127.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-dusty-rose-01.webp"
+  },
+  {
+    "original": "public/media/products/128.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-dusty-rose-02.webp"
+  },
+  {
+    "original": "public/media/products/129.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-ivory-01.webp"
+  },
+  {
+    "original": "public/media/products/130.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-ivory-02.webp"
+  },
+  {
+    "original": "public/media/products/131.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-sage-green-01.webp"
+  },
+  {
+    "original": "public/media/products/132.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-sage-green-02.webp"
+  },
+  {
+    "original": "public/media/products/133.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-lavender-01.webp"
+  },
+  {
+    "original": "public/media/products/134.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-lavender-02.webp"
+  },
+  {
+    "original": "public/media/products/135.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-white-01.webp"
+  },
+  {
+    "original": "public/media/products/136.png",
+    "webp": "/media/products/regal-lion-embroidered-shirt-white-02.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1016-0.jpg",
+    "webp": "/media/products/midnight-web-original-01.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1016-1.png",
+    "webp": "/media/products/midnight-web-original-02.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-0.png",
+    "webp": "/media/products/peach-pink-daisy-peach-pink-01.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-1.png",
+    "webp": "/media/products/peach-pink-daisy-pastel-lemon-yellow-02.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-2.png",
+    "webp": "/media/products/peach-pink-daisy-powder-blue-03.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-3.png",
+    "webp": "/media/products/peach-pink-daisy-pastel-mint-green-04.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-4.png",
+    "webp": "/media/products/peach-pink-daisy-soft-levender-05.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-5.png",
+    "webp": "/media/products/peach-pink-daisy-peach-pink-06.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-6.png",
+    "webp": "/media/products/peach-pink-daisy-pastel-lemon-yellow-07.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-7.png",
+    "webp": "/media/products/peach-pink-daisy-powder-blue-08.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-8.png",
+    "webp": "/media/products/peach-pink-daisy-pastel-mint-green-09.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1022-9.png",
+    "webp": "/media/products/peach-pink-daisy-soft-levender-10.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1023-0.png",
+    "webp": "/media/products/forget-me-not-white-01.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1023-1.png",
+    "webp": "/media/products/forget-me-not-white-02.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1023-2.png",
+    "webp": "/media/products/forget-me-not-white-03.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1024-0.png",
+    "webp": "/media/products/artistic-muse-white-01.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1024-1.png",
+    "webp": "/media/products/artistic-muse-white-02.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1024-2.jpg",
+    "webp": "/media/products/artistic-muse-white-03.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-0.jpg",
+    "webp": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-01.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-1.jpg",
+    "webp": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-02.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-2.jpg",
+    "webp": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-03.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-3.jpg",
+    "webp": "/media/products/abstract-line-art-fuchisia-pink-shirt-and-white-plazoo-04.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-4.png",
+    "webp": "/media/products/abstract-line-art-peach-colour-05.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-5.jpg",
+    "webp": "/media/products/abstract-line-art-peach-colour-06.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-6.jpg",
+    "webp": "/media/products/abstract-line-art-baby-blue-07.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-7.jpg",
+    "webp": "/media/products/abstract-line-art-baby-blue-08.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-8.png",
+    "webp": "/media/products/abstract-line-art-soft-levender-09.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-9.jpg",
+    "webp": "/media/products/abstract-line-art-soft-levender-10.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-10.jpg",
+    "webp": "/media/products/abstract-line-art-peach-colour-11.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-11.jpg",
+    "webp": "/media/products/abstract-line-art-baby-blue-12.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1033-12.jpg",
+    "webp": "/media/products/abstract-line-art-soft-levender-13.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1034-0.jpg",
+    "webp": "/media/products/daisy-dream-beige-01.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1034-1.jpg",
+    "webp": "/media/products/daisy-dream-beige-02.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1034-2.png",
+    "webp": "/media/products/daisy-dream-beige-03.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1034-3.jpg",
+    "webp": "/media/products/daisy-dream-beige-04.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1036-0.jpg",
+    "webp": "/media/products/cherry-peplum-olive-green-01.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1036-1.jpg",
+    "webp": "/media/products/cherry-peplum-brown-02.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1036-2.jpg",
+    "webp": "/media/products/cherry-peplum-brown-03.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1036-3.jpg",
+    "webp": "/media/products/cherry-peplum-brown-04.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1036-4.jpg",
+    "webp": "/media/products/cherry-peplum-levender-05.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1036-5.jpg",
+    "webp": "/media/products/cherry-peplum-baby-pink-06.webp"
+  },
+  {
+    "original": ".local-backups/catalog-december-2026/preserved/1036-6.png",
+    "webp": "/media/products/cherry-peplum-brown-07.webp"
+  }
+]

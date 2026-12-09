@@ -1,3 +1,4 @@
+import { matchesProductSearch } from "../lib/product-search.js";
 import React, { useMemo, useState } from "react";
 
 import { X, SlidersHorizontal } from "lucide-react";
@@ -28,7 +29,7 @@ export function Shop({
       (p) =>
         (category === "All pieces" || p.category === category) &&
         p.price <= maxPrice &&
-        p.name.toLowerCase().includes(search.toLowerCase()),
+        matchesProductSearch(p, search),
     );
     if (sort === "Price: Low to High") list.sort((a, b) => a.price - b.price);
     if (sort === "Price: High to Low") list.sort((a, b) => b.price - a.price);

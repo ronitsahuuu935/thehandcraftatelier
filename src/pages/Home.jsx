@@ -1,3 +1,4 @@
+import { matchesProductSearch } from "../lib/product-search.js";
 import React from "react";
 
 import { Leaf, ArrowRight } from "lucide-react";
@@ -20,9 +21,7 @@ export function Home({
   loading = false,
 }) {
   const visible = productCatalog.filter(
-    (product) =>
-      product.category !== "Accessories" &&
-      product.name.toLowerCase().includes(search.toLowerCase()),
+    (product) => product.category !== "Accessories" && matchesProductSearch(product, search),
   );
   return (
     <main>
