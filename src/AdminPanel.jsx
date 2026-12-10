@@ -605,7 +605,9 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
       const [{ data, error }, { data: categoryRows, error: categoryError }] = await Promise.all([
         supabase
           .from("products")
-          .select("id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity")
+          .select(
+            "id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity,personalization_enabled",
+          )
           .eq("is_active", true)
           .order("id"),
         supabase.from("categories").select("name").order("name"),
@@ -818,6 +820,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         sizes,
         tag: String(form.get("tag") || "").trim() || null,
         description: String(form.get("description") || "").trim() || null,
+        personalization_enabled: form.get("personalization_enabled") === "on",
       };
       const productsTable = supabase.from("products");
       const query = editingProduct
@@ -828,7 +831,9 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
             stock_quantity: form.get("stock") === "" ? null : Number(form.get("stock")),
           });
       const { data, error } = await query
-        .select("id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity")
+        .select(
+          "id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity,personalization_enabled",
+        )
         .single();
       if (error) throw error;
       uploaded.length = 0;
@@ -2565,6 +2570,17 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                     name="description"
                     defaultValue={editingProduct?.description || ""}
                     placeholder="Product description"
+                  />
+                </label>
+                <label className="admin-toggle-row">
+                  <span>
+                    <strong>Allow personalization</strong>
+                    <small>Let customers add a name or short message on this product.</small>
+                  </span>
+                  <input
+                    name="personalization_enabled"
+                    type="checkbox"
+                    defaultChecked={editingProduct?.personalization_enabled === true}
                   />
                 </label>
                 {addingProduct && (

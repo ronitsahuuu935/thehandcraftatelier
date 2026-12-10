@@ -100,14 +100,6 @@ export function Header({
           Shirts
         </button>
         <button
-          onClick={() => {
-            goShop();
-            setMenuOpen(false);
-          }}
-        >
-          Personalized
-        </button>
-        <button
           className={page === "story" ? "active" : ""}
           onClick={() => {
             navigate("story");

@@ -36,7 +36,9 @@ const Checkout = lazy(() =>
 
 export function App() {
   const [productCatalog, setProductCatalog] = useState(products);
-  const [shopCategories, setShopCategories] = useState(() => [...new Set(products.map((p) => p.category))].sort());
+  const [shopCategories, setShopCategories] = useState(() =>
+    [...new Set(products.map((p) => p.category))].sort(),
+  );
   const [catalogLoading] = useState(false);
   const [adminMode, setAdminMode] = useState(() => window.location.hash === ADMIN_HASH);
   const [initialRoute] = useState(() => readRoute(window.location.hash, window.history.state));
@@ -81,10 +83,40 @@ export function App() {
       if (!error && data) setShopCategories(data.map((row) => row.name));
     };
     void loadCategories();
-    const channel = supabase.channel("shop-categories")
+    const channel = supabase
+      .channel("shop-categories")
       .on("postgres_changes", { event: "*", schema: "public", table: "categories" }, loadCategories)
       .subscribe();
-    return () => { active = false; void supabase.removeChannel(channel); };
+    return () => {
+      active = false;
+      void supabase.removeChannel(channel);
+    };
+  }, []);
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    const syncPersonalizationSettings = async () => {
+      const { data, error } = await supabase.from("products").select("id,personalization_enabled");
+      if (!active || error || !data) return;
+      const enabledById = new Map(
+        data.map((row) => [String(row.id), row.personalization_enabled === true]),
+      );
+      setProductCatalog((current) =>
+        current.map((product) => ({
+          ...product,
+          personalization_enabled: enabledById.get(String(product.id)) === true,
+        })),
+      );
+    };
+    void syncPersonalizationSettings();
+    const refresh = () => void syncPersonalizationSettings();
+    const interval = window.setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refresh);
+    };
   }, []);
   const navigation = useRef(null);
   const catalogRef = useRef(productCatalog);

@@ -199,14 +199,16 @@ export function ProductDetail({
             {product.description ||
               "Hand-embroidered with care, stitch by stitch. A little everyday beauty you can wear."}
           </p>
-          <label className="personal-label">
-            Personalization <span>Optional</span>
-            <input
-              value={personalization}
-              onChange={(e) => setPersonalization(e.target.value)}
-              placeholder="Add a name or short message"
-            />
-          </label>
+          {product.personalization_enabled && (
+            <label className="personal-label">
+              Personalization <span>Optional</span>
+              <input
+                value={personalization}
+                onChange={(e) => setPersonalization(e.target.value)}
+                placeholder="Add a name or short message"
+              />
+            </label>
+          )}
           <div className="option-label">Quantity</div>
           <div className="quantity">
             <button aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))}>

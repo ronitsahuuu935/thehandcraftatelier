@@ -72,6 +72,7 @@ const catalogFromRow = (row) => ({
       : [{ src: imageUrl(row.image_url) || "/media/images/logo.webp" }],
   sizes: Array.isArray(row.sizes) && row.sizes.length ? row.sizes : AVAILABLE_SIZES,
   stock_quantity: row.stock_quantity ?? null,
+  personalization_enabled: row.personalization_enabled === true,
 });
 
 export {

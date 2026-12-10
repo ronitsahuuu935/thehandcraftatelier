@@ -2329,6 +2329,49 @@
   color: var(--admin-muted);
   font-size: 9px;
 }
+.admin-product-editor .admin-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--admin-line);
+  border-radius: 7px;
+  background: #faf8f2;
+}
+.admin-toggle-row strong {
+  color: var(--admin-ink);
+  font-size: 11px;
+}
+.admin-product-editor .admin-toggle-row input[type="checkbox"] {
+  appearance: none;
+  flex: 0 0 38px;
+  width: 38px;
+  min-height: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: #c9c6bd;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+.admin-product-editor .admin-toggle-row input[type="checkbox"]::before {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  transition: transform 160ms ease;
+}
+.admin-product-editor .admin-toggle-row input[type="checkbox"]:checked {
+  background: #536449;
+}
+.admin-product-editor .admin-toggle-row input[type="checkbox"]:checked::before {
+  transform: translateX(16px);
+}
 .admin-modal-close {
   position: absolute;
   top: 14px;
