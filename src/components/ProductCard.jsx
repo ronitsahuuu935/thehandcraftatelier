@@ -157,22 +157,24 @@ export function ProductCard({ product, onOpen, onAdd, onBuyNow, isWishlisted, on
             </button>
           ))}
         </div>
-        <button
-          className="quick-add"
-          disabled={!canPurchase(product)}
-          onClick={() => onAdd({ ...product, size, color: color || null })}
-        >
-          {canPurchase(product) ? "Add to bag" : "Out of stock"} <Plus size={13} />
-        </button>
-        {onBuyNow && (
+        <div className="product-card-cta">
           <button
-            className="quick-buy"
+            className="quick-add"
             disabled={!canPurchase(product)}
-            onClick={() => onBuyNow({ ...product, size, color: color || null })}
+            onClick={() => onAdd({ ...product, size, color: color || null })}
           >
-            Buy now
+            {canPurchase(product) ? "Add to bag" : "Out of stock"} <Plus size={13} />
           </button>
-        )}
+          {onBuyNow && (
+            <button
+              className="quick-buy"
+              disabled={!canPurchase(product)}
+              onClick={() => onBuyNow({ ...product, size, color: color || null })}
+            >
+              Buy now
+            </button>
+          )}
+        </div>
       </div>
     </article>
   );
