@@ -9,6 +9,7 @@ const ContactUs = lazy(() => import("./ContactUs"));
 
 import { SOCIAL, AVAILABLE_SIZES, products } from "./data/storefront.js";
 import { cartAvailabilityError } from "./lib/inventory.js";
+import { initializeMetaPixel, trackMetaEvent, trackMetaPurchaseOnce } from "./lib/meta-pixel.js";
 import { productIdFromHash } from "./lib/product-sharing.js";
 import { createNavigation, readRoute } from "./lib/navigation.js";
 
@@ -74,6 +75,28 @@ export function App() {
     const orderId = new URLSearchParams(window.location.search).get("order_id");
     return orderId ? { orderId, status: "verifying" } : null;
   });
+  useEffect(() => {
+    initializeMetaPixel();
+  }, []);
+  useEffect(() => {
+    trackMetaEvent("PageView");
+  }, [page, category]);
+  useEffect(() => {
+    if (page === "product" && selectedProduct) {
+      trackMetaEvent("ViewContent", {
+        content_ids: [String(selectedProduct.id)],
+        content_name: selectedProduct.name,
+        content_type: "product",
+        value: Number(selectedProduct.price || 0),
+        currency: "INR",
+      });
+    }
+  }, [page, selectedProduct?.id]);
+  useEffect(() => {
+    if (cashfreeReturn?.status === "paid") {
+      trackMetaPurchaseOnce(cashfreeReturn.orderId, cashfreeReturn.amount);
+    }
+  }, [cashfreeReturn?.status, cashfreeReturn?.orderId, cashfreeReturn?.amount]);
   useEffect(() => {
     if (!supabase) return;
     let active = true;
@@ -288,6 +311,19 @@ export function App() {
       const catalogItem = productCatalog.find((product) => product.id === item.id);
       return { ...(catalogItem || {}), ...item, quantity: item.quantity || 1 };
     });
+    trackMetaEvent("InitiateCheckout", {
+      content_ids: checkoutItems.map((item) => String(item.id)),
+      contents: checkoutItems.map((item) => ({
+        id: String(item.id),
+        quantity: item.quantity || 1,
+      })),
+      num_items: checkoutItems.reduce((total, item) => total + (item.quantity || 1), 0),
+      value: checkoutItems.reduce(
+        (total, item) => total + Number(item.price || 0) * (item.quantity || 1),
+        0,
+      ),
+      currency: "INR",
+    });
     navigation.current.navigate({
       page: "checkout",
       checkoutItem: { items: checkoutItems },
@@ -302,6 +338,13 @@ export function App() {
   const addToCart = (product) => {
     const error = cartAvailabilityError([...cart, product], productCatalog);
     if (error) return window.alert(error);
+    trackMetaEvent("AddToCart", {
+      content_ids: [String(product.id)],
+      content_name: product.name,
+      content_type: "product",
+      value: Number(product.price || 0) * (product.quantity || 1),
+      currency: "INR",
+    });
     setCart((old) => {
       const match = old.findIndex(
         (item) =>
