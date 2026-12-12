@@ -1,5 +1,5 @@
 import { CheckoutCoupons } from "../components/StoreCoupons.jsx";
-import { categoryDiscount } from "../lib/discounts.js";
+import { categoryDiscount, meetsMinimumPurchase } from "../lib/discounts.js";
 import React, { useEffect, useState } from "react";
 
 import { Leaf, ArrowRight, ArrowLeft, Truck, Check, MapPin } from "lucide-react";
@@ -54,7 +54,9 @@ export function Checkout({
     const { data: discount, error } = supabase
       ? await supabase
           .from("discounts")
-          .select("code,name,type,value,applicable_to,valid_from,valid_until")
+          .select(
+            "code,name,type,value,applicable_to,minimum_purchase_amount,valid_from,valid_until",
+          )
           .eq("code", code)
           .maybeSingle()
       : { data: null, error: new Error("Supabase is not configured.") };
@@ -93,6 +95,13 @@ export function Checkout({
       return;
     }
     const coupon = { ...discount, code, type, value };
+    if (!meetsMinimumPurchase(coupon, orderTotal)) {
+      setAppliedCoupon(null);
+      setCouponMessage(
+        `This coupon requires a minimum purchase of ${money(Number(discount.minimum_purchase_amount))}.`,
+      );
+      return;
+    }
     if (!categoryDiscount(coupon, checkoutItems)) {
       setAppliedCoupon(null);
       setCouponMessage("This coupon does not apply to the items in your cart.");

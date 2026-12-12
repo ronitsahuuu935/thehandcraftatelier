@@ -33,6 +33,8 @@ The contact form opens a prepared email in the visitor's email app. It does not 
 
 The local catalog is a fallback. Product changes from Supabase are loaded by the application, so changing local fallback prices does not change the shared catalog.
 
+Coupon codes can optionally require a minimum cart subtotal, calculated before discounts and shipping. Apply `supabase/migrations/20261212213000_discount_minimum_purchase.sql` before using this field in the admin panel.
+
 ## Formatting and validation
 
 ```sh

@@ -22,3 +22,8 @@ export function categoryDiscount(coupon, items) {
     coupon.type === "Percentage" ? (eligible * coupon.value) / 100 : Number(coupon.value),
   );
 }
+
+export function meetsMinimumPurchase(coupon, subtotal) {
+  const minimum = Number(coupon?.minimum_purchase_amount ?? coupon?.minimumPurchaseAmount ?? 0);
+  return Number.isFinite(minimum) && minimum >= 0 && Number(subtotal) >= minimum;
+}

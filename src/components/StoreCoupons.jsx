@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
-import { categoryDiscount, discountCategories } from "../lib/discounts.js";
+import { categoryDiscount, discountCategories, meetsMinimumPurchase } from "../lib/discounts.js";
 import { money } from "../lib/format.js";
 
 function useActiveCoupons() {
@@ -12,7 +12,7 @@ function useActiveCoupons() {
       const today = new Date().toISOString().slice(0, 10);
       const { data, error } = await supabase
         .from("discounts")
-        .select("code,type,value,applicable_to,valid_from,valid_until")
+        .select("code,type,value,applicable_to,minimum_purchase_amount,valid_from,valid_until")
         .order("code")
         .abortSignal(controller.signal);
       if (error || controller.signal.aborted) return;
@@ -48,7 +48,14 @@ export function CouponList({ coupons, items, onApply, appliedCode }) {
       <ul className="store-coupon-list">
         {coupons.map((coupon) => {
           const categories = discountCategories(coupon.applicable_to);
-          const eligible = !items || categoryDiscount(coupon, items) > 0;
+          const subtotal =
+            items?.reduce(
+              (total, item) => total + Number(item.unit_price ?? item.price) * (item.quantity ?? 1),
+              0,
+            ) ?? 0;
+          const minimumMet = !items || meetsMinimumPurchase(coupon, subtotal);
+          const appliesToItems = !items || categoryDiscount(coupon, items) > 0;
+          const eligible = minimumMet && appliesToItems;
           return (
             <li key={coupon.code}>
               <div>
@@ -57,7 +64,16 @@ export function CouponList({ coupons, items, onApply, appliedCode }) {
                   {coupon.type === "Percentage" ? coupon.value + "%" : money(Number(coupon.value))}{" "}
                   off · {categories.join(", ") || "All products"}
                 </small>
-                {!eligible && <small>No matching items in your cart</small>}
+                {Number(coupon.minimum_purchase_amount) > 0 && (
+                  <small>Minimum purchase: {money(Number(coupon.minimum_purchase_amount))}</small>
+                )}
+                {!minimumMet ? (
+                  <small>
+                    Cart subtotal must reach {money(Number(coupon.minimum_purchase_amount))}
+                  </small>
+                ) : (
+                  !appliesToItems && <small>No matching items in your cart</small>
+                )}
               </div>
               {onApply ? (
                 <button

@@ -67,6 +67,20 @@ function isAtelierLogo(source) {
   return /(?:^|\/)logo\.webp(?:[?#].*)?$/i.test(String(source || ""));
 }
 
+function discountErrorNotice(error) {
+  const message = String(error?.message || "Unknown database error.");
+  if (error?.code === "42501" || /row-level security/i.test(message)) {
+    return "This account needs admin access in public.admin_users. Run the admin grant query in supabase/migrations/20261029_products_admin.sql, then retry.";
+  }
+  if (error?.code === "PGRST204" && /minimum_purchase_amount/i.test(message)) {
+    return "Run supabase/migrations/20261212213000_discount_minimum_purchase.sql to enable coupon minimum purchases.";
+  }
+  if (["42P01", "PGRST205"].includes(error?.code)) {
+    return "The discounts table is missing. Run supabase/migrations/20261101210000_discounts.sql in the correct Supabase project.";
+  }
+  return message;
+}
+
 function orderItemProduct(item, catalog) {
   const byId = catalog.find((product) => String(product.id) === String(item.product_id));
   if (byId) return byId;
@@ -228,7 +242,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
       if (!alive) return;
       if (error) {
         console.error("Could not load shared discounts.", error.message);
-        setNotice("Could not load shared discounts. Apply the discounts migration in Supabase.");
+        setNotice(`Could not load shared discounts: ${discountErrorNotice(error)}`);
         setDiscountsReady(true);
         return;
       }
@@ -260,7 +274,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         .upsert(discountToRow(discount), { onConflict: "code" });
       if (error) {
         console.error("Could not save shared discount.", error.message);
-        setNotice("Could not save the shared discount. Apply the discounts migration in Supabase.");
+        setNotice(`Could not save the shared discount: ${discountErrorNotice(error)}`);
         return false;
       }
     }
@@ -2043,6 +2057,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                           <th>Type</th>
                           <th>Value</th>
                           <th>Applicable To</th>
+                          <th>Minimum Purchase</th>
                           <th>Valid Until</th>
                           <th>Status</th>
                           <th>Actions</th>
@@ -2061,6 +2076,11 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                               <td>{d.displayValue || d.value}</td>
                               <td>
                                 {discountCategories(d.applicableTo).join(", ") || "All Products"}
+                              </td>
+                              <td>
+                                {Number(d.minimumPurchaseAmount) > 0
+                                  ? money(Number(d.minimumPurchaseAmount))
+                                  : "—"}
                               </td>
                               <td>{d.until}</td>
                               <td>
@@ -2113,6 +2133,10 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                       type,
                       value: numericValue,
                       displayValue: numericValue + (type === "Percentage" ? "%" : ""),
+                      minimumPurchaseAmount:
+                        String(f.get("minimumPurchaseAmount") || "").trim() === ""
+                          ? null
+                          : Number(f.get("minimumPurchaseAmount")),
                       until: String(f.get("until") || "").trim() || "No expiry",
                       status: "Active",
                       from: String(f.get("from") || ""),
@@ -2174,6 +2198,17 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                     categories={categories}
                     selected={discountCategories(editingDiscount?.applicableTo)}
                   />
+                  <label>
+                    Minimum Purchase (optional)
+                    <input
+                      name="minimumPurchaseAmount"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      defaultValue={editingDiscount?.minimumPurchaseAmount ?? ""}
+                      placeholder="No minimum"
+                    />
+                  </label>
                   <div className="admin-form-grid">
                     {" "}
                     <label>

@@ -1,4 +1,5 @@
-import { categoryDiscount } from "../../../src/lib/discounts.js";
+import { categoryDiscount, meetsMinimumPurchase } from "../../../src/lib/discounts.js";
+import { money } from "../../../src/lib/format.js";
 import { shippingCostFor } from "../../../src/lib/shipping.js";
 import crypto from "node:crypto";
 import { cartAvailabilityError } from "../../../src/lib/inventory.js";
@@ -126,7 +127,7 @@ export default async function createCashfreeOrder(request, response) {
     const couponCode = clean(details.coupon_code).toUpperCase();
     const { data: savedCoupon, error: couponError } = await admin
       .from("discounts")
-      .select("code,type,value,applicable_to,valid_from,valid_until")
+      .select("code,type,value,applicable_to,minimum_purchase_amount,valid_from,valid_until")
       .eq("code", couponCode)
       .maybeSingle();
     if (couponError) {
@@ -149,6 +150,11 @@ export default async function createCashfreeOrder(request, response) {
       return response
         .status(400)
         .json({ error: "The coupon details are invalid. Please apply the coupon again." });
+    }
+    if (!meetsMinimumPurchase(savedCoupon, subtotal)) {
+      return response.status(400).json({
+        error: `This coupon requires a minimum purchase of ${money(Number(savedCoupon.minimum_purchase_amount))}.`,
+      });
     }
     discount = categoryDiscount(savedCoupon, orderItems);
     if (!discount)
