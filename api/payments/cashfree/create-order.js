@@ -1,6 +1,6 @@
 import { categoryDiscount, meetsMinimumPurchase } from "../../../src/lib/discounts.js";
 import { money } from "../../../src/lib/format.js";
-import { shippingCostFor } from "../../../src/lib/shipping.js";
+import { shippingCostForCoupon } from "../../../src/lib/shipping.js";
 import crypto from "node:crypto";
 import { cartAvailabilityError } from "../../../src/lib/inventory.js";
 import {
@@ -123,11 +123,14 @@ export default async function createCashfreeOrder(request, response) {
     Math.round(orderItems.reduce((sum, item) => sum + item.unit_price * item.quantity, 0) * 100) /
     100;
   let discount = 0;
+  let savedCoupon = null;
   if (coupon) {
     const couponCode = clean(details.coupon_code).toUpperCase();
-    const { data: savedCoupon, error: couponError } = await admin
+    const { data: couponRow, error: couponError } = await admin
       .from("discounts")
-      .select("code,type,value,applicable_to,minimum_purchase_amount,valid_from,valid_until")
+      .select(
+        "code,type,value,applicable_to,minimum_purchase_amount,free_shipping,valid_from,valid_until",
+      )
       .eq("code", couponCode)
       .maybeSingle();
     if (couponError) {
@@ -136,6 +139,7 @@ export default async function createCashfreeOrder(request, response) {
         .status(500)
         .json({ error: "We could not verify the coupon. Please try again." });
     }
+    savedCoupon = couponRow;
     const couponValue = Number(savedCoupon?.value);
     const today = new Date().toISOString().slice(0, 10);
     if (
@@ -163,7 +167,7 @@ export default async function createCashfreeOrder(request, response) {
         .json({ error: "This coupon does not apply to the items in your cart." });
   }
   const discountedSubtotal = Math.round((subtotal - discount) * 100) / 100;
-  const shippingCost = shippingCostFor(discountedSubtotal, city);
+  const shippingCost = shippingCostForCoupon(discountedSubtotal, city, savedCoupon);
   const total = Math.round((discountedSubtotal + shippingCost) * 100) / 100;
   if (!Number.isFinite(total) || discountedSubtotal < 200)
     return response

@@ -53,6 +53,7 @@ const discountFromRow = (row) => ({
   applicableTo: row.applicable_to || "All Products",
   minimumPurchaseAmount:
     row.minimum_purchase_amount == null ? "" : Number(row.minimum_purchase_amount),
+  freeShipping: row.free_shipping === true,
 });
 const discountToRow = (discount) => ({
   code: String(discount.code).trim().toUpperCase(),
@@ -64,6 +65,7 @@ const discountToRow = (discount) => ({
     discount.minimumPurchaseAmount === "" || discount.minimumPurchaseAmount == null
       ? null
       : Number(discount.minimumPurchaseAmount),
+  free_shipping: Boolean(discount.freeShipping),
   valid_from: discount.from || null,
   valid_until: discount.until && discount.until !== "No expiry" ? discount.until : null,
 });

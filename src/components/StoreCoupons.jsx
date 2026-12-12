@@ -12,7 +12,9 @@ function useActiveCoupons() {
       const today = new Date().toISOString().slice(0, 10);
       const { data, error } = await supabase
         .from("discounts")
-        .select("code,type,value,applicable_to,minimum_purchase_amount,valid_from,valid_until")
+        .select(
+          "code,type,value,applicable_to,minimum_purchase_amount,free_shipping,valid_from,valid_until",
+        )
         .order("code")
         .abortSignal(controller.signal);
       if (error || controller.signal.aborted) return;
@@ -64,6 +66,7 @@ export function CouponList({ coupons, items, onApply, appliedCode }) {
                   {coupon.type === "Percentage" ? coupon.value + "%" : money(Number(coupon.value))}{" "}
                   off · {categories.join(", ") || "All products"}
                 </small>
+                {coupon.free_shipping && <small>Free shipping included</small>}
                 {Number(coupon.minimum_purchase_amount) > 0 && (
                   <small>Minimum purchase: {money(Number(coupon.minimum_purchase_amount))}</small>
                 )}

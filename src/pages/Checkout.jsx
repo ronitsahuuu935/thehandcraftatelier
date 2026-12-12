@@ -7,7 +7,7 @@ import { googleMapsApiKey, supabase } from "../lib/supabase";
 
 import { INDIAN_STATES_AND_UTS } from "../data/locations.js";
 import { money } from "../lib/format.js";
-import { shippingCostFor } from "../lib/shipping.js";
+import { shippingCostForCoupon } from "../lib/shipping.js";
 import { loadCashfree } from "../lib/load-cashfree.js";
 
 import { GoogleSignInScreen } from "../components/GoogleSignInScreen.jsx";
@@ -46,7 +46,7 @@ export function Checkout({
   );
   const discountAmount = categoryDiscount(appliedCoupon, checkoutItems);
   const discountedSubtotal = Math.max(0, Math.round((orderTotal - discountAmount) * 100) / 100);
-  const shippingCost = shippingCostFor(discountedSubtotal, city);
+  const shippingCost = shippingCostForCoupon(discountedSubtotal, city, appliedCoupon);
   const payableTotal = Math.round((discountedSubtotal + shippingCost) * 100) / 100;
   const applyCoupon = async (requestedCode = couponCode) => {
     const code = requestedCode.trim().toUpperCase();
@@ -55,7 +55,7 @@ export function Checkout({
       ? await supabase
           .from("discounts")
           .select(
-            "code,name,type,value,applicable_to,minimum_purchase_amount,valid_from,valid_until",
+            "code,name,type,value,applicable_to,minimum_purchase_amount,free_shipping,valid_from,valid_until",
           )
           .eq("code", code)
           .maybeSingle()
@@ -569,7 +569,9 @@ export function Checkout({
                 </div>
               )}
               <div className="checkout-cost-row">
-                <span>Shipping</span>
+                <span>
+                  {appliedCoupon?.free_shipping ? "Shipping (Free with coupon)" : "Shipping"}
+                </span>
                 <strong>{money(shippingCost)}</strong>
               </div>
               <div className="checkout-total">

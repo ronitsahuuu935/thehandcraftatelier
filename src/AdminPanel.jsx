@@ -75,6 +75,9 @@ function discountErrorNotice(error) {
   if (error?.code === "PGRST204" && /minimum_purchase_amount/i.test(message)) {
     return "Run supabase/migrations/20261212213000_discount_minimum_purchase.sql to enable coupon minimum purchases.";
   }
+  if (error?.code === "PGRST204" && /free_shipping/i.test(message)) {
+    return "Run supabase/migrations/20261212220000_discount_free_shipping.sql to enable free-shipping coupons.";
+  }
   if (["42P01", "PGRST205"].includes(error?.code)) {
     return "The discounts table is missing. Run supabase/migrations/20261101210000_discounts.sql in the correct Supabase project.";
   }
@@ -2058,6 +2061,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                           <th>Value</th>
                           <th>Applicable To</th>
                           <th>Minimum Purchase</th>
+                          <th>Free Shipping</th>
                           <th>Valid Until</th>
                           <th>Status</th>
                           <th>Actions</th>
@@ -2082,6 +2086,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                                   ? money(Number(d.minimumPurchaseAmount))
                                   : "—"}
                               </td>
+                              <td>{d.freeShipping ? "Yes" : "No"}</td>
                               <td>{d.until}</td>
                               <td>
                                 <Status>{d.status}</Status>
@@ -2137,6 +2142,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                         String(f.get("minimumPurchaseAmount") || "").trim() === ""
                           ? null
                           : Number(f.get("minimumPurchaseAmount")),
+                      freeShipping: f.get("freeShipping") === "on",
                       until: String(f.get("until") || "").trim() || "No expiry",
                       status: "Active",
                       from: String(f.get("from") || ""),
@@ -2207,6 +2213,14 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                       step="0.01"
                       defaultValue={editingDiscount?.minimumPurchaseAmount ?? ""}
                       placeholder="No minimum"
+                    />
+                  </label>
+                  <label className="admin-discount-free-shipping">
+                    <span>Free shipping</span>
+                    <input
+                      name="freeShipping"
+                      type="checkbox"
+                      defaultChecked={editingDiscount?.freeShipping === true}
                     />
                   </label>
                   <div className="admin-form-grid">
