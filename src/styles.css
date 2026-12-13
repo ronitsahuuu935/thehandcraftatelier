@@ -5228,8 +5228,12 @@ img {
 
 @media (max-width: 620px) {
   .brandbar {
+    height: auto;
+    min-height: 76px;
     grid-template-columns: 30px minmax(0, 1fr) auto;
-    gap: clamp(3px, 1.2vw, 6px);
+    grid-template-rows: 52px 42px;
+    column-gap: clamp(3px, 1.2vw, 6px);
+    row-gap: 8px;
     padding-right: 3%;
     padding-left: 3%;
   }
@@ -5313,9 +5317,25 @@ img {
     display: flex;
     grid-column: 1 / -1;
     grid-row: 2;
+    justify-self: center;
+    width: 92%;
     max-width: none;
-    margin-top: 10px;
-    padding: 8px 0;
+    min-width: 0;
+    height: 42px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fffdf9;
+    gap: 9px;
+  }
+  .brandbar .search-inline svg {
+    flex: 0 0 auto;
+  }
+  .brandbar .search-inline input {
+    min-width: 0;
+    flex: 1;
+    font-size: 12px;
   }
   .brandbar .header-actions {
     grid-column: 3;
