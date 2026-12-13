@@ -9,6 +9,7 @@ const ContactUs = lazy(() => import("./ContactUs"));
 
 import { SOCIAL, AVAILABLE_SIZES, products } from "./data/storefront.js";
 import { cartAvailabilityError } from "./lib/inventory.js";
+import { syncProductVisibility } from "./lib/catalog.js";
 import { initializeMetaPixel, trackMetaEvent, trackMetaPurchaseOnce } from "./lib/meta-pixel.js";
 import { productIdFromHash } from "./lib/product-sharing.js";
 import { createNavigation, readRoute } from "./lib/navigation.js";
@@ -40,7 +41,8 @@ export function App() {
   const [shopCategories, setShopCategories] = useState(() =>
     [...new Set(products.map((p) => p.category))].sort(),
   );
-  const [catalogLoading] = useState(false);
+  const [catalogLoading, setCatalogLoading] = useState(Boolean(supabase));
+  const [catalogError, setCatalogError] = useState("");
   const [adminMode, setAdminMode] = useState(() => window.location.hash === ADMIN_HASH);
   const [initialRoute] = useState(() => readRoute(window.location.hash, window.history.state));
   const [page, setPage] = useState(initialRoute.page);
@@ -71,6 +73,7 @@ export function App() {
   const [user, setUser] = useState(null);
   const [customerProfile, setCustomerProfile] = useState(null);
   const [authLoading, setAuthLoading] = useState(Boolean(supabase));
+  const catalogHasLoaded = useRef(false);
   const [cashfreeReturn, setCashfreeReturn] = useState(() => {
     const orderId = new URLSearchParams(window.location.search).get("order_id");
     return orderId ? { orderId, status: "verifying" } : null;
@@ -118,25 +121,41 @@ export function App() {
   useEffect(() => {
     if (!supabase) return;
     let active = true;
-    const syncPersonalizationSettings = async () => {
-      const { data, error } = await supabase.from("products").select("id,personalization_enabled");
-      if (!active || error || !data) return;
-      const enabledById = new Map(
-        data.map((row) => [String(row.id), row.personalization_enabled === true]),
+    const syncProductCatalog = async () => {
+      const { data, error } = await supabase
+        .from("products")
+        .select("id,is_active,personalization_enabled");
+      if (!active) return;
+      if (error || !data) {
+        console.error("Could not sync storefront product availability.", error?.message);
+        if (!catalogHasLoaded.current) {
+          setProductCatalog([]);
+          setCatalogError("Products are temporarily unavailable. Please refresh and try again.");
+          setCatalogLoading(false);
+        }
+        return;
+      }
+      catalogHasLoaded.current = true;
+      setCatalogError("");
+      const hiddenIds = new Set(
+        data.filter((product) => product.is_active === false).map((product) => String(product.id)),
       );
-      setProductCatalog((current) =>
-        current.map((product) => ({
-          ...product,
-          personalization_enabled: enabledById.get(String(product.id)) === true,
-        })),
-      );
+      setProductCatalog((current) => syncProductVisibility(current, data));
+      if (hiddenIds.size)
+        setCart((current) => current.filter((item) => !hiddenIds.has(String(item.id))));
+      setCatalogLoading(false);
     };
-    void syncPersonalizationSettings();
-    const refresh = () => void syncPersonalizationSettings();
+    void syncProductCatalog();
+    const refresh = () => void syncProductCatalog();
+    const channel = supabase
+      .channel("store-product-visibility")
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "products" }, refresh)
+      .subscribe();
     const interval = window.setInterval(refresh, 30000);
     window.addEventListener("focus", refresh);
     return () => {
       active = false;
+      void supabase.removeChannel(channel);
       window.clearInterval(interval);
       window.removeEventListener("focus", refresh);
     };
@@ -369,7 +388,15 @@ export function App() {
         : [...current, Number(product.id)],
     );
   const isWishlisted = (id) => wishlistIds.includes(Number(id));
-  const wishlistProducts = productCatalog.filter((product) => isWishlisted(product.id));
+  const storefrontCatalog = catalogLoading ? [] : productCatalog;
+  const storefrontSelectedProduct = storefrontCatalog.find(
+    (product) => product.id === selectedProduct?.id,
+  );
+  const wishlistProducts = storefrontCatalog.filter((product) => isWishlisted(product.id));
+  const checkoutAvailabilityError =
+    checkoutItem && !catalogLoading
+      ? cartAvailabilityError(checkoutItem.items || [checkoutItem], productCatalog)
+      : "";
   useEffect(() => {
     localStorage.setItem("atelier-wishlist", JSON.stringify(wishlistIds));
   }, [wishlistIds]);
@@ -432,6 +459,11 @@ export function App() {
         onWishlist={() => navigate("wishlist")}
         user={user}
       />
+      {catalogError && (
+        <p className="section-wrap" role="alert">
+          {catalogError}
+        </p>
+      )}
       <Suspense
         fallback={
           <main className="section-wrap" style={{ minHeight: "100vh" }} role="status">
@@ -504,7 +536,7 @@ export function App() {
                 onBuyNow={buyNow}
                 goShop={goShop}
                 search={search}
-                productCatalog={productCatalog}
+                productCatalog={storefrontCatalog}
                 isWishlisted={isWishlisted}
                 onToggleWishlist={toggleWishlist}
               />
@@ -521,39 +553,43 @@ export function App() {
                 search={search}
                 category={category}
                 setCategory={goShop}
-                productCatalog={productCatalog}
+                productCatalog={storefrontCatalog}
                 categories={shopCategories}
                 isWishlisted={isWishlisted}
                 onToggleWishlist={toggleWishlist}
               />
             )}
-            {page === "product" && !selectedProduct && (
+            {page === "product" && (catalogLoading || !storefrontSelectedProduct) && (
               <main
                 className="section-wrap empty-state"
                 style={catalogLoading ? { minHeight: "100vh" } : undefined}
               >
                 <p>
-                  {catalogLoading ? "Loading product…" : "This product is no longer available."}
+                  {catalogLoading
+                    ? "Checking product availability…"
+                    : catalogError || "This product is no longer available."}
                 </p>
-                <button className="btn primary" onClick={() => goShop()}>
-                  Browse products
-                </button>
+                {!catalogLoading && (
+                  <button className="btn primary" onClick={() => goShop()}>
+                    Browse products
+                  </button>
+                )}
               </main>
             )}
-            {page === "product" && selectedProduct && (
+            {page === "product" && storefrontSelectedProduct && !catalogLoading && (
               <ProductDetail
-                key={selectedProduct.id}
-                product={selectedProduct}
+                key={storefrontSelectedProduct.id}
+                product={storefrontSelectedProduct}
                 onAdd={addToCart}
                 onBuyNow={buyNow}
                 navigate={navigate}
                 goShop={goShop}
-                productCatalog={productCatalog}
+                productCatalog={storefrontCatalog}
                 isWishlisted={isWishlisted}
                 onToggleWishlist={toggleWishlist}
               />
             )}
-            {page === "wishlist" && (
+            {page === "wishlist" && !catalogLoading && (
               <Wishlist
                 products={wishlistProducts}
                 onOpen={(p) => navigate("product", p)}
@@ -577,7 +613,23 @@ export function App() {
                   <GoogleSignInScreen onGoogleSignIn={signInWithGoogle} />
                 </main>
               ))}
-            {page === "checkout" && checkoutItem && (
+            {page === "checkout" && checkoutItem && catalogLoading && (
+              <main className="section-wrap" role="status">
+                Checking product availability…
+              </main>
+            )}
+            {page === "checkout" && checkoutItem && checkoutAvailabilityError && (
+              <main className="section-wrap empty-state" role="alert">
+                <p>{checkoutAvailabilityError}</p>
+                <button className="btn primary" onClick={() => goShop()}>
+                  Return to the shop
+                </button>
+              </main>
+            )}
+            {page === "checkout" &&
+              checkoutItem &&
+              !catalogLoading &&
+              !checkoutAvailabilityError && (
               <Checkout
                 item={checkoutItem}
                 user={user}

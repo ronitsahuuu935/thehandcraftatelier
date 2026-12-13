@@ -21,9 +21,11 @@ export function Home({
   onToggleWishlist,
   loading = false,
 }) {
-  const visible = productCatalog.filter(
-    (product) => product.category !== "Accessories" && matchesProductSearch(product, search),
-  );
+  const visible = loading
+    ? []
+    : productCatalog.filter(
+        (product) => product.category !== "Accessories" && matchesProductSearch(product, search),
+      );
   return (
     <main>
       <section className="hero">
@@ -106,14 +108,18 @@ export function Home({
             View all <ArrowRight size={15} />
           </button>
         </div>
-        <ProductGrid
-          items={visible.slice(0, 4)}
-          onOpen={onOpen}
-          onAdd={onAdd}
-          onBuyNow={onBuyNow}
-          isWishlisted={isWishlisted}
-          onToggleWishlist={onToggleWishlist}
-        />
+        {loading ? (
+          <p role="status">Checking current collection…</p>
+        ) : (
+          <ProductGrid
+            items={visible.slice(0, 4)}
+            onOpen={onOpen}
+            onAdd={onAdd}
+            onBuyNow={onBuyNow}
+            isWishlisted={isWishlisted}
+            onToggleWishlist={onToggleWishlist}
+          />
+        )}
       </section>
       <section className="section-wrap">
         <div className="section-heading">
@@ -126,14 +132,18 @@ export function Home({
             View all <ArrowRight size={15} />
           </button>
         </div>
-        <ProductGrid
-          items={visible.slice(4, 8).length ? visible.slice(4, 8) : visible.slice(0, 4)}
-          onOpen={onOpen}
-          onAdd={onAdd}
-          onBuyNow={onBuyNow}
-          isWishlisted={isWishlisted}
-          onToggleWishlist={onToggleWishlist}
-        />
+        {loading ? (
+          <p role="status">Checking current collection…</p>
+        ) : (
+          <ProductGrid
+            items={visible.slice(4, 8).length ? visible.slice(4, 8) : visible.slice(0, 4)}
+            onOpen={onOpen}
+            onAdd={onAdd}
+            onBuyNow={onBuyNow}
+            isWishlisted={isWishlisted}
+            onToggleWishlist={onToggleWishlist}
+          />
+        )}
       </section>
       <DesignGallery goShop={goShop} onStory={() => navigate("story")} />
       <section className="testimonial">

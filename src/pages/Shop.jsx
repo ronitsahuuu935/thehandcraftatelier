@@ -23,10 +23,14 @@ export function Shop({
 }) {
   const [filterOpen, setFilterOpen] = useState(false);
   const filtered = useMemo(() => {
-    return productCatalog.filter(
-      (p) => (category === "All pieces" || p.category === category) && matchesProductSearch(p, search),
-    );
-  }, [category, search, productCatalog]);
+    return loading
+      ? []
+      : productCatalog.filter(
+          (p) =>
+            (category === "All pieces" || p.category === category) &&
+            matchesProductSearch(p, search),
+        );
+  }, [category, search, productCatalog, loading]);
   return (
     <main className="shop-page">
       <section className="shop-banner">
@@ -94,7 +98,8 @@ export function Shop({
             isWishlisted={isWishlisted}
             onToggleWishlist={onToggleWishlist}
           />
-          {filtered.length === 0 && (
+          {loading && <p role="status">Checking current collection…</p>}
+          {filtered.length === 0 && !loading && (
             <div className="empty-state">
               No pieces match those filters. Try clearing your filters.
             </div>

@@ -213,7 +213,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   const [selectedProductSizes, setSelectedProductSizes] = useState(AVAILABLE_SIZES);
   const [newProductSize, setNewProductSize] = useState("");
   const [savingProduct, setSavingProduct] = useState(false);
-  const [deletingProduct, setDeletingProduct] = useState(false);
+  const [hidingProduct, setHidingProduct] = useState(false);
   const [creatingCategory, setCreatingCategory] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState("");
   const [categoryDialog, setCategoryDialog] = useState(null);
@@ -740,15 +740,15 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
       setSavingCategory(false);
     }
   };
-  const deleteProduct = async () => {
-    if (!supabase || !editingProduct || savingProduct || deletingProduct) return;
+  const hideProduct = async () => {
+    if (!supabase || !editingProduct || savingProduct || hidingProduct) return;
     if (
       !window.confirm(
-        `Delete "${editingProduct.name}" from the website? This will remove it from the shop. Existing orders will be kept.`,
+        `Hide "${editingProduct.name}" from the website? It will disappear from the shop, but existing orders will be kept.`,
       )
     )
       return;
-    setDeletingProduct(true);
+    setHidingProduct(true);
     setCatalogError("");
     try {
       const { data, error } = await supabase
@@ -757,22 +757,22 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         .eq("id", editingProduct.id)
         .select("id")
         .single();
-      if (error || !data) throw new Error(error?.message || "Product could not be deleted.");
+      if (error || !data) throw new Error(error?.message || "Product could not be hidden.");
       const updated = catalogProducts.filter((product) => product.id !== data.id);
       setCatalogProducts(updated);
       setCategories([...new Set(updated.map((product) => product.category).filter(Boolean))]);
       onProductsChange?.(updated);
       setEditingProduct(null);
-      setNotice("Product removed from the website.");
+      setNotice("Product hidden from the website. Existing orders were not changed.");
     } catch (error) {
-      setCatalogError(error.message || "Could not delete the product. Please try again.");
+      setCatalogError(error.message || "Could not hide the product. Please try again.");
     } finally {
-      setDeletingProduct(false);
+      setHidingProduct(false);
     }
   };
   const saveProduct = async (event) => {
     event.preventDefault();
-    if (savingProduct || deletingProduct) return;
+    if (savingProduct || hidingProduct) return;
     if (!supabase) return setCatalogError("Supabase is not configured.");
     const form = new FormData(event.currentTarget);
     const choice = String(form.get("category") || "");
@@ -2022,9 +2022,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
           )}
           {page === "discounts" && (
             <>
-              {heading(editingDiscount ? "Edit Discount" : "Create Discount", () =>
-                document.getElementById("discount-name")?.focus(),
-              )}
+              {heading(editingDiscount ? "Edit Discount" : "Create Discount")}
               {metrics(
                 <>
                   <Metric icon={Tag} label="Total Discounts" value={discounts.length} />
@@ -2463,7 +2461,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
               className="admin-modal-backdrop"
               role="presentation"
               onMouseDown={(e) => {
-                if (e.target === e.currentTarget && !savingProduct && !deletingProduct) {
+                if (e.target === e.currentTarget && !savingProduct && !hidingProduct) {
                   setEditingProduct(null);
                   setAddingProduct(false);
                 }
@@ -2484,7 +2482,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                     setAddingProduct(false);
                   }}
                   aria-label="Close"
-                  disabled={savingProduct || deletingProduct}
+                  disabled={savingProduct || hidingProduct}
                 >
                   ×
                 </button>
@@ -2603,7 +2601,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                 <ProductColors
                   groups={colorGroups}
                   setGroups={setColorGroups}
-                  disabled={savingProduct || deletingProduct}
+                  disabled={savingProduct || hidingProduct}
                 />
                 <label>
                   Product tags (comma-separated)
@@ -2647,17 +2645,17 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   {editingProduct && (
                     <button
                       type="button"
-                      className="admin-danger-button"
-                      disabled={savingProduct || deletingProduct}
-                      onClick={deleteProduct}
+                      className="admin-outline-button"
+                      disabled={savingProduct || hidingProduct}
+                      onClick={hideProduct}
                     >
-                      {deletingProduct ? "Deleting…" : "Delete product"}
+                      {hidingProduct ? "Hiding…" : "Hide product"}
                     </button>
                   )}
                   <button
                     type="button"
                     className="admin-outline-button"
-                    disabled={savingProduct || deletingProduct}
+                    disabled={savingProduct || hidingProduct}
                     onClick={() => {
                       setEditingProduct(null);
                       setAddingProduct(false);
@@ -2667,7 +2665,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   </button>
                   <button
                     className="admin-primary-button"
-                    disabled={savingProduct || deletingProduct}
+                    disabled={savingProduct || hidingProduct}
                   >
                     {savingProduct ? "Saving…" : editingProduct ? "Save changes" : "Add product"}
                   </button>
