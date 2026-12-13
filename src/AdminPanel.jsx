@@ -1,11 +1,16 @@
 import { discountCategories } from "./lib/discounts.js";
+import {
+  CUSTOM_ORDER_STATUSES,
+  CUSTOM_ORDER_TYPES,
+  customOrderMetrics,
+  customOrderPayload,
+} from "./lib/custom-orders.js";
 import { ProductColors, groupGallery } from "./admin/ProductColors.jsx";
 import { imageUrl as resolveImageUrl } from "./data/media.js";
 import {
   nav,
   copy,
   CREATE_CATEGORY_VALUE,
-  seedCustom,
   DISCOUNTS_STORAGE_KEY,
   isDiscountExpired,
   discountFromRow,
@@ -82,6 +87,16 @@ function discountErrorNotice(error) {
     return "The discounts table is missing. Run supabase/migrations/20261101210000_discounts.sql in the correct Supabase project.";
   }
   return message;
+}
+
+function customOrderErrorNotice(error) {
+  if (["42P01", "PGRST205"].includes(error?.code)) {
+    return "Custom order storage is missing. Run supabase/migrations/20261213141000_custom_order_requests.sql.";
+  }
+  if (error?.code === "42501" || /row-level security/i.test(error?.message || "")) {
+    return "This account needs admin access in public.admin_users to manage custom orders.";
+  }
+  return error?.message || "Unknown database error.";
 }
 
 function orderItemProduct(item, catalog) {
@@ -224,6 +239,17 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   const [selectedCustomRequest, setSelectedCustomRequest] = useState(null);
   const [savingCustomer, setSavingCustomer] = useState(false);
   const [customerFormError, setCustomerFormError] = useState("");
+  const [customOrders, setCustomOrders] = useState([]);
+  const [customOrdersState, setCustomOrdersState] = useState("idle");
+  const [customOrdersRefresh, setCustomOrdersRefresh] = useState(0);
+  const [customOrderStatusFilter, setCustomOrderStatusFilter] = useState("all");
+  const [customOrderDateFilter, setCustomOrderDateFilter] = useState("all");
+  const [customOrderFormOpen, setCustomOrderFormOpen] = useState(false);
+  const [customOrderFormError, setCustomOrderFormError] = useState("");
+  const [savingCustomOrder, setSavingCustomOrder] = useState(false);
+  const [customOrderEditStatus, setCustomOrderEditStatus] = useState("Pending");
+  const [customOrderEditAmount, setCustomOrderEditAmount] = useState("");
+  const [savingCustomOrderChanges, setSavingCustomOrderChanges] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [lastNotificationSeen, setLastNotificationSeen] = useState(() =>
     Number(localStorage.getItem("atelier-admin-notifications-seen") || 0),
@@ -585,6 +611,17 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         .toLowerCase()
         .includes(q),
     );
+  const customOrderCounts = customOrderMetrics(customOrders);
+  const filteredCustomOrders = useMemo(() => {
+    const now = Date.now();
+    const days = customOrderDateFilter === "30-days" ? 30 : customOrderDateFilter === "90-days" ? 90 : null;
+    const cutoff = days ? now - days * 24 * 60 * 60 * 1000 : null;
+    return customOrders.filter((request) => {
+      if (customOrderStatusFilter !== "all" && request.status !== customOrderStatusFilter) return false;
+      if (cutoff && new Date(request.created_at).getTime() < cutoff) return false;
+      return match(request, ["id", "name", "email", "enquiry_type", "message", "status"]);
+    });
+  }, [customOrders, customOrderDateFilter, customOrderStatusFilter, q]);
   const shownProducts = useMemo(() => {
     const filtered = catalogProducts
       .filter((product) => {
@@ -933,6 +970,116 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
       window.clearInterval(timer);
     };
   }, [sessionUser]);
+  useEffect(() => {
+    if (page !== "custom-orders" || !sessionUser) return;
+    if (!supabase) {
+      setCustomOrdersState("error");
+      return;
+    }
+    let active = true;
+    let loading = false;
+    const loadCustomOrders = async () => {
+      if (loading) return;
+      loading = true;
+      const { data, error } = await supabase
+        .from("custom_order_requests")
+        .select("id,name,email,enquiry_type,message,status,estimated_amount,created_at,updated_at")
+        .order("created_at", { ascending: false });
+      if (!active) return;
+      loading = false;
+      if (error) {
+        console.error("Could not load custom order requests.", error.message);
+        setCustomOrdersState("error");
+        setNotice(`Could not load custom orders: ${customOrderErrorNotice(error)}`);
+        return;
+      }
+      setCustomOrders(data || []);
+      setCustomOrdersState("ready");
+    };
+    setCustomOrdersState("loading");
+    void loadCustomOrders();
+    const timer = window.setInterval(loadCustomOrders, 30000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [page, sessionUser, customOrdersRefresh]);
+  const createCustomOrder = async (event) => {
+    event.preventDefault();
+    if (!supabase) {
+      setCustomOrderFormError("Supabase is not configured.");
+      return;
+    }
+    setSavingCustomOrder(true);
+    setCustomOrderFormError("");
+    try {
+      const fields = new FormData(event.currentTarget);
+      const payload = customOrderPayload({
+        name: fields.get("name"),
+        email: fields.get("email"),
+        enquiry: fields.get("enquiry_type"),
+        message: fields.get("message"),
+      });
+      const { data, error } = await supabase
+        .from("custom_order_requests")
+        .insert(payload)
+        .select("id,name,email,enquiry_type,message,status,estimated_amount,created_at,updated_at")
+        .single();
+      if (error) throw error;
+      setCustomOrders((current) => [data, ...current]);
+      setCustomOrderFormOpen(false);
+      setNotice("Custom order request created.");
+    } catch (error) {
+      console.error("Could not create custom order request.", error.message);
+      setCustomOrderFormError(
+        error instanceof Error && !error.code ? error.message : customOrderErrorNotice(error),
+      );
+    } finally {
+      setSavingCustomOrder(false);
+    }
+  };
+  const persistCustomOrder = async (request, changes) => {
+    if (!supabase || savingCustomOrderChanges) return false;
+    setSavingCustomOrderChanges(true);
+    const { data, error } = await supabase
+      .from("custom_order_requests")
+      .update(changes)
+      .eq("id", request.id)
+      .eq("status", request.status)
+      .select("id,name,email,enquiry_type,message,status,estimated_amount,created_at,updated_at")
+      .maybeSingle();
+    setSavingCustomOrderChanges(false);
+    if (error || !data) {
+      if (error) console.error("Could not update custom order request.", error.message);
+      setNotice(
+        `Could not update custom order: ${error ? customOrderErrorNotice(error) : "This request changed elsewhere; refresh and try again."}`,
+      );
+      return false;
+    }
+    setCustomOrders((current) => current.map((item) => (item.id === data.id ? data : item)));
+    setSelectedCustomRequest((current) => (current?.id === data.id ? data : current));
+    setNotice("Custom order updated.");
+    return true;
+  };
+  const saveCustomOrderChanges = async (event) => {
+    event.preventDefault();
+    if (!selectedCustomRequest) return;
+    const amount =
+      customOrderEditAmount === "" ? null : Number.parseFloat(customOrderEditAmount);
+    if (amount !== null && (!Number.isFinite(amount) || amount < 0)) {
+      setNotice("Enter a valid non-negative estimate or leave it blank.");
+      return;
+    }
+    if (!CUSTOM_ORDER_STATUSES.includes(customOrderEditStatus)) {
+      setNotice("Choose a valid custom order status.");
+      return;
+    }
+    const updated = await persistCustomOrder(selectedCustomRequest, {
+      status: customOrderEditStatus,
+      estimated_amount: amount,
+    });
+    if (updated) setSelectedCustomRequest(null);
+  };
   const openRejectOrder = (order) => {
     setRejectingOrder(order);
     setRejectionError("");
@@ -1917,87 +2064,162 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
           )}
           {page === "custom-orders" && (
             <>
-              {heading("New Custom Order", () =>
-                setNotice("Custom order intake will be enabled when request storage is connected."),
-              )}
+              {heading("New Custom Order", () => {
+                setCustomOrderFormError("");
+                setCustomOrderFormOpen(true);
+              })}
               {metrics(
                 <>
-                  <Metric icon={Scissors} label="Custom Requests" value={seedCustom.length} />
-                  <Metric icon={Clock3} label="In Progress" value="0" />
-                  <Metric icon={Check} label="Completed" value="0" />
-                  <Metric icon={Clock3} label="Pending Approval" value="0" />
+                  <Metric icon={Scissors} label="Custom Requests" value={customOrderCounts.total} />
+                  <Metric icon={Clock3} label="In Progress" value={customOrderCounts.inProgress} />
+                  <Metric icon={Check} label="Completed" value={customOrderCounts.completed} />
+                  <Metric
+                    icon={Clock3}
+                    label="Pending Approval"
+                    value={customOrderCounts.pendingApproval}
+                  />
                 </>,
               )}
               <div className="admin-custom-layout">
                 <section className="admin-panel-card admin-table-card">
                   <div className="admin-toolbar">
-                    <select>
-                      <option>All Statuses</option>
-                      <option>Pending</option>
-                      <option>In Progress</option>
+                    <select
+                      aria-label="Filter custom orders by status"
+                      value={customOrderStatusFilter}
+                      onChange={(event) => setCustomOrderStatusFilter(event.target.value)}
+                    >
+                      <option value="all">All Statuses</option>
+                      {CUSTOM_ORDER_STATUSES.map((status) => (
+                        <option key={status} value={status}>
+                          {status}
+                        </option>
+                      ))}
                     </select>
-                    <select>
-                      <option>All Time</option>
+                    <select
+                      aria-label="Filter custom orders by date"
+                      value={customOrderDateFilter}
+                      onChange={(event) => setCustomOrderDateFilter(event.target.value)}
+                    >
+                      <option value="all">All Time</option>
+                      <option value="30-days">Last 30 days</option>
+                      <option value="90-days">Last 90 days</option>
                     </select>
                   </div>
-                  <div className="admin-table-wrap">
+                  {customOrdersState === "loading" && (
+                    <Empty title="Loading custom requests">Fetching saved requests.</Empty>
+                  )}
+                  {customOrdersState === "error" && (
+                    <div className="admin-custom-error" role="alert">
+                      <Empty title="Could not load custom requests">
+                        Check the Supabase migration and your admin permissions, then try again.
+                      </Empty>
+                      <button
+                        className="admin-row-button"
+                        onClick={() => setCustomOrdersRefresh((value) => value + 1)}
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
+                  {customOrdersState === "ready" && filteredCustomOrders.length > 0 && (
+                    <div className="admin-table-wrap">
                     <table className="admin-table">
                       <thead>
                         <tr>
                           <th>Request ID</th>
                           <th>Customer</th>
-                          <th>Design</th>
+                          <th>Request Type</th>
                           <th>Details</th>
-                          <th>Amount</th>
+                          <th>Estimate</th>
                           <th>Status</th>
-                          <th>Timeline</th>
+                          <th>Received</th>
                           <th>Action</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {seedCustom
-                          .filter((c) => match(c, ["id", "name", "title", "status"]))
-                          .map((c) => (
-                            <tr key={c.id}>
-                              <td>{c.id}</td>
-                              <td>{c.name}</td>
-                              <td>
-                                <span className="custom-preview">
-                                  <Scissors size={18} />
-                                </span>
-                              </td>
-                              <td>
-                                <b>{c.title}</b>
-                                <small>{c.details}</small>
-                              </td>
-                              <td>{money(c.amount)}</td>
-                              <td>
-                                <Status>{c.status}</Status>
-                              </td>
-                              <td>{c.step}</td>
-                              <td>
-                                <button
-                                  className="admin-row-button"
-                                  onClick={() => setSelectedCustomRequest(c)}
-                                >
-                                  View
-                                </button>
-                              </td>
-                            </tr>
-                          ))}
+                        {filteredCustomOrders.map((request) => (
+                          <tr key={request.id}>
+                            <td title={request.id}>{request.id.slice(0, 8).toUpperCase()}</td>
+                            <td>
+                              <b>{request.name}</b>
+                              <small>{request.email}</small>
+                            </td>
+                            <td>{request.enquiry_type}</td>
+                            <td>
+                              <small>{request.message}</small>
+                            </td>
+                            <td>
+                              {request.estimated_amount == null
+                                ? "—"
+                                : money(request.estimated_amount)}
+                            </td>
+                            <td>
+                              <select
+                                className="status-select"
+                                aria-label={`Update status for request from ${request.name}`}
+                                value={request.status}
+                                disabled={savingCustomOrderChanges}
+                                onChange={(event) =>
+                                  persistCustomOrder(request, { status: event.target.value })
+                                }
+                              >
+                                {CUSTOM_ORDER_STATUSES.map((status) => (
+                                  <option key={status} value={status}>
+                                    {status}
+                                  </option>
+                                ))}
+                              </select>
+                            </td>
+                            <td>{new Date(request.created_at).toLocaleDateString("en-IN")}</td>
+                            <td>
+                              <button
+                                className="admin-row-button"
+                                onClick={() => {
+                                  setCustomOrderEditStatus(request.status);
+                                  setCustomOrderEditAmount(request.estimated_amount ?? "");
+                                  setSelectedCustomRequest(request);
+                                }}
+                              >
+                                View
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
                       </tbody>
                     </table>
-                  </div>
-                  {!seedCustom.length && (
-                    <Empty title="No custom requests">
-                      Requests will appear here when customers submit them.
+                    </div>
+                  )}
+                  {customOrdersState === "ready" && !filteredCustomOrders.length && (
+                    <Empty title={customOrders.length ? "No matching requests" : "No custom requests"}>
+                      {customOrders.length
+                        ? "Try changing the status, date, or search filters."
+                        : "Customer submissions and manually added requests will appear here."}
                     </Empty>
                   )}
                 </section>
                 <aside className="admin-side-stack">
                   <section className="admin-panel-card admin-side-card">
                     <h2>Recent Custom Requests</h2>
-                    <Empty title="No requests yet">New requests will appear here.</Empty>
+                    {customOrders.slice(0, 3).map((request) => (
+                      <button
+                        className="admin-custom-recent"
+                        key={request.id}
+                        onClick={() => {
+                          setCustomOrderEditStatus(request.status);
+                          setCustomOrderEditAmount(request.estimated_amount ?? "");
+                          setSelectedCustomRequest(request);
+                        }}
+                      >
+                        <span>
+                          <b>{request.name}</b>
+                          <small>{request.enquiry_type}</small>
+                        </span>
+                        <Status>{request.status}</Status>
+                      </button>
+                    ))}
+                    {!customOrders.length && customOrdersState === "ready" && (
+                      <Empty title="No requests yet">New requests will appear here.</Empty>
+                    )}
                   </section>
                   <section className="admin-promo-panel compact-promo">
                     <h2>
@@ -2007,14 +2229,23 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                     </h2>
                     <p>Custom embroidery for every story.</p>
                     <button
-                      onClick={() => setNotice("Custom request storage is not connected yet.")}
+                      onClick={() => {
+                        setCustomOrderFormError("");
+                        setCustomOrderFormOpen(true);
+                      }}
                     >
                       Create Custom Order <ArrowRight size={14} />
                     </button>
                   </section>
                   <section className="admin-panel-card admin-side-card">
                     <h2>Quick Actions</h2>
-                    <p>No pending approvals or request reports yet.</p>
+                    <p>{customOrderCounts.pending} requests are awaiting review.</p>
+                    <button
+                      className="admin-row-button"
+                      onClick={() => setCustomOrderStatusFilter("Pending")}
+                    >
+                      View pending requests
+                    </button>
                   </section>
                 </aside>
               </div>
@@ -2022,7 +2253,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
           )}
           {page === "discounts" && (
             <>
-              {heading(editingDiscount ? "Edit Discount" : "Create Discount")}
+              {heading()}
               {metrics(
                 <>
                   <Metric icon={Tag} label="Total Discounts" value={discounts.length} />
@@ -2747,31 +2978,118 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   ×
                 </button>
                 <span className="eyebrow">CUSTOM EMBROIDERY REQUEST</span>
-                <h2 id="custom-detail-title">{selectedCustomRequest.title}</h2>
+                <h2 id="custom-detail-title">{selectedCustomRequest.enquiry_type}</h2>
                 <div className="admin-order-detail-grid">
                   <div>
                     <h3>Customer</h3>
                     <p>
                       {selectedCustomRequest.name}
                       <br />
-                      {selectedCustomRequest.email || "Contact details unavailable"}
+                      <a href={`mailto:${selectedCustomRequest.email}`}>
+                        {selectedCustomRequest.email}
+                      </a>
                     </p>
                   </div>
                   <div>
-                    <h3>Request</h3>
-                    <p>{selectedCustomRequest.details}</p>
+                    <h3>Request details</h3>
+                    <p>{selectedCustomRequest.message}</p>
                   </div>
                   <div>
-                    <h3>Estimate and status</h3>
-                    <p>
-                      {money(selectedCustomRequest.amount)}
-                      <br />
-                      {selectedCustomRequest.status}
-                      <br />
-                      {selectedCustomRequest.step}
-                    </p>
+                    <h3>Received</h3>
+                    <p>{new Date(selectedCustomRequest.created_at).toLocaleString("en-IN")}</p>
                   </div>
                 </div>
+                <form className="admin-custom-edit-form" onSubmit={saveCustomOrderChanges}>
+                  <label>
+                    Status
+                    <select
+                      value={customOrderEditStatus}
+                      onChange={(event) => setCustomOrderEditStatus(event.target.value)}
+                    >
+                      {CUSTOM_ORDER_STATUSES.map((status) => (
+                        <option key={status} value={status}>
+                          {status}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Estimate (optional)
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={customOrderEditAmount}
+                      onChange={(event) => setCustomOrderEditAmount(event.target.value)}
+                      placeholder="Leave blank if not estimated"
+                    />
+                  </label>
+                  <button className="admin-primary-button" disabled={savingCustomOrderChanges}>
+                    {savingCustomOrderChanges ? "Saving…" : "Save request"}
+                  </button>
+                </form>
+              </section>
+            </div>
+          )}
+          {customOrderFormOpen && (
+            <div
+              className="admin-modal-backdrop"
+              role="presentation"
+              onMouseDown={(event) => {
+                if (event.target === event.currentTarget) setCustomOrderFormOpen(false);
+              }}
+            >
+              <section
+                className="admin-order-detail-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="new-custom-order-title"
+              >
+                <button
+                  className="admin-modal-close"
+                  type="button"
+                  onClick={() => setCustomOrderFormOpen(false)}
+                  aria-label="Close"
+                >
+                  ×
+                </button>
+                <span className="eyebrow">CUSTOM EMBROIDERY REQUEST</span>
+                <h2 id="new-custom-order-title">Add a custom request</h2>
+                <p className="admin-custom-form-intro">
+                  Record a request received by phone, email, or in person.
+                </p>
+                <form className="admin-custom-create-form" onSubmit={createCustomOrder}>
+                  <label>
+                    Customer name
+                    <input name="name" required maxLength={100} />
+                  </label>
+                  <label>
+                    Email address
+                    <input name="email" type="email" required maxLength={254} />
+                  </label>
+                  <label>
+                    Request type
+                    <select name="enquiry_type" required defaultValue={CUSTOM_ORDER_TYPES[0]}>
+                      {CUSTOM_ORDER_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Design and order details
+                    <textarea name="message" rows={4} required maxLength={3000} />
+                  </label>
+                  {customOrderFormError && (
+                    <p className="admin-form-error" role="alert">
+                      {customOrderFormError}
+                    </p>
+                  )}
+                  <button className="admin-primary-button" disabled={savingCustomOrder}>
+                    {savingCustomOrder ? "Saving…" : "Create request"}
+                  </button>
+                </form>
               </section>
             </div>
           )}

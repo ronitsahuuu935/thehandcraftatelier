@@ -35,7 +35,6 @@ const copy = {
 };
 const CREATE_CATEGORY_VALUE = "__create_new_category__";
 
-const seedCustom = [];
 const DISCOUNTS_STORAGE_KEY = "atelier-discounts";
 const todayDate = () => new Date().toISOString().slice(0, 10);
 const isDiscountExpired = (discount) =>
@@ -87,7 +86,6 @@ export {
   nav,
   copy,
   CREATE_CATEGORY_VALUE,
-  seedCustom,
   DISCOUNTS_STORAGE_KEY,
   isDiscountExpired,
   discountFromRow,

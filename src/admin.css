@@ -1603,6 +1603,81 @@
 .admin-side-card {
   padding: 14px;
 }
+.admin-custom-recent {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid #eee9df;
+  background: transparent;
+  text-align: left;
+}
+.admin-custom-recent > span {
+  min-width: 0;
+}
+.admin-custom-recent b,
+.admin-custom-recent small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-custom-recent b {
+  font-size: 10px;
+}
+.admin-custom-recent small {
+  margin-top: 3px;
+  color: var(--admin-muted);
+  font-size: 9px;
+}
+.admin-custom-error {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 12px;
+}
+.admin-custom-edit-form,
+.admin-custom-create-form {
+  display: grid;
+  gap: 10px;
+}
+.admin-custom-edit-form {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+}
+.admin-custom-edit-form label,
+.admin-custom-create-form label {
+  display: block;
+  color: #56594f;
+  font-size: 10px;
+}
+.admin-custom-edit-form :is(input, select),
+.admin-custom-create-form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 5px;
+  padding: 8px;
+  border: 1px solid var(--admin-line);
+  border-radius: 5px;
+  background: #fffdf9;
+  color: var(--admin-ink);
+  font: inherit;
+}
+.admin-custom-create-form textarea {
+  resize: vertical;
+}
+.admin-custom-create-form .admin-primary-button {
+  justify-self: start;
+}
+.admin-custom-form-intro {
+  margin: 8px 0 18px !important;
+}
+.admin-form-error {
+  color: #a4352d !important;
+}
 .admin-request-row {
   display: flex;
   align-items: center;
@@ -2856,6 +2931,9 @@
     align-items: stretch;
   }
   .admin-order-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-custom-edit-form {
     grid-template-columns: 1fr;
   }
   .admin-order-detail-actions {

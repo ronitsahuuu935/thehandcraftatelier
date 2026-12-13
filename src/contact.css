@@ -189,6 +189,10 @@
 .contact-send:hover {
   background: #ad4e5b;
 }
+.contact-send:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
 .contact-form-hint,
 .contact-form-status {
   font-family: "DM Sans", sans-serif;
@@ -204,6 +208,10 @@
   border-radius: 6px;
   color: #4d573c;
   margin: 0;
+}
+.contact-form-error {
+  background: #f9e6e2;
+  color: #8c2f2a;
 }
 .contact-panel-leaf {
   position: absolute;

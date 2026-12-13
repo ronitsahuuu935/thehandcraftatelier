@@ -9,15 +9,68 @@ import {
   Send,
   UserRound,
 } from "lucide-react";
+import { customOrderPayload, isCustomOrderEnquiry } from "./lib/custom-orders.js";
+import { supabase } from "./lib/supabase.js";
 import "./contact.css";
 
 export default function ContactUs({ contact }) {
+  const [enquiryType, setEnquiryType] = useState("");
   const [prepared, setPrepared] = useState(false);
-  const openEmail = (event) => {
+  const [requestSubmitted, setRequestSubmitted] = useState(false);
+  const [requestError, setRequestError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const openEmail = async (event) => {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const subject = `${fields.get("enquiry")} — ${fields.get("name").trim()}`;
-    const body = `Name: ${fields.get("name").trim()}\nEmail: ${fields.get("email").trim()}\n\n${fields.get("message").trim()}`;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const enquiry = fields.get("enquiry");
+    setPrepared(false);
+    setRequestSubmitted(false);
+    setRequestError("");
+    if (isCustomOrderEnquiry(enquiry)) {
+      if (!supabase) {
+        setRequestError(
+          "Custom order requests are temporarily unavailable. Please contact us by email or WhatsApp.",
+        );
+        return;
+      }
+      let payload;
+      try {
+        payload = customOrderPayload({
+          name: fields.get("name"),
+          email: fields.get("email"),
+          enquiry,
+          message: fields.get("message"),
+        });
+      } catch (error) {
+        setRequestError(error.message);
+        return;
+      }
+      setSubmitting(true);
+      try {
+        const { error } = await supabase.from("custom_order_requests").insert(payload);
+        if (error) throw error;
+      } catch (error) {
+        console.error("Could not submit custom order request.", error.message);
+        setSubmitting(false);
+        setRequestError(
+          ["42P01", "PGRST205"].includes(error?.code)
+            ? "Custom order requests aren’t set up yet. Please contact us by email or WhatsApp."
+            : "We couldn’t submit your request. Please try again or contact us by email or WhatsApp.",
+        );
+        return;
+      }
+      setSubmitting(false);
+      form.reset();
+      setEnquiryType("");
+      setRequestSubmitted(true);
+      return;
+    }
+    const name = String(fields.get("name") || "").trim();
+    const email = String(fields.get("email") || "").trim();
+    const message = String(fields.get("message") || "").trim();
+    const subject = `${enquiry} — ${name}`;
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setPrepared(true);
   };
@@ -51,7 +104,15 @@ export default function ContactUs({ contact }) {
           <p className="contact-form-intro">
             A little conversation is where something lovely begins.
           </p>
-          <form className="contact-form" onSubmit={openEmail} onChange={() => setPrepared(false)}>
+          <form
+            className="contact-form"
+            onSubmit={openEmail}
+            onChange={() => {
+              setPrepared(false);
+              setRequestSubmitted(false);
+              setRequestError("");
+            }}
+          >
             <div className="contact-form-pair">
               <label>
                 <span>
@@ -84,7 +145,12 @@ export default function ContactUs({ contact }) {
             </div>
             <label>
               <span>Enquiry Type *</span>
-              <select name="enquiry" required defaultValue="">
+              <select
+                name="enquiry"
+                required
+                value={enquiryType}
+                onChange={(event) => setEnquiryType(event.target.value)}
+              >
                 <option value="" disabled>
                   Select an enquiry type
                 </option>
@@ -107,17 +173,33 @@ export default function ContactUs({ contact }) {
                 placeholder="Tell us about your idea or how we can help…"
               />
             </label>
-            <button className="contact-send" type="submit">
+            <button className="contact-send" type="submit" disabled={submitting}>
               <Send size={20} aria-hidden="true" />
-              Prepare Email
+              {submitting
+                ? "Sending request…"
+                : isCustomOrderEnquiry(enquiryType)
+                  ? "Submit Custom Request"
+                  : "Prepare Email"}
             </button>
-            <p className="contact-form-hint">
-              Opens your email app with your message ready to send.
+            <p className="contact-form-hint" aria-live="polite">
+              {isCustomOrderEnquiry(enquiryType)
+                ? "Your request will be sent securely to our team."
+                : "Opens your email app with your message ready to send."}
             </p>
             {prepared && (
               <p className="contact-form-status" role="status">
                 Send your draft from your email app. If no email app opens, you can reach us on
                 WhatsApp instead.
+              </p>
+            )}
+            {requestSubmitted && (
+              <p className="contact-form-status" role="status">
+                Your custom order request has been sent. We’ll contact you by email soon.
+              </p>
+            )}
+            {requestError && (
+              <p className="contact-form-status contact-form-error" role="alert">
+                {requestError}
               </p>
             )}
           </form>
