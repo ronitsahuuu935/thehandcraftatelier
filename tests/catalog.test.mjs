@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { syncProductVisibility } from "../src/lib/catalog.js";
+import { activeCatalogProducts, syncProductVisibility } from "../src/lib/catalog.js";
+
+test("admin catalog can retain hidden products while sending only active products to the storefront", () => {
+  const products = [{ id: 1, is_active: true }, { id: 2, is_active: false }, { id: 3 }];
+
+  assert.deepEqual(activeCatalogProducts(products), [{ id: 1, is_active: true }, { id: 3 }]);
+});
 
 test("catalog sync hides inactive products and updates active product settings", () => {
   const catalog = [

@@ -1,3 +1,7 @@
+export function activeCatalogProducts(products) {
+  return products.filter((product) => product.is_active !== false);
+}
+
 export function syncProductVisibility(products, databaseProducts) {
   const productsById = new Map(databaseProducts.map((product) => [String(product.id), product]));
   return products.flatMap((product) => {

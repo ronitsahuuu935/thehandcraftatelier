@@ -19,6 +19,7 @@ import {
   catalogFromRow,
 } from "./admin/helpers.js";
 import { AVAILABLE_SIZES, SOCIAL } from "./data/storefront.js";
+import { activeCatalogProducts } from "./lib/catalog.js";
 import { isPaidOrder } from "./lib/orders.js";
 import {
   Status,
@@ -342,6 +343,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   }, [discounts, discountsReady]);
   const [productCategoryFilter, setProductCategoryFilter] = useState("all");
   const [productStatusFilter, setProductStatusFilter] = useState("all");
+  const [productVisibilityFilter, setProductVisibilityFilter] = useState("all");
   const [productSort, setProductSort] = useState("name-asc");
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [orderStatusBusy, setOrderStatusBusy] = useState(false);
@@ -566,7 +568,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         p.id === id ? { ...p, stock_quantity: value } : p,
       );
       setCatalogProducts(updated);
-      onProductsChange?.(updated);
+      onProductsChange?.(activeCatalogProducts(updated));
       setNotice("Stock saved to Supabase.");
     }
   };
@@ -628,6 +630,11 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         const stock = stockFor(product);
         const categoryMatches =
           productCategoryFilter === "all" || product.category === productCategoryFilter;
+        const visibilityMatches =
+          productVisibilityFilter === "all" ||
+          (productVisibilityFilter === "hidden"
+            ? product.is_active === false
+            : product.is_active !== false);
         const statusMatches =
           productStatusFilter === "all" ||
           (productStatusFilter === "not-tracked"
@@ -637,7 +644,12 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
               : productStatusFilter === "low-stock"
                 ? stock !== null && stock > 0 && stock <= 5
                 : stock !== null && stock > 5);
-        return categoryMatches && statusMatches && match(product, ["name", "category", "tag"]);
+        return (
+          categoryMatches &&
+          visibilityMatches &&
+          statusMatches &&
+          match(product, ["name", "category", "tag"])
+        );
       })
       .map((product) => ({ ...product, stock: stockFor(product) }));
     return filtered.sort((a, b) =>
@@ -651,7 +663,15 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
               ? (b.stock ?? -1) - (a.stock ?? -1)
               : String(a.name).localeCompare(String(b.name)),
     );
-  }, [catalogProducts, q, stockByProduct, productCategoryFilter, productStatusFilter, productSort]);
+  }, [
+    catalogProducts,
+    q,
+    stockByProduct,
+    productCategoryFilter,
+    productStatusFilter,
+    productVisibilityFilter,
+    productSort,
+  ]);
   useEffect(() => {
     if (!supabase || !sessionUser) return;
     let active = true;
@@ -660,9 +680,8 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         supabase
           .from("products")
           .select(
-            "id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity,personalization_enabled",
+            "id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity,personalization_enabled,is_active",
           )
-          .eq("is_active", true)
           .order("id"),
         supabase.from("categories").select("name").order("name"),
       ]);
@@ -676,6 +695,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
       }
       const rows = (data || []).map(catalogFromRow);
       setCatalogProducts(rows);
+      onProductsChange?.(activeCatalogProducts(rows));
       const categoriesTableUnavailable = ["PGRST205", "42P01"].includes(categoryError?.code);
       if (categoryError && !categoriesTableUnavailable) {
         setCatalogError(
@@ -707,7 +727,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
     return () => {
       active = false;
     };
-  }, [sessionUser]);
+  }, [sessionUser, onProductsChange]);
   const saveCategory = async (event) => {
     event.preventDefault();
     if (!supabase || savingCategory) return;
@@ -767,7 +787,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
           product.category === categoryDialog.original ? { ...product, category: name } : product,
         );
         setCatalogProducts(updated);
-        onProductsChange?.(updated);
+        onProductsChange?.(activeCatalogProducts(updated));
       }
       setCategoryDialog(null);
       setNotice(categoryDialog?.original ? "Category renamed." : "Category created.");
@@ -795,14 +815,46 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         .select("id")
         .single();
       if (error || !data) throw new Error(error?.message || "Product could not be hidden.");
-      const updated = catalogProducts.filter((product) => product.id !== data.id);
+      const updated = catalogProducts.map((product) =>
+        String(product.id) === String(data.id) ? { ...product, is_active: false } : product,
+      );
       setCatalogProducts(updated);
-      setCategories([...new Set(updated.map((product) => product.category).filter(Boolean))]);
-      onProductsChange?.(updated);
+      onProductsChange?.(activeCatalogProducts(updated));
       setEditingProduct(null);
       setNotice("Product hidden from the website. Existing orders were not changed.");
     } catch (error) {
       setCatalogError(error.message || "Could not hide the product. Please try again.");
+    } finally {
+      setHidingProduct(false);
+    }
+  };
+  const unhideProduct = async (product) => {
+    if (!supabase || hidingProduct || savingProduct) return;
+    setHidingProduct(true);
+    setCatalogError("");
+    try {
+      const { data, error } = await supabase
+        .from("products")
+        .update({ is_active: true })
+        .eq("id", product.id)
+        .eq("is_active", false)
+        .select("id")
+        .maybeSingle();
+      if (error || !data) throw new Error(error?.message || "Product could not be restored.");
+      const updated = catalogProducts.map((item) =>
+        String(item.id) === String(data.id) ? { ...item, is_active: true } : item,
+      );
+      setCatalogProducts(updated);
+      setCategories((current) =>
+        [...new Set([...current, product.category].filter(Boolean))].sort((a, b) =>
+          a.localeCompare(b),
+        ),
+      );
+      onProductsChange?.(activeCatalogProducts(updated));
+      setEditingProduct(null);
+      setNotice("Product is visible on the website again.");
+    } catch (error) {
+      setCatalogError(error.message || "Could not unhide the product. Please try again.");
     } finally {
       setHidingProduct(false);
     }
@@ -886,7 +938,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
           });
       const { data, error } = await query
         .select(
-          "id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity,personalization_enabled",
+          "id,name,price,category,image_url,gallery,sizes,tag,description,stock_quantity,personalization_enabled,is_active",
         )
         .single();
       if (error) throw error;
@@ -897,7 +949,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         : [...catalogProducts, saved];
       setCatalogProducts(updated);
       setCategories([...new Set(updated.map((row) => row.category).filter(Boolean))]);
-      onProductsChange?.(updated);
+      onProductsChange?.(activeCatalogProducts(updated));
       setEditingProduct(null);
       setAddingProduct(false);
       setColorGroups([]);
@@ -1809,6 +1861,15 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                     ))}
                   </select>
                   <select
+                    aria-label="Filter by website visibility"
+                    value={productVisibilityFilter}
+                    onChange={(e) => setProductVisibilityFilter(e.target.value)}
+                  >
+                    <option value="all">All Products</option>
+                    <option value="active">Visible on Website</option>
+                    <option value="hidden">Hidden from Website</option>
+                  </select>
+                  <select
                     aria-label="Filter by stock status"
                     value={productStatusFilter}
                     onChange={(e) => setProductStatusFilter(e.target.value)}
@@ -1841,7 +1902,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                         <th>Price</th>
                         <th>Stock Qty</th>
                         <th>Availability</th>
-                        <th>Featured</th>
+                        <th>Website Status</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -1884,8 +1945,19 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                                     : "In stock"}
                             </Status>
                           </td>
-                          <td>Not set</td>
                           <td>
+                            <Status>{p.is_active === false ? "Hidden" : "Visible"}</Status>
+                          </td>
+                          <td>
+                            {p.is_active === false && (
+                              <button
+                                className="admin-row-button"
+                                disabled={hidingProduct}
+                                onClick={() => unhideProduct(p)}
+                              >
+                                {hidingProduct ? "Restoring…" : "Unhide"}
+                              </button>
+                            )}
                             <button
                               className="admin-row-button"
                               onClick={() => {
@@ -2873,7 +2945,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   </p>
                 )}
                 <div className="admin-editor-actions">
-                  {editingProduct && (
+                  {editingProduct && editingProduct.is_active !== false && (
                     <button
                       type="button"
                       className="admin-outline-button"
@@ -2881,6 +2953,16 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                       onClick={hideProduct}
                     >
                       {hidingProduct ? "Hiding…" : "Hide product"}
+                    </button>
+                  )}
+                  {editingProduct?.is_active === false && (
+                    <button
+                      type="button"
+                      className="admin-outline-button"
+                      disabled={savingProduct || hidingProduct}
+                      onClick={() => unhideProduct(editingProduct)}
+                    >
+                      {hidingProduct ? "Restoring…" : "Unhide product"}
                     </button>
                   )}
                   <button
