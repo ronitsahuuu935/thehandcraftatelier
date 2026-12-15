@@ -341,7 +341,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   }, [discounts, discountsReady]);
   const [productCategoryFilter, setProductCategoryFilter] = useState("all");
   const [productStatusFilter, setProductStatusFilter] = useState("all");
-  const [productVisibilityFilter, setProductVisibilityFilter] = useState("all");
+  const [productVisibilityFilter, setProductVisibilityFilter] = useState("active");
   const [productSort, setProductSort] = useState("name-asc");
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [orderStatusBusy, setOrderStatusBusy] = useState(false);

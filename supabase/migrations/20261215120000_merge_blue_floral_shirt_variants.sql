@@ -19,6 +19,12 @@ with gallery_items as (
     case when jsonb_typeof(p.gallery) = 'array' then p.gallery else '[]'::jsonb end
   ) with ordinality as e(value, ordinality)
   where p.id in (7, 1002, 2009)
+  union all
+  select
+    2009,
+    1,
+    3,
+    '{"src":"/media/products/bluebell-garden-embroidered-shirt-sky-blue-01.webp","color":"Sky Blue","contain":true}'::jsonb
 ), normalized as (
   select
     product_id,
@@ -56,6 +62,7 @@ with gallery_items as (
 update public.products as canonical
 set
   name = 'Blue Floral Vine Shirt',
+  price = 999,
   gallery = merged_gallery.gallery,
   image_url = merged_gallery.gallery->0->>'src',
   is_active = true,
