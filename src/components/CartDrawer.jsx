@@ -3,9 +3,12 @@ import React from "react";
 import { ShoppingBag, X, ArrowRight, Plus, Minus } from "lucide-react";
 
 import { money } from "../lib/format.js";
+import { shippingCostFor, SHIPPING_CHARGE_COPY } from "../lib/shipping.js";
 
 export function CartDrawer({ cart, onClose, onRemove, onQuantityChange, onCheckout }) {
   const subtotal = cart.reduce((total, item) => total + item.price * (item.quantity || 1), 0);
+  const shipping = shippingCostFor(subtotal);
+  const estimatedTotal = Math.round((subtotal + shipping) * 100) / 100;
   return (
     <aside className="cart-drawer" aria-label="Shopping bag">
       <div className="cart-drawer-head">
@@ -71,9 +74,22 @@ export function CartDrawer({ cart, onClose, onRemove, onQuantityChange, onChecko
               <span>Subtotal</span>
               <strong>{money(subtotal)}</strong>
             </div>
-            <small>Fixed delivery charge: ₹60 per order.</small>
+            <div>
+              <span>Shipping</span>
+              <strong>{money(shipping)}</strong>
+            </div>
+            <div className="cart-estimated-total">
+              <span>Estimated total</span>
+              <strong>{money(estimatedTotal)}</strong>
+            </div>
+            <small>
+              {SHIPPING_CHARGE_COPY}. A valid free-shipping coupon can waive this at checkout.
+            </small>
+            <p className="cart-signin-required">
+              Guest checkout isn’t available. Sign in with Google is required to place an order.
+            </p>
             <button className="story-cta cart-checkout" onClick={onCheckout}>
-              Proceed to checkout <ArrowRight size={15} />
+              Sign in with Google to continue <ArrowRight size={15} />
             </button>
           </div>
         </>

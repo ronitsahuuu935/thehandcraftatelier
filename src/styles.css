@@ -5362,3 +5362,118 @@ img {
   background: #283126 !important;
   border-color: #283126 !important;
 }
+.size-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 330px;
+}
+.size-label-row .option-label {
+  margin: 20px 0 10px;
+}
+.size-guide-trigger {
+  margin: 13px 0 7px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--clay);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.size-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #172019a8;
+}
+.size-guide-dialog {
+  position: relative;
+  width: min(100%, 610px);
+  max-height: min(88vh, 780px);
+  overflow: auto;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+  color: var(--ink);
+  box-shadow: 0 20px 70px #14201840;
+}
+.size-guide-dialog h2 {
+  margin: 7px 0 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+.size-guide-dialog h3 {
+  margin: 20px 0 7px;
+  color: #384a3d;
+  font-size: 13px;
+}
+.size-guide-dialog p,
+.size-guide-dialog li {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.size-guide-dialog ul {
+  padding-left: 20px;
+}
+.size-guide-dialog a {
+  color: var(--clay);
+  font-size: 12px;
+}
+.size-guide-contact {
+  padding: 8px 12px;
+  border: 1px solid var(--clay);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--clay);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.size-guide-notice {
+  padding: 12px 14px;
+  border-left: 3px solid #728267;
+  background: #f0f2e9;
+}
+.size-guide-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fffdf8;
+  color: var(--ink);
+}
+.cart-estimated-total {
+  padding-top: 10px;
+  margin-top: 8px;
+  border-top: 1px solid #d8c7bc;
+  font-weight: 700;
+}
+.cart-signin-required {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 620px) {
+  .size-guide-backdrop {
+    align-items: end;
+    padding: 10px;
+  }
+  .size-guide-dialog {
+    max-height: 90vh;
+    padding: 24px 20px;
+    border-radius: 14px 14px 8px 8px;
+  }
+}

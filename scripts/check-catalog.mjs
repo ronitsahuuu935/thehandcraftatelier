@@ -27,10 +27,17 @@ try {
     );
   for (const product of products) {
     assert.ok(product.tag.split(",").length >= 7, `Too few search tags: ${product.name}`);
-    assert.ok(
-      /\p{Extended_Pictographic}/u.test(product.description),
-      `Missing emoji: ${product.name}`,
-    );
+    if (product.id === 2001) {
+      assert.equal(
+        product.description,
+        "A tiny hand-embroidered brown sheep adds a playful touch to this button-front shirt.",
+      );
+    } else {
+      assert.ok(
+        /\p{Extended_Pictographic}/u.test(product.description),
+        `Missing emoji: ${product.name}`,
+      );
+    }
   }
   assert.equal(designs.length, 33);
   const { default: OurStory } = await server.ssrLoadModule("/src/OurStory.jsx");
@@ -40,6 +47,7 @@ try {
   const { GoogleSignInScreen } = await server.ssrLoadModule(
     "/src/components/GoogleSignInScreen.jsx",
   );
+  const { CartDrawer } = await server.ssrLoadModule("/src/components/CartDrawer.jsx");
   const { SOCIAL } = await server.ssrLoadModule("/src/data/storefront.js");
   const { ProductCard } = await server.ssrLoadModule("/src/components/ProductCard.jsx");
   for (const stock_quantity of [0, 2]) {
@@ -80,6 +88,33 @@ try {
       renderToStaticMarkup(React.createElement(ProductDetail, { ...props, product })),
     ),
   ].join("");
+  const checkoutSignIn = renderToStaticMarkup(
+    React.createElement(GoogleSignInScreen, { onGoogleSignIn: () => {}, checkout: true }),
+  );
+  assert.match(checkoutSignIn, /Guest checkout isn’t available/);
+  const bag = renderToStaticMarkup(
+    React.createElement(CartDrawer, {
+      cart: [
+        {
+          id: 2001,
+          name: "Little Brown Sheep Shirt",
+          image: products.find((product) => product.id === 2001).image,
+          price: 999,
+          quantity: 2,
+          size: "L",
+          color: "Sage Green",
+        },
+      ],
+      onClose: () => {},
+      onRemove: () => {},
+      onQuantityChange: () => {},
+      onCheckout: () => {},
+    }),
+  );
+  assert.match(bag, /Size: L/);
+  assert.match(bag, /Color: Sage Green/);
+  assert.match(bag, />2<\/span>/);
+  assert.match(bag, /Estimated total/);
   const assets = new Set(
     [...markup.matchAll(/(?:src|poster)="([^" ]+)"/g)]
       .map((match) => match[1])

@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import { IMG } from "../data/storefront.js";
 
-export function GoogleSignInScreen({ onGoogleSignIn }) {
+export function GoogleSignInScreen({ onGoogleSignIn, checkout = false }) {
   return (
     <section className="google-signin-page">
       <img
@@ -27,11 +27,11 @@ export function GoogleSignInScreen({ onGoogleSignIn }) {
       />
       <section className="google-signin-card">
         <div className="google-signin-mark">⌁</div>
-        <h2>Welcome back</h2>
+        <h2>{checkout ? "Sign in to place your order" : "Welcome back"}</h2>
         <p>
-          Sign in to continue to your account and
-          <br />
-          keep track of your orders, favourites and more.
+          {checkout
+            ? "Guest checkout isn’t available. Sign in with Google to save your delivery details and verify your payment."
+            : "Sign in to continue to your account and keep track of your orders, favourites and more."}
         </p>
         <button className="google-signin-button" type="button" onClick={onGoogleSignIn}>
           <img src={IMG + "G_logo.webp"} alt="" aria-hidden="true" />

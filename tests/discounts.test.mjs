@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { categoryDiscount, meetsMinimumPurchase } from "../src/lib/discounts.js";
-import { shippingCostForCoupon } from "../src/lib/shipping.js";
+import { shippingCostFor, shippingCostForCoupon } from "../src/lib/shipping.js";
 
 test("minimum purchase is optional and accepts the exact threshold", () => {
   assert.equal(meetsMinimumPurchase({}, 0), true);
@@ -31,4 +31,13 @@ test("free-shipping coupons waive shipping while other coupons keep the standard
   assert.equal(shippingCostForCoupon(1000, "Jaipur", { freeShipping: true }), 0);
   assert.equal(shippingCostForCoupon(1000, "Jaipur", { free_shipping: false }), 60);
   assert.equal(shippingCostForCoupon(1000, "Jaipur", null), 60);
+});
+
+test("standard shipping stays flat at the homepage threshold and above", () => {
+  for (const subtotal of [1997, 1998, 1999, 2997]) {
+    const shipping = shippingCostFor(subtotal);
+    assert.equal(shipping, 60, `shipping for ₹${subtotal}`);
+    assert.equal(subtotal + shipping, subtotal + 60, `total for ₹${subtotal}`);
+  }
+  assert.equal(shippingCostForCoupon(2997, "Jaipur", { free_shipping: true }), 0);
 });

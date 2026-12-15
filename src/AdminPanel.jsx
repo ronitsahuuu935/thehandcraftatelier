@@ -49,7 +49,6 @@ import {
   Pencil,
   Plus,
   Search,
-  Settings,
   ShoppingCart,
   Tag,
   Truck,
@@ -217,7 +216,6 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   const [editingDiscount, setEditingDiscount] = useState(null);
   const [discountsReady, setDiscountsReady] = useState(false);
   const [categories, setCategories] = useState([...new Set(products.map((p) => p.category))]);
-  const [activeSettings, setActiveSettings] = useState("Store Information");
   const [notice, setNotice] = useState("");
   const [stockByProduct, setStockByProduct] = useState({});
   const [catalogProducts, setCatalogProducts] = useState(products);
@@ -2555,132 +2553,6 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                     </button>
                   )}
                 </form>
-              </div>
-            </>
-          )}
-          {page === "settings" && (
-            <>
-              {heading()}
-              <div className="admin-settings-layout">
-                <nav className="admin-settings-nav">
-                  {[
-                    "Store Information",
-                    "Business Hours",
-                    "Shipping Settings",
-                    "Payment Settings",
-                    "Email Notifications",
-                    "Tax Settings",
-                    "Appearance",
-                    "User Management",
-                    "Backup & Export",
-                    "System Settings",
-                  ].map((tab, i) => (
-                    <button
-                      className={activeSettings === tab ? "active" : ""}
-                      key={tab}
-                      onClick={() => setActiveSettings(tab)}
-                    >
-                      {
-                        [
-                          <Package />,
-                          <Clock3 />,
-                          <Truck />,
-                          <CreditCard />,
-                          <Bell />,
-                          <CircleDollarSign />,
-                          <Leaf />,
-                          <Users />,
-                          <Download />,
-                          <Settings />,
-                        ][i]
-                      }
-                      {tab}
-                    </button>
-                  ))}
-                </nav>
-                <form
-                  className="admin-panel-card admin-settings-form"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setNotice("Settings saved in this browser preview only.");
-                  }}
-                >
-                  <h2>{activeSettings}</h2>
-                  <p>Update your atelier preferences. Values are preview-only.</p>
-                  <div className="admin-settings-fields">
-                    {(activeSettings === "Store Information"
-                      ? [
-                          "Store Name",
-                          "Store Email",
-                          "Phone Number",
-                          "Website URL",
-                          "Store Description",
-                        ]
-                      : activeSettings === "Shipping Settings"
-                        ? ["Free Shipping Threshold", "Flat Shipping Fee", "Dispatch Time"]
-                        : activeSettings === "Payment Settings"
-                          ? ["Cashfree Payments", "Cash on Delivery", "Currency"]
-                          : activeSettings === "Email Notifications"
-                            ? ["Order Confirmations", "Shipping Updates", "Newsletter Signup"]
-                            : activeSettings === "Business Hours"
-                              ? ["Weekdays", "Saturday", "Sunday"]
-                              : activeSettings === "Tax Settings"
-                                ? ["GST Number", "Tax Rate", "Prices Include Tax"]
-                                : activeSettings === "Appearance"
-                                  ? ["Store Theme", "Accent Color", "Show Stock Status"]
-                                  : activeSettings === "User Management"
-                                    ? [
-                                        "Admin Email",
-                                        "Require Sign In",
-                                        "Two-factor Authentication",
-                                      ]
-                                    : activeSettings === "Backup & Export"
-                                      ? ["Last Backup", "Export Products", "Export Customer Data"]
-                                      : ["Store Status", "Maintenance Mode", "Guest Checkout"]
-                    ).map((label, i) => (
-                      <label key={label}>
-                        {label}
-                        <input
-                          placeholder="Not configured"
-                          defaultValue={
-                            activeSettings === "Store Information" && i === 0
-                              ? "The Handcraft Atelier"
-                              : activeSettings === "Store Information" && i === 3
-                                ? "https://thehandcraftatelier.live"
-                                : activeSettings === "Payment Settings" && i === 2
-                                  ? "INR (₹)"
-                                  : ""
-                          }
-                        />
-                      </label>
-                    ))}
-                  </div>
-                  <button className="admin-primary-button">
-                    <Check size={15} />
-                    Save Settings
-                  </button>
-                </form>
-                <aside className="admin-panel-card admin-settings-side">
-                  <h2>Store Address</h2>
-                  <p>Business address for invoices and shipping.</p>
-                  <label>
-                    Address
-                    <input placeholder="Not configured" />
-                  </label>
-                  <h2>Currency & Locale</h2>
-                  <label>
-                    Currency
-                    <select>
-                      <option>INR (₹) – Indian Rupee</option>
-                    </select>
-                  </label>
-                  <label>
-                    Timezone
-                    <select>
-                      <option>Asia/Kolkata (UTC +5:30)</option>
-                    </select>
-                  </label>
-                </aside>
               </div>
             </>
           )}

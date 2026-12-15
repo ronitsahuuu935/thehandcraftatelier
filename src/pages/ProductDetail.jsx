@@ -9,6 +9,12 @@ import { whatsappProductUrl } from "../lib/product-sharing.js";
 import { money } from "../lib/format.js";
 import { canPurchase } from "../lib/inventory.js";
 import { responsiveImageProps } from "../lib/responsive-images.js";
+import { FLAT_SHIPPING_FEE, SHIPPING_CHARGE_COPY } from "../lib/shipping.js";
+import {
+  colorOptionsForProduct,
+  galleryForColor,
+  productSelectionForCart,
+} from "../lib/product-variants.js";
 
 import { ProductGrid } from "../components/ProductGrid.jsx";
 
@@ -24,19 +30,14 @@ export function ProductDetail({
 }) {
   const sizes =
     Array.isArray(product.sizes) && product.sizes.length ? product.sizes : AVAILABLE_SIZES;
-  const colorOptions = [
-    ...new Set(
-      (product.gallery || []).map((image) => String(image.color || "").trim()).filter(Boolean),
-    ),
-  ];
+  const colorOptions = colorOptionsForProduct(product.gallery);
   const [size, setSize] = useState(sizes[0]);
   const [color, setColor] = useState(colorOptions[0] || "");
   const [qty, setQty] = useState(1);
   const [activeTab, setActiveTab] = useState("Details");
   const [personalization, setPersonalization] = useState("");
-  const gallery = (product.gallery || []).filter(
-    (image) => !color || String(image.color || "").trim() === color,
-  );
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const gallery = galleryForColor(product.gallery, color);
   const [active, setActive] = useState(0);
   const [imageExpanded, setImageExpanded] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState(null);
@@ -46,6 +47,12 @@ export function ProductDetail({
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [imageExpanded]);
+  useEffect(() => {
+    if (!sizeGuideOpen) return;
+    const closeOnEscape = (event) => event.key === "Escape" && setSizeGuideOpen(false);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [sizeGuideOpen]);
   return (
     <main className="detail-page">
       <div className="breadcrumbs">
@@ -139,7 +146,16 @@ export function ProductDetail({
         </div>
         <div className="detail-info">
           <div className="product-variant-options">
-            <div className="option-label">Size</div>
+            <div className="size-label-row">
+              <div className="option-label">Size</div>
+              <button
+                type="button"
+                className="size-guide-trigger"
+                onClick={() => setSizeGuideOpen(true)}
+              >
+                Size guide &amp; returns
+              </button>
+            </div>
             <div className="size-options">
               {sizes.map((s) => (
                 <button key={s} className={size === s ? "selected" : ""} onClick={() => setSize(s)}>
@@ -227,7 +243,9 @@ export function ProductDetail({
             className="btn primary add-large"
             disabled={!canPurchase(product, qty)}
             onClick={() =>
-              onAdd({ ...product, quantity: qty, size, color: color || null, personalization })
+              onAdd(
+                productSelectionForCart(product, { quantity: qty, size, color, personalization }),
+              )
             }
           >
             {canPurchase(product) ? `Add to bag — ${money(product.price * qty)}` : "Out of stock"}
@@ -236,15 +254,17 @@ export function ProductDetail({
             className="btn secondary buy-large"
             disabled={!canPurchase(product, qty)}
             onClick={() =>
-              onBuyNow({ ...product, quantity: qty, size, color: color || null, personalization })
+              onBuyNow(
+                productSelectionForCart(product, { quantity: qty, size, color, personalization }),
+              )
             }
           >
             Buy now
           </button>
           <div className="trust-row">
             <span>♡ Handmade with care</span>
-            <span>♧ Dispatch in 5–7 days</span>
-            <span>✧ Fixed delivery charge: ₹60 per order</span>
+            <span>♧ Dispatch in 1–3 business days after payment</span>
+            <span>✧ {SHIPPING_CHARGE_COPY}</span>
           </div>
           <a
             className="product-whatsapp-share"
@@ -275,11 +295,82 @@ export function ProductDetail({
             {activeTab === "Details"
               ? "Soft, breathable fabric with hand embroidery in cotton thread. Each piece is finished by hand, so small variations make it yours."
               : activeTab === "Shipping"
-                ? "Carefully packed and dispatched in 5–7 business days. A fixed delivery charge of ₹60 applies to every order."
+                ? `Orders are dispatched within 1–3 business days after payment. Transit estimates begin after dispatch: 3–5 business days for metro cities, 5–8 for other cities and towns, and 7–10 for remote areas. Standard delivery is ₹${FLAT_SHIPPING_FEE} per order.`
                 : "Gentle hand wash in cold water. Do not wring or bleach. Dry in shade and iron on the reverse side."}
           </div>
         </div>
       </div>
+      {sizeGuideOpen && (
+        <div
+          className="size-guide-backdrop"
+          onMouseDown={(event) => event.target === event.currentTarget && setSizeGuideOpen(false)}
+        >
+          <section
+            className="size-guide-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="size-guide-title"
+          >
+            <button
+              type="button"
+              className="size-guide-close"
+              aria-label="Close size guide"
+              onClick={() => setSizeGuideOpen(false)}
+            >
+              <X size={19} />
+            </button>
+            <span className="eyebrow">FIT &amp; CARE</span>
+            <h2 id="size-guide-title">Size guide</h2>
+            <p>Available sizes: {sizes.join(", ")}.</p>
+            <p className="size-guide-notice">
+              Verified garment measurements in centimetres are not available for this item yet.
+              Please contact us for fit help before ordering; we won’t guess at measurements.
+            </p>
+            <button
+              type="button"
+              className="size-guide-contact"
+              onClick={() => {
+                setSizeGuideOpen(false);
+                navigate("contact");
+              }}
+            >
+              Contact us for fit help
+            </button>
+            <h3>How to measure a similar garment</h3>
+            <ul>
+              <li>Lay the garment flat and smooth without stretching it.</li>
+              <li>
+                Chest: measure straight across just below the armholes; double this for garment
+                circumference.
+              </li>
+              <li>Shoulder: measure from one shoulder seam to the other.</li>
+              <li>Length: measure from the highest shoulder point to the hem.</li>
+              <li>Sleeve: measure from the shoulder seam to the cuff.</li>
+              {(product.category === "Kids" || product.category === "Co-ord set") && (
+                <li>
+                  For a matching bottom, measure the waistband and hip straight across while flat,
+                  then measure the outside leg from waistband to hem and the inside leg from the
+                  crotch seam to hem.
+                </li>
+              )}
+            </ul>
+            <h3>Returns &amp; exchanges</h3>
+            <p>
+              Eligible returns may be requested within 1 day of delivery. The refund policy excludes
+              sale or discounted items, customized items, and stitched garments.
+            </p>
+            <p>
+              Size exchanges are available if the item is returned within 24 hours of receipt. A
+              video showing the package being handed to the delivery person for return dispatch is
+              required. Damaged or defective items can be replaced at no extra cost when reported
+              within 24 hours with photos.
+            </p>
+            <a href="/policies/refund.html" target="_blank" rel="noopener noreferrer">
+              Read the full Refund Policy
+            </a>
+          </section>
+        </div>
+      )}
       {imageExpanded && !isVideo(gallery[active]) && (
         <div
           className="product-image-lightbox"

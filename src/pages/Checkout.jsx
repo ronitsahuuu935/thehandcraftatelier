@@ -239,7 +239,7 @@ export function Checkout({
           <p>We’re restoring your secure sign-in. Your selected piece is saved.</p>
         </section>
       ) : !user ? (
-        <GoogleSignInScreen onGoogleSignIn={onGoogleSignIn} />
+        <GoogleSignInScreen onGoogleSignIn={onGoogleSignIn} checkout />
       ) : (
         <>
           <div className="checkout-heading checkout-heading-left">
@@ -411,7 +411,11 @@ export function Checkout({
                       <input type="radio" name="shipping_method" value="standard" defaultChecked />
                       <span>
                         <b>Standard delivery</b>
-                        <small>5–7 business days</small>
+                        <small>
+                          Dispatch in 1–3 business days after payment. Transit after dispatch: 3–5
+                          business days in metro cities, 5–8 in other cities and towns, 7–10 in
+                          remote areas.
+                        </small>
                       </span>
                       <strong>{money(shippingCost)}</strong>
                       <Leaf size={16} />
@@ -450,7 +454,11 @@ export function Checkout({
                       </div>
                       <div className="checkout-review-card">
                         <b>Delivery</b>
-                        <span>Standard delivery · 5–7 business days</span>
+                        <span>
+                          Dispatch in 1–3 business days after payment. Transit after dispatch: 3–5
+                          business days in metro cities, 5–8 in other cities and towns, 7–10 in
+                          remote areas.
+                        </span>
                         <input type="hidden" name="payment_method" value="Cashfree" />
                       </div>
                     </section>
