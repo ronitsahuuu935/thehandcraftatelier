@@ -1827,17 +1827,17 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
               })}
               {metrics(
                 <>
-                  <Metric icon={Package} label="Catalog Products" value={catalogProducts.length} />
+                  <Metric icon={Package} label="Products Shown" value={shownProducts.length} />
                   <Metric icon={Tag} label="Categories" value={categories.length} />
                   <Metric
                     icon={Boxes}
                     label="Products with Stock Set"
-                    value={inventory.filter((p) => p.stock !== null).length}
+                    value={shownProducts.filter((p) => p.stock !== null).length}
                   />
                   <Metric
                     icon={Leaf}
                     label="Low Stock (5 or fewer)"
-                    value={inventory.filter((p) => p.stock !== null && p.stock <= 5).length}
+                    value={shownProducts.filter((p) => p.stock !== null && p.stock <= 5).length}
                   />
                 </>,
               )}
