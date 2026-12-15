@@ -341,7 +341,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   }, [discounts, discountsReady]);
   const [productCategoryFilter, setProductCategoryFilter] = useState("all");
   const [productStatusFilter, setProductStatusFilter] = useState("all");
-  const [productVisibilityFilter, setProductVisibilityFilter] = useState("active");
+  const [productVisibilityFilter, setProductVisibilityFilter] = useState("all");
   const [productSort, setProductSort] = useState("name-asc");
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [orderStatusBusy, setOrderStatusBusy] = useState(false);
@@ -931,7 +931,13 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         ? productsTable.update(values).eq("id", editingProduct.id)
         : productsTable.insert({
             ...values,
-            id: Math.max(0, ...catalogProducts.map((p) => Number(p.id) || 0)) + 1,
+            id:
+              Math.max(
+                0,
+                ...catalogProducts.map((p) => Number(p.id) || 0),
+                ...products.map((p) => Number(p.id) || 0),
+              ) + 1,
+            is_active: true,
             stock_quantity: form.get("stock") === "" ? null : Number(form.get("stock")),
           });
       const { data, error } = await query
