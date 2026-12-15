@@ -862,6 +862,17 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
     if (savingProduct || hidingProduct) return;
     if (!supabase) return setCatalogError("Supabase is not configured.");
     const form = new FormData(event.currentTarget);
+    const searchTags = String(form.get("tag") || "")
+      .split(/[,#]/)
+      .map((tag) => tag.trim())
+      .filter(Boolean);
+    const description = String(form.get("description") || "").trim();
+    if (searchTags.length < 8)
+      return setCatalogError("Add at least 8 useful search tags, separated by commas.");
+    if (!description)
+      return setCatalogError("Add a clear product description with at least one emoji.");
+    if (!/\p{Extended_Pictographic}/u.test(description))
+      return setCatalogError("Add at least one emoji to the product description.");
     const choice = String(form.get("category") || "");
     const category = (choice === CREATE_CATEGORY_VALUE ? newCategoryName : choice).trim();
     const sizes = productSizeOptions.filter((size) => selectedProductSizes.includes(size));
@@ -923,7 +934,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
         gallery,
         sizes,
         tag: String(form.get("tag") || "").trim() || null,
-        description: String(form.get("description") || "").trim() || null,
+        description,
         personalization_enabled: form.get("personalization_enabled") === "on",
       };
       const productsTable = supabase.from("products");
@@ -2785,19 +2796,21 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   disabled={savingProduct || hidingProduct}
                 />
                 <label>
-                  Product tags (comma-separated)
+                  Product tags (add at least 8, comma-separated)
                   <input
                     name="tag"
+                    required
                     defaultValue={editingProduct?.tag || ""}
-                    placeholder="floral, botanical, gift, hand embroidered"
+                    placeholder="floral, botanical, gift, hand embroidered, cotton, everyday wear, ..."
                   />
                 </label>
                 <label>
                   Description
                   <textarea
                     name="description"
+                    required
                     defaultValue={editingProduct?.description || ""}
-                    placeholder="Product description"
+                    placeholder="Describe the design and garment, then add an emoji."
                   />
                 </label>
                 <label className="admin-toggle-row">
