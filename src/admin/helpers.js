@@ -1,4 +1,5 @@
 import { money as formatMoney } from "../lib/format.js";
+import { catalogProductFromRow } from "../lib/catalog.js";
 import { imageUrl, resolveGalleryMedia } from "../data/media.js";
 
 import {
@@ -10,8 +11,8 @@ import {
   Users,
   Scissors,
 } from "lucide-react";
-
 import { AVAILABLE_SIZES } from "../data/storefront.js";
+
 const nav = [
   ["dashboard", "Dashboard", LayoutDashboard],
   ["orders", "Orders", ShoppingCart],
@@ -67,17 +68,12 @@ const discountToRow = (discount) => ({
 });
 const money = (value) => formatMoney(Number(value || 0));
 
-const catalogFromRow = (row) => ({
-  ...row,
-  image: imageUrl(row.image_url) || "/media/images/logo.webp",
-  gallery:
-    Array.isArray(row.gallery) && row.gallery.length
-      ? row.gallery.map(resolveGalleryMedia)
-      : [{ src: imageUrl(row.image_url) || "/media/images/logo.webp" }],
-  sizes: Array.isArray(row.sizes) && row.sizes.length ? row.sizes : AVAILABLE_SIZES,
-  stock_quantity: row.stock_quantity ?? null,
-  personalization_enabled: row.personalization_enabled === true,
-});
+const catalogFromRow = (row) =>
+  catalogProductFromRow(row, {
+    resolveImage: imageUrl,
+    resolveGalleryItem: resolveGalleryMedia,
+    sizesFallback: AVAILABLE_SIZES,
+  });
 
 export {
   nav,

@@ -9,7 +9,7 @@ const ContactUs = lazy(() => import("./ContactUs"));
 
 import { SOCIAL, AVAILABLE_SIZES, products } from "./data/storefront.js";
 import { cartAvailabilityError } from "./lib/inventory.js";
-import { syncProductVisibility } from "./lib/catalog.js";
+import { activeCatalogProducts, syncProductVisibility } from "./lib/catalog.js";
 import { initializeMetaPixel, trackMetaEvent, trackMetaPurchaseOnce } from "./lib/meta-pixel.js";
 import { productIdFromHash } from "./lib/product-sharing.js";
 import { createNavigation, readRoute } from "./lib/navigation.js";
@@ -124,7 +124,7 @@ export function App() {
     const syncProductCatalog = async () => {
       const { data, error } = await supabase
         .from("products")
-        .select("id,is_active,personalization_enabled");
+        .select("*");
       if (!active) return;
       if (error || !data) {
         console.error("Could not sync storefront product availability.", error?.message);
@@ -140,7 +140,7 @@ export function App() {
       const hiddenIds = new Set(
         data.filter((product) => product.is_active === false).map((product) => String(product.id)),
       );
-      setProductCatalog((current) => syncProductVisibility(current, data));
+      setProductCatalog(syncProductVisibility(products, data));
       if (hiddenIds.size)
         setCart((current) => current.filter((item) => !hiddenIds.has(String(item.id))));
       setCatalogLoading(false);
@@ -149,7 +149,7 @@ export function App() {
     const refresh = () => void syncProductCatalog();
     const channel = supabase
       .channel("store-product-visibility")
-      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "products" }, refresh)
+      .on("postgres_changes", { event: "*", schema: "public", table: "products" }, refresh)
       .subscribe();
     const interval = window.setInterval(refresh, 30000);
     window.addEventListener("focus", refresh);
@@ -388,7 +388,7 @@ export function App() {
         : [...current, Number(product.id)],
     );
   const isWishlisted = (id) => wishlistIds.includes(Number(id));
-  const storefrontCatalog = catalogLoading ? [] : productCatalog;
+  const storefrontCatalog = catalogLoading ? [] : activeCatalogProducts(productCatalog);
   const storefrontSelectedProduct = storefrontCatalog.find(
     (product) => product.id === selectedProduct?.id,
   );

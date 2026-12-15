@@ -43,6 +43,45 @@ test("catalog sync hides inactive products and updates active product settings",
   );
 });
 
+test("catalog sync adds active database products that are not in the bundled catalog", () => {
+  const catalog = [{ id: 1, name: "Existing", personalization_enabled: false }];
+
+  assert.deepEqual(
+    syncProductVisibility(catalog, [
+      { id: 1, is_active: true, personalization_enabled: true },
+      {
+        id: 2,
+        name: "Admin product",
+        price: 1800,
+        category: "Accessories",
+        image_url: "/products/admin-product.webp",
+        gallery: [{ src: "/products/admin-product.webp", color: "Natural" }],
+        sizes: ["One size"],
+        stock_quantity: 4,
+        personalization_enabled: false,
+        is_active: true,
+      },
+      { id: 3, name: "Hidden admin product", is_active: false },
+    ]),
+    [
+      { id: 1, name: "Existing", is_active: true, personalization_enabled: true },
+      {
+        id: 2,
+        name: "Admin product",
+        price: 1800,
+        category: "Accessories",
+        image_url: "/products/admin-product.webp",
+        gallery: [{ src: "/products/admin-product.webp", color: "Natural" }],
+        sizes: ["One size"],
+        stock_quantity: 4,
+        personalization_enabled: false,
+        is_active: true,
+        image: "/products/admin-product.webp",
+      },
+    ],
+  );
+});
+
 test("sheep copy and search use the corrected catalog record", () => {
   const sheep = products.find((product) => product.id === 2001);
   assert.equal(
