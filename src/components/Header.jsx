@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 
 import { Search, UserRound, Heart, ShoppingBag, Menu, X } from "lucide-react";
-import { SHIPPING_CHARGE_COPY } from "../lib/shipping.js";
 
 export function Header({
   page,
@@ -18,7 +17,7 @@ export function Header({
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="site-header">
-      <div className="announcement">A little love, in every stitch. {SHIPPING_CHARGE_COPY}</div>
+      <div className="announcement">A little love, in every stitch. Free delivery above ₹1,998.</div>
       <div className="brandbar">
         <button
           className="icon-btn mobile-menu"
