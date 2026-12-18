@@ -70,12 +70,14 @@ export function Home({
           ["Tops & Tees", images.catTops],
           ["Kids", images.catKids],
           ["Personalized", images.catPersonalized],
-        ].map(([name, img]) => {
-          const candidates = productCatalog.filter((product) => product.category === name);
+        ].map(([name]) => {
+          // Category covers must come from the same active catalog as the shop grid.
+          // A fixed image URL can keep displaying a product after its catalog row is hidden.
+          const candidates = productCatalog.filter(
+            (product) => product.category === name && product.is_active !== false,
+          );
           if (!candidates.length && !loading) return null;
-          const image =
-            candidates.find((product) => product.image.split("?")[0].endsWith(img.split("/").pop()))
-              ?.image || candidates[0]?.image;
+          const image = candidates[0]?.image;
           return (
             <button className="category-card" key={name} onClick={() => goShop(name)}>
               {image ? (
