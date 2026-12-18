@@ -2,7 +2,10 @@ import { categoryDiscount, meetsMinimumPurchase } from "../../../src/lib/discoun
 import { money } from "../../../src/lib/format.js";
 import { shippingCostForCoupon } from "../../../src/lib/shipping.js";
 import crypto from "node:crypto";
-import { cartAvailabilityError } from "../../../src/lib/inventory.js";
+import {
+  MAX_ORDER_QUANTITY,
+  cartAvailabilityError,
+} from "../../../src/lib/inventory.js";
 import {
   cashfreeHeaders,
   getAdminClient,
@@ -81,7 +84,12 @@ export default async function createCashfreeOrder(request, response) {
   for (const item of items) {
     const product = byId.get(String(item.product_id));
     const quantity = Number(item.quantity);
-    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+    if (
+      !product ||
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > MAX_ORDER_QUANTITY
+    ) {
       return response
         .status(400)
         .json({ error: "A product in your cart is unavailable or has an invalid quantity." });

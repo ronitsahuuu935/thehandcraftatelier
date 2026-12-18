@@ -403,22 +403,19 @@ export function App() {
   const removeFromCart = (index) =>
     setCart((old) => old.filter((_, itemIndex) => itemIndex !== index));
   const changeCartQuantity = (index, delta) =>
-    setCart((old) =>
-      old.map((item, itemIndex) =>
+    setCart((old) => {
+      const updated = old.map((item, itemIndex) =>
         itemIndex === index
-          ? {
-              ...item,
-              quantity: Math.min(
-                Math.max(1, (item.quantity || 1) + delta),
-                Math.max(
-                  1,
-                  productCatalog.find((p) => p.id === item.id)?.stock_quantity ?? Infinity,
-                ),
-              ),
-            }
+          ? { ...item, quantity: Math.max(1, (item.quantity || 1) + delta) }
           : item,
-      ),
-    );
+      );
+      const error = cartAvailabilityError(updated, productCatalog);
+      if (error) {
+        window.alert(error);
+        return old;
+      }
+      return updated;
+    });
   if (adminMode)
     return (
       <Suspense

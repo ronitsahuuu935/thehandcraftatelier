@@ -7,7 +7,7 @@ import { AVAILABLE_SIZES, images } from "../data/storefront.js";
 import { whatsappProductUrl } from "../lib/product-sharing.js";
 
 import { money } from "../lib/format.js";
-import { canPurchase } from "../lib/inventory.js";
+import { BULK_ORDER_MESSAGE, canPurchase } from "../lib/inventory.js";
 import { responsiveImageProps } from "../lib/responsive-images.js";
 import { FLAT_SHIPPING_FEE, SHIPPING_CHARGE_COPY } from "../lib/shipping.js";
 import {
@@ -233,8 +233,13 @@ export function ProductDetail({
             <span>{qty}</span>
             <button
               aria-label="Increase quantity"
-              disabled={!canPurchase(product, qty + 1)}
-              onClick={() => setQty(qty + 1)}
+              onClick={() => {
+                if (!canPurchase(product, qty + 1)) {
+                  window.alert(BULK_ORDER_MESSAGE);
+                  return;
+                }
+                setQty(qty + 1);
+              }}
             >
               <Plus size={14} />
             </button>

@@ -140,7 +140,7 @@
       "L",
       "XL"
     ],
-    "tag": "New, handmade, embroidery, bunny, rabbit, woodland, animal, garden, short sleeve, Dusty Rose, Sage Green, White, Ivory, Lavender, Sky Blue, bunny shirt, rabbit shirt, woodland clothing, garden embroidery, cute animal top, button down shirt, kids style, nature inspired",
+    "tag": "New, handmade, embroidery, bunny, rabbit, woodland, animal, garden, short sleeve, Dusty Rose, Sage Green, White, Ivory, Lavender, bunny shirt, rabbit shirt, woodland clothing, garden embroidery, cute animal top, button down shirt, kids style, nature inspired",
     "description": "🐰 A little bunny nestles among colourful garden details on this short-sleeve shirt. Choose a soft shade and let the embroidery do the talking. 🌼",
     "imageSource": "/media/products/woodland-bunny-garden-shirt-dusty-rose-01.webp",
     "gallery": [
@@ -150,7 +150,17 @@
         "contain": true
       },
       {
+        "source": "/media/products/woodland-bunny-garden-shirt-sky-blue-01.webp",
+        "color": "Dusty Rose",
+        "contain": true
+      },
+      {
         "source": "/media/products/woodland-bunny-garden-shirt-sage-green-01.webp",
+        "color": "Sage Green",
+        "contain": true
+      },
+      {
+        "source": "/media/products/woodland-bunny-garden-shirt-sky-blue-01.webp",
         "color": "Sage Green",
         "contain": true
       },
@@ -160,7 +170,17 @@
         "contain": true
       },
       {
+        "source": "/media/products/woodland-bunny-garden-shirt-sky-blue-01.webp",
+        "color": "White",
+        "contain": true
+      },
+      {
         "source": "/media/products/woodland-bunny-garden-shirt-ivory-01.webp",
+        "color": "Ivory",
+        "contain": true
+      },
+      {
+        "source": "/media/products/woodland-bunny-garden-shirt-sky-blue-01.webp",
         "color": "Ivory",
         "contain": true
       },
@@ -171,7 +191,7 @@
       },
       {
         "source": "/media/products/woodland-bunny-garden-shirt-sky-blue-01.webp",
-        "color": "Sky Blue",
+        "color": "Lavender",
         "contain": true
       }
     ]

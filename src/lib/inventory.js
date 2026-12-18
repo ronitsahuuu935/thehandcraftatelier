@@ -1,8 +1,11 @@
+export const MAX_ORDER_QUANTITY = 100;
+export const BULK_ORDER_MESSAGE =
+  "For such a bulk order, contact our support directly from our Contact Us page.";
+
 export function canPurchase(product, quantity = 1) {
   if (!product || product.is_active === false || !Number.isInteger(quantity) || quantity < 1)
     return false;
-  // An unset inventory is untracked; an explicit zero is unavailable.
-  return product.stock_quantity == null || quantity <= Number(product.stock_quantity);
+  return quantity <= MAX_ORDER_QUANTITY;
 }
 
 export function cartAvailabilityError(items, products) {
@@ -14,6 +17,7 @@ export function cartAvailabilityError(items, products) {
     totals.set(id, (totals.get(id) || 0) + quantity);
   }
   for (const [id, quantity] of totals) {
+    if (quantity > MAX_ORDER_QUANTITY) return BULK_ORDER_MESSAGE;
     const product = products.find((candidate) => String(candidate.id) === id);
     if (!product) return "A product in your bag is no longer available.";
     if (!canPurchase(product, quantity))
