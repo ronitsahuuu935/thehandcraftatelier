@@ -122,9 +122,7 @@ export function App() {
     if (!supabase) return;
     let active = true;
     const syncProductCatalog = async () => {
-      const { data, error } = await supabase
-        .from("products")
-        .select("*");
+      const { data, error } = await supabase.from("products").select("*").eq("is_active", true);
       if (!active) return;
       if (error || !data) {
         console.error("Could not sync storefront product availability.", error?.message);
@@ -137,12 +135,10 @@ export function App() {
       }
       catalogHasLoaded.current = true;
       setCatalogError("");
-      const hiddenIds = new Set(
-        data.filter((product) => product.is_active === false).map((product) => String(product.id)),
-      );
-      setProductCatalog(syncProductVisibility(products, data));
-      if (hiddenIds.size)
-        setCart((current) => current.filter((item) => !hiddenIds.has(String(item.id))));
+      const synchronizedProducts = syncProductVisibility(products, data);
+      setProductCatalog(synchronizedProducts);
+      const visibleIds = new Set(synchronizedProducts.map((product) => String(product.id)));
+      setCart((current) => current.filter((item) => visibleIds.has(String(item.id))));
       setCatalogLoading(false);
     };
     void syncProductCatalog();

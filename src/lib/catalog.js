@@ -28,20 +28,18 @@ export function syncProductVisibility(products, databaseProducts) {
   const productsById = new Map(databaseProducts.map((product) => [String(product.id), product]));
   const synchronizedProducts = products.flatMap((product) => {
     const savedProduct = productsById.get(String(product.id));
-    if (savedProduct?.is_active === false) return [];
+    if (!savedProduct || savedProduct.is_active !== true) return [];
     return [
-      savedProduct
-        ? {
-            ...product,
-            is_active: true,
-            personalization_enabled: savedProduct.personalization_enabled === true,
-          }
-        : product,
+      {
+        ...product,
+        is_active: true,
+        personalization_enabled: savedProduct.personalization_enabled === true,
+      },
     ];
   });
   const catalogIds = new Set(products.map((product) => String(product.id)));
   const addedProducts = databaseProducts
-    .filter((product) => !catalogIds.has(String(product.id)) && product.is_active !== false)
+    .filter((product) => !catalogIds.has(String(product.id)) && product.is_active === true)
     .map((product) => catalogProductFromRow({ ...product, is_active: true }));
   return [...synchronizedProducts, ...addedProducts];
 }
