@@ -21,7 +21,7 @@
         "contain": true
       },
       {
-        "source": "/media/products/little-brown-sheep-shirt-white-02.webp",
+        "source": "/media/products/little-brown-sheep-shirt-white-hanger.webp",
         "color": "White",
         "contain": true
       },
@@ -454,6 +454,11 @@
         "contain": true
       },
       {
+        "source": "/media/products/bluebell-garden-embroidered-shirt-lavender-04.webp",
+        "color": "Lavender",
+        "contain": true
+      },
+      {
         "source": "/media/products/bluebell-garden-embroidered-shirt-lavender-01.webp",
         "color": "Lavender",
         "contain": true
@@ -469,8 +474,8 @@
         "contain": true
       },
       {
-        "source": "/media/products/bluebell-garden-embroidered-shirt-lavender-04.webp",
-        "color": "Lavender",
+        "source": "/media/products/bluebell-garden-embroidered-shirt-sage-green-03.webp",
+        "color": "Sage Green",
         "contain": true
       },
       {
@@ -480,11 +485,6 @@
       },
       {
         "source": "/media/products/bluebell-garden-embroidered-shirt-sage-green-02.webp",
-        "color": "Sage Green",
-        "contain": true
-      },
-      {
-        "source": "/media/products/bluebell-garden-embroidered-shirt-sage-green-03.webp",
         "color": "Sage Green",
         "contain": true
       },

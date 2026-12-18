@@ -30,7 +30,7 @@ try {
     if (product.id === 2001) {
       assert.equal(
         product.description,
-        "A tiny hand-embroidered brown sheep adds a playful touch to this button-front shirt.",
+        "🐑 A tiny hand-embroidered brown sheep adds a playful touch to this button-front shirt. Choose from soft colour options and pair it with your favourite everyday pieces. 🌿",
       );
     } else {
       assert.ok(

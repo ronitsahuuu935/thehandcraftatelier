@@ -91,7 +91,7 @@ test("sheep copy and search use the corrected catalog record", () => {
   const sheep = products.find((product) => product.id === 2001);
   assert.equal(
     sheep.description,
-    "A tiny hand-embroidered brown sheep adds a playful touch to this button-front shirt.",
+    "🐑 A tiny hand-embroidered brown sheep adds a playful touch to this button-front shirt. Choose from soft colour options and pair it with your favourite everyday pieces. 🌿",
   );
   assert.doesNotMatch(sheep.description, /woodland teddy|🐻/i);
   assert.equal(matchesProductSearch(sheep, "sheep"), true);

@@ -324,11 +324,6 @@
     "width": 1600,
     "height": 1066
   },
-  "/media/products/bluebell-garden-embroidered-shirt-dusty-rose-04.webp": {
-    "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-dusty-rose-04-358c6162e941-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-dusty-rose-04-358c6162e941-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-dusty-rose-04.webp 1083w",
-    "width": 1083,
-    "height": 1452
-  },
   "/media/products/bluebell-garden-embroidered-shirt-ivory-01.webp": {
     "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-ivory-01-cd6455e5916c-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-ivory-01-cd6455e5916c-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-ivory-01.webp 1024w",
     "width": 1024,
@@ -344,11 +339,6 @@
     "width": 1066,
     "height": 1600
   },
-  "/media/products/bluebell-garden-embroidered-shirt-ivory-04.webp": {
-    "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-ivory-04-4ba2579f2bfe-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-ivory-04-4ba2579f2bfe-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-ivory-04.webp 1083w",
-    "width": 1083,
-    "height": 1452
-  },
   "/media/products/bluebell-garden-embroidered-shirt-lavender-01.webp": {
     "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-lavender-01-587bb6b9d4d0-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-lavender-01-587bb6b9d4d0-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-lavender-01.webp 1600w",
     "width": 1600,
@@ -358,11 +348,6 @@
     "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-lavender-02-8bd55e23561a-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-lavender-02-8bd55e23561a-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-lavender-02.webp 1066w",
     "width": 1066,
     "height": 1600
-  },
-  "/media/products/bluebell-garden-embroidered-shirt-lavender-03.webp": {
-    "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-lavender-03-50a9b7827e47-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-lavender-03-50a9b7827e47-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-lavender-03.webp 1084w",
-    "width": 1084,
-    "height": 1451
   },
   "/media/products/bluebell-garden-embroidered-shirt-lavender-04.webp": {
     "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-lavender-04-fe2316fdc7bf-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-lavender-04-fe2316fdc7bf-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-lavender-04.webp 1024w",
@@ -383,11 +368,6 @@
     "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-sage-green-03-b7c8e7452f14-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-sage-green-03-b7c8e7452f14-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-sage-green-03.webp 1024w",
     "width": 1024,
     "height": 1536
-  },
-  "/media/products/bluebell-garden-embroidered-shirt-sage-green-04.webp": {
-    "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-sage-green-04-e0279ac32644-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-sage-green-04-e0279ac32644-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-sage-green-04.webp 1084w",
-    "width": 1084,
-    "height": 1451
   },
   "/media/products/bluebell-garden-embroidered-shirt-sky-blue-01.webp": {
     "srcSet": "/media/responsive/bluebell-garden-embroidered-shirt-sky-blue-01-976e922e9060-400.webp 400w, /media/responsive/bluebell-garden-embroidered-shirt-sky-blue-01-976e922e9060-800.webp 800w, /media/products/bluebell-garden-embroidered-shirt-sky-blue-01.webp 1054w",
@@ -678,56 +658,6 @@
     "srcSet": "/media/responsive/lemon-sky-blossom-shirt-lemon-yellow-02-0e7ee4890e6f-400.webp 400w, /media/responsive/lemon-sky-blossom-shirt-lemon-yellow-02-0e7ee4890e6f-800.webp 800w, /media/products/lemon-sky-blossom-shirt-lemon-yellow-02.webp 1440w",
     "width": 1440,
     "height": 1440
-  },
-  "/media/products/little-brown-sheep-shirt-dusty-rose-01.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-dusty-rose-01-f4e828cb8658-400.webp 400w, /media/responsive/little-brown-sheep-shirt-dusty-rose-01-f4e828cb8658-800.webp 800w, /media/products/little-brown-sheep-shirt-dusty-rose-01.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-dusty-rose-02.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-dusty-rose-02-776a29202218-400.webp 400w, /media/responsive/little-brown-sheep-shirt-dusty-rose-02-776a29202218-800.webp 800w, /media/products/little-brown-sheep-shirt-dusty-rose-02.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-ivory-01.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-ivory-01-fc993c9e2d0a-400.webp 400w, /media/responsive/little-brown-sheep-shirt-ivory-01-fc993c9e2d0a-800.webp 800w, /media/products/little-brown-sheep-shirt-ivory-01.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-ivory-02.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-ivory-02-0b94e8a7111b-400.webp 400w, /media/responsive/little-brown-sheep-shirt-ivory-02-0b94e8a7111b-800.webp 800w, /media/products/little-brown-sheep-shirt-ivory-02.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-lavender-01.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-lavender-01-d6ef96ecc6be-400.webp 400w, /media/responsive/little-brown-sheep-shirt-lavender-01-d6ef96ecc6be-800.webp 800w, /media/products/little-brown-sheep-shirt-lavender-01.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-lavender-02.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-lavender-02-e99a60519df4-400.webp 400w, /media/responsive/little-brown-sheep-shirt-lavender-02-e99a60519df4-800.webp 800w, /media/products/little-brown-sheep-shirt-lavender-02.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-sage-green-01.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-sage-green-01-ecb4dc175d19-400.webp 400w, /media/responsive/little-brown-sheep-shirt-sage-green-01-ecb4dc175d19-800.webp 800w, /media/products/little-brown-sheep-shirt-sage-green-01.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-sage-green-02.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-sage-green-02-52c023f39856-400.webp 400w, /media/responsive/little-brown-sheep-shirt-sage-green-02-52c023f39856-800.webp 800w, /media/products/little-brown-sheep-shirt-sage-green-02.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-white-01.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-white-01-6d379cede427-400.webp 400w, /media/responsive/little-brown-sheep-shirt-white-01-6d379cede427-800.webp 800w, /media/products/little-brown-sheep-shirt-white-01.webp 1024w",
-    "width": 1024,
-    "height": 1536
-  },
-  "/media/products/little-brown-sheep-shirt-white-02.webp": {
-    "srcSet": "/media/responsive/little-brown-sheep-shirt-white-02-d2a16079459a-400.webp 400w, /media/responsive/little-brown-sheep-shirt-white-02-d2a16079459a-800.webp 800w, /media/products/little-brown-sheep-shirt-white-02.webp 1280w",
-    "width": 1280,
-    "height": 1920
   },
   "/media/products/little-chilli-embroidered-tee-white-01.webp": {
     "srcSet": "/media/responsive/little-chilli-embroidered-tee-white-01-f33ac3474304-400.webp 400w, /media/responsive/little-chilli-embroidered-tee-white-01-f33ac3474304-800.webp 800w, /media/products/little-chilli-embroidered-tee-white-01.webp 1086w",
