@@ -8,6 +8,7 @@ const OurStory = lazy(() => import("./OurStory"));
 const ContactUs = lazy(() => import("./ContactUs"));
 
 import { SOCIAL, AVAILABLE_SIZES, products } from "./data/storefront.js";
+import { imageUrl, resolveGalleryMedia } from "./data/media.js";
 import { cartAvailabilityError } from "./lib/inventory.js";
 import { activeCatalogProducts, syncProductVisibility } from "./lib/catalog.js";
 import { initializeMetaPixel, trackMetaEvent, trackMetaPurchaseOnce } from "./lib/meta-pixel.js";
@@ -135,7 +136,10 @@ export function App() {
       }
       catalogHasLoaded.current = true;
       setCatalogError("");
-      const synchronizedProducts = syncProductVisibility(products, data);
+      const synchronizedProducts = syncProductVisibility(products, data, {
+        resolveImage: imageUrl,
+        resolveGalleryItem: resolveGalleryMedia,
+      });
       setProductCatalog(synchronizedProducts);
       const visibleIds = new Set(synchronizedProducts.map((product) => String(product.id)));
       setCart((current) => current.filter((item) => visibleIds.has(String(item.id))));

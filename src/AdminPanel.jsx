@@ -871,13 +871,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
     if (savingProduct || hidingProduct) return;
     if (!supabase) return setCatalogError("Supabase is not configured.");
     const form = new FormData(event.currentTarget);
-    const searchTags = String(form.get("tag") || "")
-      .split(/[,#]/)
-      .map((tag) => tag.trim())
-      .filter(Boolean);
     const description = String(form.get("description") || "").trim();
-    if (searchTags.length < 8)
-      return setCatalogError("Add at least 8 useful search tags, separated by commas.");
     if (!description)
       return setCatalogError("Add a clear product description with at least one emoji.");
     if (!/\p{Extended_Pictographic}/u.test(description))
@@ -2805,10 +2799,9 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   disabled={savingProduct || hidingProduct}
                 />
                 <label>
-                  Product tags (add at least 8, comma-separated)
+                  Product tags (optional, comma-separated)
                   <input
                     name="tag"
-                    required
                     defaultValue={editingProduct?.tag || ""}
                     placeholder="floral, botanical, gift, hand embroidered, cotton, everyday wear, ..."
                   />
