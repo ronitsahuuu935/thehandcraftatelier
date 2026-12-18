@@ -2615,13 +2615,26 @@
   gap: 10px;
   min-width: 0;
 }
-.admin-order-detail-product > img {
+.admin-order-detail-image-button {
   width: 44px;
   height: 44px;
   flex: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
   border-radius: 5px;
-  object-fit: cover;
   background: #f5f2ea;
+  cursor: zoom-in;
+}
+.admin-order-detail-image-button:focus-visible {
+  outline: 2px solid var(--admin-ink);
+  outline-offset: 2px;
+}
+.admin-order-detail-image-button > img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
 }
 .admin-order-detail-product > span {
   display: flex;

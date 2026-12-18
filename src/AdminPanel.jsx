@@ -344,6 +344,15 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   const [productVisibilityFilter, setProductVisibilityFilter] = useState("active");
   const [productSort, setProductSort] = useState("name-asc");
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [enlargedOrderImage, setEnlargedOrderImage] = useState(null);
+  useEffect(() => {
+    if (!enlargedOrderImage) return;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setEnlargedOrderImage(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [enlargedOrderImage]);
   const [orderStatusBusy, setOrderStatusBusy] = useState(false);
   const [adminAvatar, setAdminAvatar] = useState("/media/images/ronit.webp");
   const [adminAvatarOpen, setAdminAvatarOpen] = useState(false);
@@ -3071,7 +3080,10 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
               className="admin-modal-backdrop"
               role="presentation"
               onMouseDown={(event) => {
-                if (event.target === event.currentTarget) setSelectedOrder(null);
+                if (event.target === event.currentTarget) {
+                  setSelectedOrder(null);
+                  setEnlargedOrderImage(null);
+                }
               }}
             >
               <section
@@ -3083,7 +3095,10 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                 <button
                   className="admin-modal-close"
                   type="button"
-                  onClick={() => setSelectedOrder(null)}
+                  onClick={() => {
+                    setSelectedOrder(null);
+                    setEnlargedOrderImage(null);
+                  }}
                   aria-label="Close"
                 >
                   ×
@@ -3123,43 +3138,58 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                 </div>
                 <h3>Items</h3>
                 <ul className="admin-order-detail-items">
-                  {(selectedOrder.items || []).map((item, index) => (
-                    <li key={`${item.product_id || item.name}-${index}`}>
-                      <span className="admin-order-detail-product">
-                        <img
-                          src={(() => {
-                            const product = orderItemProduct(item, catalogProducts);
-                            const savedImage = isAtelierLogo(item.image) ? "" : item.image;
-                            return product?.image || savedImage || "/media/images/logo.webp";
-                          })()}
-                          alt=""
-                          onError={(event) => {
-                            const product = orderItemProduct(item, catalogProducts);
-                            if (product?.image && !event.currentTarget.dataset.fallbackAttempted) {
-                              event.currentTarget.dataset.fallbackAttempted = "true";
-                              event.currentTarget.src = product.image;
-                            } else {
-                              event.currentTarget.src = "/media/images/logo.webp";
+                  {(selectedOrder.items || []).map((item, index) => {
+                    const product = orderItemProduct(item, catalogProducts);
+                    const savedImage = isAtelierLogo(item.image) ? "" : item.image;
+                    const image = product?.image || savedImage || "/media/images/logo.webp";
+                    return (
+                      <li key={`${item.product_id || item.name}-${index}`}>
+                        <span className="admin-order-detail-product">
+                          <button
+                            className="admin-order-detail-image-button"
+                            type="button"
+                            aria-label={`Enlarge image of ${item.name || "order item"}`}
+                            onClick={(event) =>
+                              setEnlargedOrderImage({
+                                src: event.currentTarget.querySelector("img")?.currentSrc || image,
+                                alt: item.name || "Order item",
+                              })
                             }
-                          }}
-                        />
-                        <span>
-                          {item.name} × {item.quantity}
-                          {(item.size || item.color) && (
-                            <small>
-                              {[
-                                item.size && `Size: ${item.size}`,
-                                item.color && `Color: ${item.color}`,
-                              ]
-                                .filter(Boolean)
-                                .join(" · ")}
-                            </small>
-                          )}
+                          >
+                            <img
+                              src={image}
+                              alt=""
+                              onError={(event) => {
+                                if (
+                                  product?.image &&
+                                  !event.currentTarget.dataset.fallbackAttempted
+                                ) {
+                                  event.currentTarget.dataset.fallbackAttempted = "true";
+                                  event.currentTarget.src = product.image;
+                                } else {
+                                  event.currentTarget.src = "/media/images/logo.webp";
+                                }
+                              }}
+                            />
+                          </button>
+                          <span>
+                            {item.name} × {item.quantity}
+                            {(item.size || item.color) && (
+                              <small>
+                                {[
+                                  item.size && `Size: ${item.size}`,
+                                  item.color && `Color: ${item.color}`,
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </small>
+                            )}
+                          </span>
                         </span>
-                      </span>
-                      <b>{money(Number(item.unit_price || 0) * Number(item.quantity || 1))}</b>
-                    </li>
-                  ))}
+                        <b>{money(Number(item.unit_price || 0) * Number(item.quantity || 1))}</b>
+                      </li>
+                    );
+                  })}
                 </ul>
                 <div className="admin-order-detail-actions">
                   <button
@@ -3186,6 +3216,29 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   </button>
                 </div>
               </section>
+            </div>
+          )}
+          {enlargedOrderImage && (
+            <div
+              className="product-image-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${enlargedOrderImage.alt} image`}
+              onClick={() => setEnlargedOrderImage(null)}
+            >
+              <button
+                type="button"
+                className="product-image-lightbox-close"
+                aria-label="Close enlarged image"
+                onClick={() => setEnlargedOrderImage(null)}
+              >
+                <X size={24} />
+              </button>
+              <img
+                src={enlargedOrderImage.src}
+                alt={enlargedOrderImage.alt}
+                onClick={(event) => event.stopPropagation()}
+              />
             </div>
           )}
           {customerFormOpen && (
