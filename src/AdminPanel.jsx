@@ -1,4 +1,4 @@
-import { orderItemImage } from "./lib/product-variants.js";
+import { isVideo, orderItemImage } from "./lib/product-variants.js";
 import { discountCategories } from "./lib/discounts.js";
 import {
   CUSTOM_ORDER_STATUSES,
@@ -103,6 +103,8 @@ function customOrderErrorNotice(error) {
 function orderItemProduct(item, catalog) {
   const byId = catalog.find((product) => String(product.id) === String(item.product_id));
   if (byId) return byId;
+  // Never borrow another product's variant photo based on a similar name.
+  if (item.color) return null;
   const normalize = (value) =>
     String(value || "")
       .toLowerCase()
@@ -895,7 +897,8 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
       if (!color) return setCatalogError("Enter a name for each color.");
       if (names.has(color.toLowerCase()))
         return setCatalogError("Give each color a different name.");
-      if (!group.items.length) return setCatalogError("Add at least one image for " + color + ".");
+      if (!group.items.some(({ file, media }) => file || (media?.src && !isVideo(media))))
+        return setCatalogError("Add at least one image for " + color + ".");
       names.add(color.toLowerCase());
       for (const item of group.items) entries.push({ ...item, color: color || null });
     }

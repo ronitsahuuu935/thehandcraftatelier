@@ -13,6 +13,8 @@ import { FLAT_SHIPPING_FEE, SHIPPING_CHARGE_COPY } from "../lib/shipping.js";
 import {
   colorOptionsForProduct,
   galleryForColor,
+  orderItemImage,
+  photoForColor,
   productSelectionForCart,
 } from "../lib/product-variants.js";
 
@@ -32,12 +34,15 @@ export function ProductDetail({
     Array.isArray(product.sizes) && product.sizes.length ? product.sizes : AVAILABLE_SIZES;
   const colorOptions = colorOptionsForProduct(product.gallery);
   const [size, setSize] = useState(sizes[0]);
-  const [color, setColor] = useState(colorOptions[0] || "");
+  const [color, setColor] = useState(
+    () => colorOptions.find((name) => photoForColor(product.gallery, name)) || colorOptions[0] || "",
+  );
   const [qty, setQty] = useState(1);
   const [activeTab, setActiveTab] = useState("Details");
   const [personalization, setPersonalization] = useState("");
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const gallery = galleryForColor(product.gallery, color);
+  const fallbackPhoto = orderItemImage(product, { color }) || images.logo;
   const [active, setActive] = useState(0);
   const [imageExpanded, setImageExpanded] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState(null);
@@ -87,9 +92,9 @@ export function ProductDetail({
                   onClick={() => setActive(i)}
                 >
                   <img
-                    src={isVideo(src) ? src.poster || product.image : src.src}
+                    src={isVideo(src) ? src.poster || fallbackPhoto : src.src}
                     {...responsiveImageProps(
-                      isVideo(src) ? src.poster || product.image : src.src,
+                      isVideo(src) ? src.poster || fallbackPhoto : src.src,
                       "65px",
                     )}
                     alt=""
@@ -106,7 +111,7 @@ export function ProductDetail({
               <video
                 key={gallery[active].src}
                 src={gallery[active].src}
-                poster={gallery[active].poster || product.image}
+                poster={gallery[active].poster || fallbackPhoto}
                 controls
                 playsInline
                 preload="none"
@@ -129,9 +134,9 @@ export function ProductDetail({
                 aria-label="Hover to zoom; click to enlarge product image"
               >
                 <img
-                  src={gallery[active]?.src || product.image}
+                  src={gallery[active]?.src || fallbackPhoto}
                   {...responsiveImageProps(
-                    gallery[active]?.src || product.image,
+                    gallery[active]?.src || fallbackPhoto,
                     "(max-width: 900px) 90vw, 50vw",
                   )}
                   fetchPriority="high"
@@ -170,9 +175,7 @@ export function ProductDetail({
                 </div>
                 <div className="color-options">
                   {colorOptions.map((name) => {
-                    const colorImage = (product.gallery || []).find(
-                      (image) => String(image.color || "").trim() === name && !isVideo(image),
-                    );
+                    const colorImage = photoForColor(product.gallery, name);
                     return (
                       <button
                         type="button"
@@ -180,14 +183,15 @@ export function ProductDetail({
                         className={color === name ? "selected" : ""}
                         aria-label={`Select ${name}`}
                         aria-pressed={color === name}
+                        disabled={!colorImage}
                         onClick={() => {
                           setColor(name);
                           setActive(0);
                         }}
                       >
                         <img
-                          src={colorImage?.src || product.image}
-                          {...responsiveImageProps(colorImage?.src || product.image, "100px")}
+                          src={colorImage || images.logo}
+                          {...responsiveImageProps(colorImage || images.logo, "100px")}
                           alt=""
                           loading="lazy"
                         />
@@ -246,7 +250,7 @@ export function ProductDetail({
           </div>
           <button
             className="btn primary add-large"
-            disabled={!canPurchase(product, qty)}
+            disabled={!canPurchase(product, qty) || Boolean(color && !photoForColor(product.gallery, color))}
             onClick={() =>
               onAdd(
                 productSelectionForCart(product, { quantity: qty, size, color, personalization }),
@@ -257,7 +261,7 @@ export function ProductDetail({
           </button>
           <button
             className="btn secondary buy-large"
-            disabled={!canPurchase(product, qty)}
+            disabled={!canPurchase(product, qty) || Boolean(color && !photoForColor(product.gallery, color))}
             onClick={() =>
               onBuyNow(
                 productSelectionForCart(product, { quantity: qty, size, color, personalization }),
@@ -393,7 +397,7 @@ export function ProductDetail({
             <X size={24} />
           </button>
           <img
-            src={gallery[active]?.src || product.image}
+            src={gallery[active]?.src || fallbackPhoto}
             alt={product.name}
             onClick={(event) => event.stopPropagation()}
           />

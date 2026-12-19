@@ -1,29 +1,27 @@
 export const isVideo = (item) => item?.type === "video" || /\.mp4(?:\?|$)/i.test(item?.src || "");
 
-// Older orders sometimes stored the cover photo, even for another color.
+const colorKey = (value) => String(value || "").trim().toLowerCase();
+
+export function photoForColor(gallery, color) {
+  const key = colorKey(color);
+  if (!key || !Array.isArray(gallery)) return null;
+  const photo = gallery.find(
+    (entry) => typeof entry?.src === "string" && entry.src.trim() && !isVideo(entry) && colorKey(entry.color) === key,
+  );
+  return photo?.src.trim() || null;
+}
+
 export function orderItemImage(product, item = product) {
   const gallery = Array.isArray(product?.gallery) ? product.gallery : [];
-  const color = String(item?.color || "")
-    .trim()
-    .toLowerCase();
-  const cover = product?.image || product?.image_url;
-  const saved = item?.image;
-  const photo = gallery.find(
-    (entry) =>
-      entry?.src &&
-      !isVideo(entry) &&
-      (!color ||
-        String(entry.color || "")
-          .trim()
-          .toLowerCase() === color),
-  );
+  const color = colorKey(item?.color);
   if (color) {
-    if (photo) return photo.src;
-    // If the variant has been retired, avoid substituting a different color.
-    if (saved && saved !== cover) return saved;
-    if (gallery.some((entry) => entry?.color)) return null;
+    // Only newer orders record which color the server matched to the saved image.
+    if (item.image && colorKey(item.image_color) === color) return item.image;
+    // Legacy snapshots may contain a different color's cover.
+    return photoForColor(gallery, color);
   }
-  return cover || saved || photo?.src || null;
+  const photo = gallery.find((entry) => entry?.src && !isVideo(entry));
+  return product?.image || product?.image_url || item?.image || photo?.src || null;
 }
 
 export function colorOptionsForProduct(gallery = []) {

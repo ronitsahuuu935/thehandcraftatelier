@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 
 import { Heart, Plus, ChevronLeft, ChevronRight } from "lucide-react";
-import { isVideo } from "../data/media.js";
+import { colorOptionsForProduct, isVideo } from "../lib/product-variants.js";
 
 import { money } from "../lib/format.js";
 import { canPurchase } from "../lib/inventory.js";
@@ -9,27 +9,28 @@ import { responsiveImageProps } from "../lib/responsive-images.js";
 import { AVAILABLE_SIZES } from "../data/storefront.js";
 
 export function ProductCard({ product, onOpen, onAdd, onBuyNow, isWishlisted, onToggleWishlist }) {
-  const photos = [
-    ...new Set(
-      [
-        product.image,
-        ...(product.gallery || []).filter((item) => !isVideo(item)).map((item) => item.src),
-      ].filter(Boolean),
-    ),
-  ];
+  const gallery = product.gallery || [];
+  const colors = colorOptionsForProduct(gallery);
+  const pictures = gallery.filter((entry) => entry?.src && !isVideo(entry));
+  // Keep the displayed photo and quick-buy selection tied to the same gallery entry.
+  const [chosenColor, setChosenColor] = useState("");
+  const allPhotos = colors.length
+    ? pictures.filter((entry) => entry.color?.trim())
+    : [...new Set([product.image, ...pictures.map((entry) => entry.src)].filter(Boolean))]
+        .map((src) => ({ src }));
+  // After an explicit choice, swiping should only browse that color.
+  const photos = chosenColor
+    ? allPhotos.filter((entry) => entry.color?.trim() === chosenColor)
+    : allPhotos;
   const [activePhoto, setActivePhoto] = useState(0);
   const sizes =
     Array.isArray(product.sizes) && product.sizes.length ? product.sizes : AVAILABLE_SIZES;
-  const colors = [
-    ...new Set(
-      (product.gallery || []).map((item) => String(item.color || "").trim()).filter(Boolean),
-    ),
-  ];
   const [size, setSize] = useState(sizes[0] || "");
-  const [color, setColor] = useState(colors[0] || "");
   const gesture = useRef(null);
   const swiped = useRef(false);
   const index = activePhoto % Math.max(1, photos.length);
+  const color = photos[index]?.color?.trim() || "";
+  const photo = photos[index]?.src;
   const changePhoto = (direction) =>
     setActivePhoto((current) => (current + direction + photos.length) % photos.length);
   return (
@@ -55,9 +56,9 @@ export function ProductCard({ product, onOpen, onAdd, onBuyNow, isWishlisted, on
           }}
         >
           <img
-            key={photos[index]}
-            src={photos[index]}
-            {...responsiveImageProps(photos[index])}
+            key={photo}
+            src={photo}
+            {...responsiveImageProps(photo)}
             alt={`${product.name} — photo ${index + 1} of ${photos.length}`}
             draggable={false}
             onPointerDown={(event) => {
@@ -151,7 +152,11 @@ export function ProductCard({ product, onOpen, onAdd, onBuyNow, isWishlisted, on
               className={`product-card-option-value${color === value ? " selected" : ""}`}
               aria-label={`Color ${value} for ${product.name}`}
               aria-pressed={color === value}
-              onClick={() => setColor(value)}
+              disabled={!allPhotos.some((entry) => entry.color?.trim() === value)}
+              onClick={() => {
+                setChosenColor(value);
+                setActivePhoto(0);
+              }}
             >
               {value}
             </button>
@@ -160,7 +165,7 @@ export function ProductCard({ product, onOpen, onAdd, onBuyNow, isWishlisted, on
         <div className="product-card-cta">
           <button
             className="quick-add"
-            disabled={!canPurchase(product)}
+            disabled={!canPurchase(product) || (colors.length > 0 && !color)}
             onClick={() => onAdd({ ...product, size, color: color || null })}
           >
             {canPurchase(product) ? "Add to bag" : "Out of stock"} <Plus size={13} />
@@ -168,7 +173,7 @@ export function ProductCard({ product, onOpen, onAdd, onBuyNow, isWishlisted, on
           {onBuyNow && (
             <button
               className="quick-buy"
-              disabled={!canPurchase(product)}
+              disabled={!canPurchase(product) || (colors.length > 0 && !color)}
               onClick={() => onBuyNow({ ...product, size, color: color || null })}
             >
               Buy now

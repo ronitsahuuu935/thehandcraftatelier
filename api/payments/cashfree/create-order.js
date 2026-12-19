@@ -105,21 +105,12 @@ export default async function createCashfreeOrder(request, response) {
         .status(400)
         .json({ error: "The selected size is not available for this product." });
     const selectedColor = clean(item.color);
-    const availableColors = [
-      ...new Set(
-        (Array.isArray(product.gallery) ? product.gallery : [])
-          .map((image) => clean(image?.color))
-          .filter(Boolean),
-      ),
-    ];
-    if (selectedColor && availableColors.length && !availableColors.includes(selectedColor))
-      return response
-        .status(400)
-        .json({ error: "The selected color is not available for this product." });
+    // The shared cart check has validated this color against the database gallery.
     orderItems.push({
       product_id: product.id,
       name: product.name,
       image: orderItemImage(product, { color: selectedColor }),
+      image_color: selectedColor || null,
       category: product.category,
       unit_price: Number(product.price),
       quantity,
