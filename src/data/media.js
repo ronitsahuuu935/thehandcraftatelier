@@ -7,4 +7,4 @@ export const resolveGalleryMedia = (item) => ({
   src: imageUrl(item.src),
   ...(item.poster ? { poster: imageUrl(item.poster) } : {}),
 });
-export const isVideo = (item) => item?.type === "video" || /\.mp4(?:\?|$)/i.test(item?.src || "");
+export { isVideo } from "../lib/product-variants.js";

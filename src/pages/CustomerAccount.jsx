@@ -1,3 +1,4 @@
+import { orderItemImage } from "../lib/product-variants.js";
 import React, { useEffect, useState } from "react";
 
 import {
@@ -29,8 +30,6 @@ export function CustomerAccount({ user, customerProfile, productCatalog, onSignO
   const [reviewText, setReviewText] = useState("");
   const [reviewMessage, setReviewMessage] = useState("");
   const [reviewBusy, setReviewBusy] = useState(false);
-  const [deliveryBusy, setDeliveryBusy] = useState("");
-  const [deliveryMessage, setDeliveryMessage] = useState("");
   const name =
     customerProfile?.full_name ||
     user?.user_metadata?.full_name ||
@@ -156,37 +155,6 @@ export function CustomerAccount({ user, customerProfile, productCatalog, onSignO
     (candidate, index) =>
       eligibleReviews.findIndex((value) => value.key === candidate.key) === index,
   );
-  const markPackageReceived = async (order) => {
-    if (!supabase || deliveryBusy) return;
-    setDeliveryBusy(order.id);
-    setDeliveryMessage("");
-    try {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      if (!session?.access_token) throw new Error("Sign in again to update your order.");
-      const response = await fetch("/api/customer-orders", {
-        method: "PATCH",
-        headers: {
-          "content-type": "application/json",
-          authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({ orderId: order.id }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "We could not update this order.");
-      setOrders((current) =>
-        current.map((item) => (item.id === order.id ? { ...item, status: "delivered" } : item)),
-      );
-      setDeliveryMessage("Thank you. Your package has been marked as received.");
-    } catch (error) {
-      setDeliveryMessage(
-        error instanceof Error ? error.message : "We could not update this order.",
-      );
-    } finally {
-      setDeliveryBusy("");
-    }
-  };
   const submitReview = async (event) => {
     event.preventDefault();
     if (!reviewing || !supabase) return;
@@ -246,7 +214,7 @@ export function CustomerAccount({ user, customerProfile, productCatalog, onSignO
       <div className="customer-review-list">
         {uniqueEligibleReviews.map((candidate) => (
           <article className="customer-review-item" key={candidate.key}>
-            <img src={candidate.product.image} alt="" />
+            <img src={orderItemImage(candidate.product, candidate.item) || images.logo} alt="" />
             <div>
               <strong>{candidate.product.name}</strong>
               <small>Order #{String(candidate.order.id).slice(0, 8)} · Paid</small>
@@ -286,69 +254,51 @@ export function CustomerAccount({ user, customerProfile, productCatalog, onSignO
         <p>{ordersError}</p>
       </div>
     ) : orders.length ? (
-      <>
-        {deliveryMessage && (
-          <p className="customer-delivery-message" role="status">
-            {deliveryMessage}
-          </p>
-        )}
-        <div className="account-order-list">
-          {(section === "orders" ? orders : orders.slice(0, 5)).map((order) => {
-            const firstItem = order.items[0];
-            const product = productCatalog.find(
-              (item) => String(item.id) === String(firstItem?.product_id),
-            );
-            const orderName = firstItem?.name || "Handcrafted order";
-            const itemCount = order.items.reduce(
-              (sum, item) => sum + Number(item.quantity || 1),
-              0,
-            );
-            const status = String(order.status || "processing").replaceAll("_", " ");
-            return (
-              <article className="account-order-row" key={order.id}>
-                <img src={product?.image || firstItem?.image || images.logo} alt="" />
-                <div className="account-order-id">
-                  <strong>#{String(order.id).slice(0, 8)}</strong>
-                  <small>
-                    {new Date(order.created_at).toLocaleDateString("en-IN", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </small>
-                </div>
-                <div className="account-order-items">
-                  <span>
-                    {orderName}
-                    {order.items.length > 1 ? ` + ${order.items.length - 1} more` : ""}
-                  </span>
-                  <small>
-                    {itemCount} {itemCount === 1 ? "item" : "items"}
-                  </small>
-                </div>
-                <strong className="account-order-total">{money(Number(order.total || 0))}</strong>
-                <div className="account-order-actions">
-                  <span
-                    className={`account-order-status status-${status.toLowerCase().replaceAll(" ", "-")}`}
-                  >
-                    {status}
-                  </span>
-                  {String(order.status || "").toLowerCase() === "shipped" && (
-                    <button
-                      className="account-received-button"
-                      type="button"
-                      onClick={() => markPackageReceived(order)}
-                      disabled={deliveryBusy === order.id}
-                    >
-                      {deliveryBusy === order.id ? "Updating…" : "Package received"}
-                    </button>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </>
+      <div className="account-order-list">
+        {(section === "orders" ? orders : orders.slice(0, 5)).map((order) => {
+          const firstItem = order.items[0];
+          const product = productCatalog.find(
+            (item) => String(item.id) === String(firstItem?.product_id),
+          );
+          const orderName = firstItem?.name || "Handcrafted order";
+          const itemCount = order.items.reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+          const status = String(order.status || "processing").replaceAll("_", " ");
+          return (
+            <article className="account-order-row" key={order.id}>
+              <img src={orderItemImage(product, firstItem) || images.logo} alt="" />
+              <div className="account-order-id">
+                <strong>#{String(order.id).slice(0, 8)}</strong>
+                <small>
+                  {new Date(order.created_at).toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </small>
+              </div>
+              <div className="account-order-items">
+                <span>
+                  {orderName}
+                  {order.items.length > 1 ? ` + ${order.items.length - 1} more` : ""}
+                </span>
+                <small>
+                  {itemCount} {itemCount === 1 ? "item" : "items"}
+                  {firstItem?.color && " · " + firstItem.color}
+                  {firstItem?.size && " · " + firstItem.size}
+                </small>
+              </div>
+              <strong className="account-order-total">{money(Number(order.total || 0))}</strong>
+              <div className="account-order-actions">
+                <span
+                  className={`account-order-status status-${status.toLowerCase().replaceAll(" ", "-")}`}
+                >
+                  {status}
+                </span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     ) : (
       <div className="account-orders-empty">
         <Package size={24} />

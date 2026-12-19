@@ -1,3 +1,4 @@
+import { orderItemImage } from "./lib/product-variants.js";
 import { HomeCouponPopup } from "./components/StoreCoupons.jsx";
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 
@@ -328,7 +329,12 @@ export function App() {
     if (error) return window.alert(error);
     const checkoutItems = items.map((item) => {
       const catalogItem = productCatalog.find((product) => product.id === item.id);
-      return { ...(catalogItem || {}), ...item, quantity: item.quantity || 1 };
+      return {
+        ...(catalogItem || {}),
+        ...item,
+        image: orderItemImage(catalogItem || item, item),
+        quantity: item.quantity || 1,
+      };
     });
     trackMetaEvent("InitiateCheckout", {
       content_ids: checkoutItems.map((item) => String(item.id)),
@@ -372,7 +378,11 @@ export function App() {
           item.color === product.color &&
           item.personalization === product.personalization,
       );
-      if (match < 0) return [...old, { ...product, quantity: product.quantity || 1 }];
+      if (match < 0)
+        return [
+          ...old,
+          { ...product, image: orderItemImage(product), quantity: product.quantity || 1 },
+        ];
       return old.map((item, index) =>
         index === match
           ? { ...item, quantity: (item.quantity || 1) + (product.quantity || 1) }

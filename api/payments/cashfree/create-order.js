@@ -1,3 +1,4 @@
+import { orderItemImage } from "../../../src/lib/product-variants.js";
 import { categoryDiscount, meetsMinimumPurchase } from "../../../src/lib/discounts.js";
 import { money } from "../../../src/lib/format.js";
 import { shippingCostForCoupon } from "../../../src/lib/shipping.js";
@@ -118,7 +119,7 @@ export default async function createCashfreeOrder(request, response) {
     orderItems.push({
       product_id: product.id,
       name: product.name,
-      image: product.image_url || product.gallery?.find((image) => image?.src)?.src || null,
+      image: orderItemImage(product, { color: selectedColor }),
       category: product.category,
       unit_price: Number(product.price),
       quantity,

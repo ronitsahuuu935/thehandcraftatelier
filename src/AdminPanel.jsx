@@ -1,3 +1,4 @@
+import { orderItemImage } from "./lib/product-variants.js";
 import { discountCategories } from "./lib/discounts.js";
 import {
   CUSTOM_ORDER_STATUSES,
@@ -610,7 +611,13 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
       current.map((order) => (order.id === selectedOrder.id ? { ...order, status } : order)),
     );
     setSelectedOrder((current) => (current ? { ...current, status } : current));
-    setNotice(status === "shipped" ? "Order marked as dispatched." : "Order marked as delivered.");
+    setNotice(
+      status === "pending"
+        ? "Dispatch undone."
+        : status === "shipped"
+          ? "Order marked as dispatched."
+          : "Order marked as delivered.",
+    );
   };
   const q = query.trim().toLowerCase();
   const match = (row, keys) =>
@@ -3134,7 +3141,9 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   {(selectedOrder.items || []).map((item, index) => {
                     const product = orderItemProduct(item, catalogProducts);
                     const savedImage = isAtelierLogo(item.image) ? "" : item.image;
-                    const image = product?.image || savedImage || "/media/images/logo.webp";
+                    const image =
+                      orderItemImage(product, { ...item, image: savedImage }) ||
+                      "/media/images/logo.webp";
                     return (
                       <li key={`${item.product_id || item.name}-${index}`}>
                         <span className="admin-order-detail-product">
@@ -3153,13 +3162,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                               src={image}
                               alt=""
                               onError={(event) => {
-                                if (
-                                  product?.image &&
-                                  !event.currentTarget.dataset.fallbackAttempted
-                                ) {
-                                  event.currentTarget.dataset.fallbackAttempted = "true";
-                                  event.currentTarget.src = product.image;
-                                } else {
+                                if (!event.currentTarget.src.endsWith("/media/images/logo.webp")) {
                                   event.currentTarget.src = "/media/images/logo.webp";
                                 }
                               }}
