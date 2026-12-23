@@ -568,18 +568,37 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
     }));
   const persistStock = async (id, value) => {
     if (!supabase) return setNotice("Supabase is not configured.");
-    const { error } = await supabase
-      .from("products")
-      .update({ stock_quantity: value })
-      .eq("id", id);
-    if (error) setNotice("Stock was not saved: " + error.message);
-    else {
-      const updated = catalogProducts.map((p) =>
-        p.id === id ? { ...p, stock_quantity: value } : p,
+    const stock = value === "" || value == null ? null : Number(value);
+    if (stock !== null && (!Number.isSafeInteger(stock) || stock < 0)) {
+      const previousStock =
+        catalogProducts.find((product) => product.id === id)?.stock_quantity ?? null;
+      setStockByProduct((current) => ({ ...current, [id]: previousStock }));
+      setNotice("Enter a whole stock quantity of 0 or more.");
+      return;
+    }
+    try {
+      const { data, error } = await supabase
+        .from("products")
+        .update({ stock_quantity: stock })
+        .eq("id", id)
+        .select("id,stock_quantity")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data)
+        throw new Error("No product row was updated. Check your admin access and try again.");
+      const savedStock = data.stock_quantity ?? null;
+      setStockByProduct((current) => ({ ...current, [id]: savedStock }));
+      const updated = catalogProducts.map((product) =>
+        product.id === id ? { ...product, stock_quantity: savedStock } : product,
       );
       setCatalogProducts(updated);
       onProductsChange?.(activeCatalogProducts(updated));
-      setNotice("Stock saved to Supabase.");
+      setNotice("Stock saved and confirmed in Supabase.");
+    } catch (error) {
+      const previousStock =
+        catalogProducts.find((product) => product.id === id)?.stock_quantity ?? null;
+      setStockByProduct((current) => ({ ...current, [id]: previousStock }));
+      setNotice("Stock was not saved: " + (error.message || "Please try again."));
     }
   };
   const selectedOrderDelivered = [
@@ -632,10 +651,12 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   const customOrderCounts = customOrderMetrics(customOrders);
   const filteredCustomOrders = useMemo(() => {
     const now = Date.now();
-    const days = customOrderDateFilter === "30-days" ? 30 : customOrderDateFilter === "90-days" ? 90 : null;
+    const days =
+      customOrderDateFilter === "30-days" ? 30 : customOrderDateFilter === "90-days" ? 90 : null;
     const cutoff = days ? now - days * 24 * 60 * 60 * 1000 : null;
     return customOrders.filter((request) => {
-      if (customOrderStatusFilter !== "all" && request.status !== customOrderStatusFilter) return false;
+      if (customOrderStatusFilter !== "all" && request.status !== customOrderStatusFilter)
+        return false;
       if (cutoff && new Date(request.created_at).getTime() < cutoff) return false;
       return match(request, ["id", "name", "email", "enquiry_type", "message", "status"]);
     });
@@ -1144,8 +1165,7 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
   const saveCustomOrderChanges = async (event) => {
     event.preventDefault();
     if (!selectedCustomRequest) return;
-    const amount =
-      customOrderEditAmount === "" ? null : Number.parseFloat(customOrderEditAmount);
+    const amount = customOrderEditAmount === "" ? null : Number.parseFloat(customOrderEditAmount);
     if (amount !== null && (!Number.isFinite(amount) || amount < 0)) {
       setNotice("Enter a valid non-negative estimate or leave it blank.");
       return;
@@ -1959,7 +1979,10 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                               placeholder="Set qty"
                               aria-label={"Stock quantity for " + p.name}
                               onChange={(e) => saveStock(p.id, e.target.value)}
-                              onBlur={() => persistStock(p.id, p.stock)}
+                              onBlur={() => void persistStock(p.id, p.stock)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") e.currentTarget.blur();
+                              }}
                             />
                           </td>
                           <td>
@@ -1993,7 +2016,10 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                                 setCreatingCategory(false);
                                 setNewCategoryName("");
                                 setColorGroups(groupGallery(p.gallery));
-                                const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : AVAILABLE_SIZES;
+                                const sizes =
+                                  Array.isArray(p.sizes) && p.sizes.length
+                                    ? p.sizes
+                                    : AVAILABLE_SIZES;
                                 setProductSizeOptions([...new Set([...AVAILABLE_SIZES, ...sizes])]);
                                 setSelectedProductSizes(sizes);
                                 setNewProductSize("");
@@ -2223,74 +2249,76 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                   )}
                   {customOrdersState === "ready" && filteredCustomOrders.length > 0 && (
                     <div className="admin-table-wrap">
-                    <table className="admin-table">
-                      <thead>
-                        <tr>
-                          <th>Request ID</th>
-                          <th>Customer</th>
-                          <th>Request Type</th>
-                          <th>Details</th>
-                          <th>Estimate</th>
-                          <th>Status</th>
-                          <th>Received</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {filteredCustomOrders.map((request) => (
-                          <tr key={request.id}>
-                            <td title={request.id}>{request.id.slice(0, 8).toUpperCase()}</td>
-                            <td>
-                              <b>{request.name}</b>
-                              <small>{request.email}</small>
-                            </td>
-                            <td>{request.enquiry_type}</td>
-                            <td>
-                              <small>{request.message}</small>
-                            </td>
-                            <td>
-                              {request.estimated_amount == null
-                                ? "—"
-                                : money(request.estimated_amount)}
-                            </td>
-                            <td>
-                              <select
-                                className="status-select"
-                                aria-label={`Update status for request from ${request.name}`}
-                                value={request.status}
-                                disabled={savingCustomOrderChanges}
-                                onChange={(event) =>
-                                  persistCustomOrder(request, { status: event.target.value })
-                                }
-                              >
-                                {CUSTOM_ORDER_STATUSES.map((status) => (
-                                  <option key={status} value={status}>
-                                    {status}
-                                  </option>
-                                ))}
-                              </select>
-                            </td>
-                            <td>{new Date(request.created_at).toLocaleDateString("en-IN")}</td>
-                            <td>
-                              <button
-                                className="admin-row-button"
-                                onClick={() => {
-                                  setCustomOrderEditStatus(request.status);
-                                  setCustomOrderEditAmount(request.estimated_amount ?? "");
-                                  setSelectedCustomRequest(request);
-                                }}
-                              >
-                                View
-                              </button>
-                            </td>
+                      <table className="admin-table">
+                        <thead>
+                          <tr>
+                            <th>Request ID</th>
+                            <th>Customer</th>
+                            <th>Request Type</th>
+                            <th>Details</th>
+                            <th>Estimate</th>
+                            <th>Status</th>
+                            <th>Received</th>
+                            <th>Action</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {filteredCustomOrders.map((request) => (
+                            <tr key={request.id}>
+                              <td title={request.id}>{request.id.slice(0, 8).toUpperCase()}</td>
+                              <td>
+                                <b>{request.name}</b>
+                                <small>{request.email}</small>
+                              </td>
+                              <td>{request.enquiry_type}</td>
+                              <td>
+                                <small>{request.message}</small>
+                              </td>
+                              <td>
+                                {request.estimated_amount == null
+                                  ? "—"
+                                  : money(request.estimated_amount)}
+                              </td>
+                              <td>
+                                <select
+                                  className="status-select"
+                                  aria-label={`Update status for request from ${request.name}`}
+                                  value={request.status}
+                                  disabled={savingCustomOrderChanges}
+                                  onChange={(event) =>
+                                    persistCustomOrder(request, { status: event.target.value })
+                                  }
+                                >
+                                  {CUSTOM_ORDER_STATUSES.map((status) => (
+                                    <option key={status} value={status}>
+                                      {status}
+                                    </option>
+                                  ))}
+                                </select>
+                              </td>
+                              <td>{new Date(request.created_at).toLocaleDateString("en-IN")}</td>
+                              <td>
+                                <button
+                                  className="admin-row-button"
+                                  onClick={() => {
+                                    setCustomOrderEditStatus(request.status);
+                                    setCustomOrderEditAmount(request.estimated_amount ?? "");
+                                    setSelectedCustomRequest(request);
+                                  }}
+                                >
+                                  View
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
                   )}
                   {customOrdersState === "ready" && !filteredCustomOrders.length && (
-                    <Empty title={customOrders.length ? "No matching requests" : "No custom requests"}>
+                    <Empty
+                      title={customOrders.length ? "No matching requests" : "No custom requests"}
+                    >
                       {customOrders.length
                         ? "Try changing the status, date, or search filters."
                         : "Customer submissions and manually added requests will appear here."}
@@ -2770,36 +2798,65 @@ function AdminPanel({ products = [], onProductsChange, onExit }) {
                           type="checkbox"
                           value={size}
                           checked={selectedProductSizes.includes(size)}
-                          onChange={(event) => setSelectedProductSizes((current) =>
-                            event.target.checked ? [...current, size] : current.filter((item) => item !== size)
-                          )}
+                          onChange={(event) =>
+                            setSelectedProductSizes((current) =>
+                              event.target.checked
+                                ? [...current, size]
+                                : current.filter((item) => item !== size),
+                            )
+                          }
                         />
                         <span>{size}</span>
                         {!AVAILABLE_SIZES.includes(size) && (
-                          <button type="button" aria-label={`Remove ${size}`} title={`Remove ${size}`} onClick={(event) => {
-                            event.preventDefault();
-                            event.stopPropagation();
-                            setProductSizeOptions((current) => current.filter((item) => item !== size));
-                            setSelectedProductSizes((current) => current.filter((item) => item !== size));
-                          }}>×</button>
+                          <button
+                            type="button"
+                            aria-label={`Remove ${size}`}
+                            title={`Remove ${size}`}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              event.stopPropagation();
+                              setProductSizeOptions((current) =>
+                                current.filter((item) => item !== size),
+                              );
+                              setSelectedProductSizes((current) =>
+                                current.filter((item) => item !== size),
+                              );
+                            }}
+                          >
+                            ×
+                          </button>
                         )}
                       </label>
                     ))}
                   </div>
                   <div className="admin-size-add">
-                    <input value={newProductSize} onChange={(event) => setNewProductSize(event.target.value)} placeholder="Add a size" aria-label="New size" />
-                    <button type="button" onClick={() => {
-                      const size = newProductSize.trim();
-                      if (!size) return;
-                      if (productSizeOptions.some((item) => item.toLowerCase() === size.toLowerCase())) {
-                        setCatalogError("That size is already available.");
-                        return;
-                      }
-                      setProductSizeOptions((current) => [...current, size]);
-                      setSelectedProductSizes((current) => [...current, size]);
-                      setNewProductSize("");
-                      setCatalogError("");
-                    }}><Plus size={13} /> Add size</button>
+                    <input
+                      value={newProductSize}
+                      onChange={(event) => setNewProductSize(event.target.value)}
+                      placeholder="Add a size"
+                      aria-label="New size"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const size = newProductSize.trim();
+                        if (!size) return;
+                        if (
+                          productSizeOptions.some(
+                            (item) => item.toLowerCase() === size.toLowerCase(),
+                          )
+                        ) {
+                          setCatalogError("That size is already available.");
+                          return;
+                        }
+                        setProductSizeOptions((current) => [...current, size]);
+                        setSelectedProductSizes((current) => [...current, size]);
+                        setNewProductSize("");
+                        setCatalogError("");
+                      }}
+                    >
+                      <Plus size={13} /> Add size
+                    </button>
                   </div>
                   <small>Customers can choose from the sizes selected here.</small>
                 </fieldset>

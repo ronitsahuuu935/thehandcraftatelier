@@ -1,6 +1,6 @@
 import { orderItemImage } from "./lib/product-variants.js";
 import { HomeCouponPopup } from "./components/StoreCoupons.jsx";
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { supabase } from "./lib/supabase";
@@ -426,6 +426,13 @@ export function App() {
       }
       return updated;
     });
+  const handleAdminProductsChange = useCallback((updated) => {
+    setProductCatalog(updated);
+    setSelectedProduct((current) => updated.find((product) => product.id === current?.id) || null);
+    setCart((current) =>
+      current.filter((item) => updated.some((product) => product.id === item.id)),
+    );
+  }, []);
   if (adminMode)
     return (
       <Suspense
@@ -437,15 +444,7 @@ export function App() {
       >
         <AdminPanel
           products={productCatalog}
-          onProductsChange={(updated) => {
-            setProductCatalog(updated);
-            setSelectedProduct(
-              (current) => updated.find((product) => product.id === current?.id) || null,
-            );
-            setCart((current) =>
-              current.filter((item) => updated.some((product) => product.id === item.id)),
-            );
-          }}
+          onProductsChange={handleAdminProductsChange}
           onExit={() => {
             navigation.current.navigate({ page: "home" }, { replace: true });
           }}
@@ -637,53 +636,54 @@ export function App() {
               checkoutItem &&
               !catalogLoading &&
               !checkoutAvailabilityError && (
-              <Checkout
-                item={checkoutItem}
-                user={user}
-                customerProfile={customerProfile}
-                authLoading={authLoading}
-                onBackToCart={returnToCart}
-                onPlaceOrder={async (details, coupon) => {
-                  if (!supabase)
-                    return {
-                      error: "Online payment is unavailable because Supabase is not configured.",
-                    };
-                  const {
-                    data: { session },
-                  } = await supabase.auth.getSession();
-                  if (!session?.access_token)
-                    return {
-                      error: "Your sign-in has expired. Sign in again to continue with payment.",
-                    };
-                  const response = await fetch("/api/payments/cashfree/create-order", {
-                    method: "POST",
-                    headers: {
-                      "content-type": "application/json",
-                      authorization: `Bearer ${session.access_token}`,
-                    },
-                    body: JSON.stringify({
-                      details,
-                      coupon,
-                      items: (checkoutItem.items || [checkoutItem]).map((product) => ({
-                        product_id: product.id,
-                        quantity: product.quantity || 1,
-                        size: product.size || null,
-                        color: product.color || null,
-                        personalization: product.personalization || null,
-                      })),
-                    }),
-                  });
-                  const result = await response.json().catch(() => ({}));
-                  return response.ok
-                    ? result
-                    : {
-                        error:
-                          result.error || "Cashfree could not start the payment. Please try again.",
+                <Checkout
+                  item={checkoutItem}
+                  user={user}
+                  customerProfile={customerProfile}
+                  authLoading={authLoading}
+                  onBackToCart={returnToCart}
+                  onPlaceOrder={async (details, coupon) => {
+                    if (!supabase)
+                      return {
+                        error: "Online payment is unavailable because Supabase is not configured.",
                       };
-                }}
-                onGoogleSignIn={signInWithGoogle}
-              />
-            )}
+                    const {
+                      data: { session },
+                    } = await supabase.auth.getSession();
+                    if (!session?.access_token)
+                      return {
+                        error: "Your sign-in has expired. Sign in again to continue with payment.",
+                      };
+                    const response = await fetch("/api/payments/cashfree/create-order", {
+                      method: "POST",
+                      headers: {
+                        "content-type": "application/json",
+                        authorization: `Bearer ${session.access_token}`,
+                      },
+                      body: JSON.stringify({
+                        details,
+                        coupon,
+                        items: (checkoutItem.items || [checkoutItem]).map((product) => ({
+                          product_id: product.id,
+                          quantity: product.quantity || 1,
+                          size: product.size || null,
+                          color: product.color || null,
+                          personalization: product.personalization || null,
+                        })),
+                      }),
+                    });
+                    const result = await response.json().catch(() => ({}));
+                    return response.ok
+                      ? result
+                      : {
+                          error:
+                            result.error ||
+                            "Cashfree could not start the payment. Please try again.",
+                        };
+                  }}
+                  onGoogleSignIn={signInWithGoogle}
+                />
+              )}
             {bagOpen && (
               <>
                 <button
