@@ -19,7 +19,8 @@ export const images = {
   catPersonalized: imageUrl("/media/products/wildflower-monogram-wreath-tee-black-01.webp"),
   promiseEmbroideryHoop: IMG + "design-32.webp",
   journal2: IMG + "d6-960.webp",
-  gift: IMG + "d9-960.webp",
+  giftPortrait: IMG + "1.webp",
+  giftLandscape: IMG + "2.webp",
   instagram: IMG + "instagram.webp",
   whatsapp: IMG + "whatsapp.webp",
 };

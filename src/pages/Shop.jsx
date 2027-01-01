@@ -72,7 +72,11 @@ export function Shop({
             <h4>Category</h4>
             {["All pieces", ...categories].map((name) => (
               <label key={name}>
-                <input type="radio" checked={category === name} onChange={() => setCategory(name)} />
+                <input
+                  type="radio"
+                  checked={category === name}
+                  onChange={() => setCategory(name)}
+                />
                 {name}
               </label>
             ))}
@@ -88,7 +92,6 @@ export function Shop({
               <SlidersHorizontal size={16} /> Filter
             </button>
             <span>{filtered.length} thoughtfully made pieces</span>
-
           </div>
           <ProductGrid
             items={filtered}
@@ -108,16 +111,59 @@ export function Shop({
       </div>
       <section className="gift-banner">
         <img
-          src={images.gift}
-          alt="Hand-embroidered hoop with a hand holding coral flowers on peach fabric"
-          style={{ objectPosition: "50% 58%" }}
+          src={images.giftPortrait}
+          alt="Five folded black tees with embroidered vines around the collars"
+          width="1291"
+          height="1600"
           loading="lazy"
         />
-        <div>
-          <span className="eyebrow">GIVE SOMETHING MEANINGFUL</span>
-          <h2>The Perfect Gift</h2>
-          <p>Thoughtful. Handmade. Meaningful.</p>
+        <div className="gift-card">
+          <svg className="gift-sprig" viewBox="0 0 144 44" aria-hidden="true">
+            {["translate(0 0)", "translate(144 0) scale(-1 1)"].map((transform) => (
+              <g key={transform} transform={transform}>
+                <path
+                  d="M4 30Q30 10 72 35M39 23Q46 23 49 14M72 35V18"
+                  fill="none"
+                  stroke="#c7cf97"
+                  strokeWidth="1.4"
+                />
+                <path
+                  d="M24 22Q12 22 9 12Q20 12 24 22M35 23Q26 35 16 30Q22 22 35 23M58 29Q52 40 39 37Q46 28 58 29M67 33Q56 30 56 18Q66 21 67 33"
+                  fill="#b4c58f"
+                />
+              </g>
+            ))}
+            {["translate(72 13)", "translate(49 12) scale(.63)", "translate(95 12) scale(.63)"].map(
+              (transform) => (
+                <g key={transform} transform={transform}>
+                  {[0, 72, 144, 216, 288].map((angle) => (
+                    <ellipse
+                      key={angle}
+                      cy="-6"
+                      rx="3.7"
+                      ry="5.5"
+                      fill="#fff8e9"
+                      transform={`rotate(${angle})`}
+                    />
+                  ))}
+                  <circle r="3.4" fill="#e3ac54" />
+                </g>
+              ),
+            )}
+          </svg>
+          <span className="eyebrow">HAND-EMBROIDERED TEES</span>
+          <h2>
+            The Perfect <em>Gift</em>
+          </h2>
+          <p>A tiny trail of flowers, stitched by hand along the neckline.</p>
         </div>
+        <img
+          src={images.giftLandscape}
+          alt="Three matching black tees with small white flowers and green stems"
+          width="1600"
+          height="1116"
+          loading="lazy"
+        />
       </section>
     </main>
   );
